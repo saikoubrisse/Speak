@@ -9,5 +9,5 @@ Petite appli web de Saïkou : anglais (10 min par jour) et français élégant (
 - `contenu.js` : programme de départ, format expliqué en tête. `index.html` : toute l'appli. `sw.js` : hors ligne.
 - L'IA (Gemini, gratuite) corrige la voix et écrit la suite sans fin (`refill`). Sans clé, tout marche en s'évaluant soi-même. La clé reste dans l'appareil (`sp-key`), jamais ici : le dépôt est public.
 - Progression dans l'appareil (`speak-2`), à sauvegarder dans Réglages. Ne jamais changer l'énoncé d'une question sans raison : son identifiant en dépend.
-- Icône `icon-onde-*` : choisie par lui, cinq barres blanches (onde sonore) sur un dégradé rose vif. Ne pas la changer sans qu'il le demande.
+- Icône `icon-voix-*`, choisie par lui pour l'instant : onde à sept barres, foncées et roses en alternance, sur fond rose pastel uni, dans le style de ses autres applis. Ne pas la changer sans qu'il le demande.
 - Ne rien écrire de personnel ici.
