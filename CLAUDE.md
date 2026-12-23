@@ -9,4 +9,5 @@ Petite appli web de Saïkou : anglais (10 min par jour) et français élégant (
 - `contenu.js` : programme de départ, format expliqué en tête. `index.html` : toute l'appli. `sw.js` : hors ligne.
 - L'IA (Gemini, gratuite) corrige la voix et écrit la suite sans fin (`refill`). Sans clé, tout marche en s'évaluant soi-même. La clé reste dans l'appareil (`sp-key`), jamais ici : le dépôt est public.
 - Progression dans l'appareil (`speak-2`), à sauvegarder dans Réglages. Ne jamais changer l'énoncé d'une question sans raison : son identifiant en dépend.
+- Icône `icon-voix-*` : onde sonore, même famille que ses autres applis (fond pastel uni, dessin presque noir de la même teinte, une nuance intermédiaire, pas de dégradé).
 - Ne rien écrire de personnel ici.
