@@ -588,3 +588,44 @@ window.EXPL={};
 for(const s of window.EN)s.q.push(...(PLUS_Q[s.id]||[]));
 REGLES_EN.forEach(([q,e,x],i)=>{const r='e'+i;EXPL[r]=[e,x];q.split(' ').forEach(t=>{const[k,n]=t.split('.');lie(window.EN.find(s=>s.id===k),n,r)})});
 for(const s of window.FR)REGLES_FR[s.id].forEach(([q,e,b,m],i)=>{const r=s.id+i;EXPL[r]=[e,''];q.split(' ').forEach(t=>lie(s,t,r));const x=[2,b,m,e.at(-1)];x.r=r;s.d.push(x)})}
+
+/* Conjugue : fiche affichée après la réponse. sens, puis présent, passé, avec have, futur, en ce moment : « anglais=français ».
+   Pas de cinquième ligne quand le verbe ne s'emploie pas ainsi (I am knowing n'existe pas). */
+window.VERBES={
+be:['être','I am, he is, they are=je suis, il est, ils sont','I was, they were=j\'étais, ils étaient','I have been=j\'ai déjà été','I will be=je serai'],
+'be (négatif)':['être, forme négative','I\'m not, he isn\'t=je ne suis pas, il n\'est pas','I wasn\'t, they weren\'t=je n\'étais pas, ils n\'étaient pas','I haven\'t been=je n\'ai pas encore été','I won\'t be=je ne serai pas'],
+live:['vivre, habiter','I live, he lives=je vis, il vit','I lived=je vivais, j\'ai vécu','I have lived=je vis depuis, j\'ai déjà vécu','I will live=je vivrai','I am living=je vis en ce moment'],
+have:['avoir','I have, he has=j\'ai, il a','I had=j\'avais, j\'ai eu','I have had=j\'ai déjà eu','I will have=j\'aurai'],
+like:['aimer','I like, he likes=j\'aime, il aime','I liked=j\'aimais, j\'ai aimé','I have liked=j\'ai toujours aimé','I will like=j\'aimerai'],
+'like (négatif)':['aimer, forme négative','I don\'t like, he doesn\'t like=je n\'aime pas, il n\'aime pas','I didn\'t like=je n\'ai pas aimé','I haven\'t liked=je n\'ai jamais aimé','I won\'t like=je n\'aimerai pas'],
+shout:['crier','I shout, he shouts=je crie, il crie','I shouted=j\'ai crié','I have shouted=j\'ai déjà crié','I will shout=je crierai','I am shouting=je suis en train de crier'],
+study:['étudier','I study, he studies=j\'étudie, il étudie','I studied=j\'ai étudié','I have studied=j\'ai déjà étudié','I will study=j\'étudierai','I am studying=je suis en train d\'étudier'],
+do:['faire, ou poser une question','I do, he does=je fais, il fait','I did=j\'ai fait','I have done=j\'ai déjà fait','I will do=je ferai','I am doing=je suis en train de faire'],
+win:['gagner','I win, he wins=je gagne, il gagne','I won=j\'ai gagné','I have won=j\'ai déjà gagné','I will win=je gagnerai','I am winning=je suis en train de gagner'],
+go:['aller','I go, he goes=je vais, il va','I went=je suis allé','I have gone=je suis parti','I will go=j\'irai','I am going=j\'y vais, je vais'],
+break:['casser','I break, he breaks=je casse, il casse','I broke=j\'ai cassé','I have broken=j\'ai déjà cassé','I will break=je casserai','I am breaking=je suis en train de casser'],
+fight:['combattre','I fight, he fights=je combats, il combat','I fought=j\'ai combattu','I have fought=j\'ai déjà combattu','I will fight=je combattrai','I am fighting=je suis en train de combattre'],
+'fight (négatif)':['combattre, forme négative','I don\'t fight, he doesn\'t fight=je ne combats pas, il ne combat pas','I didn\'t fight=je n\'ai pas combattu','I haven\'t fought=je n\'ai pas encore combattu','I won\'t fight=je ne combattrai pas','I\'m not fighting=je ne combats pas en ce moment'],
+teach:['enseigner, apprendre à quelqu\'un','I teach, he teaches=j\'enseigne, il enseigne','I taught=j\'ai enseigné','I have taught=j\'ai déjà enseigné','I will teach=j\'enseignerai','I am teaching=je suis en train d\'enseigner'],
+catch:['attraper, toucher','I catch, he catches=j\'attrape, il attrape','I caught=j\'ai attrapé','I have caught=j\'ai déjà attrapé','I will catch=j\'attraperai','I am catching=je suis en train d\'attraper'],
+sleep:['dormir','I sleep, he sleeps=je dors, il dort','I slept=j\'ai dormi','I have slept=j\'ai déjà dormi','I will sleep=je dormirai','I am sleeping=je suis en train de dormir'],
+see:['voir','I see, he sees=je vois, il voit','I saw=j\'ai vu','I have seen=j\'ai déjà vu','I will see=je verrai'],
+eat:['manger','I eat, he eats=je mange, il mange','I ate=j\'ai mangé','I have eaten=j\'ai déjà mangé','I will eat=je mangerai','I am eating=je suis en train de manger'],
+know:['connaître, savoir','I know, he knows=je connais, il connaît','I knew=je connaissais','I have known=je connais depuis','I will know=je connaîtrai'],
+arrive:['arriver','I arrive, he arrives=j\'arrive, il arrive','I arrived=je suis arrivé','I have arrived=je suis déjà arrivé','I will arrive=j\'arriverai','I am arriving=je suis en train d\'arriver'],
+'arrive (négatif)':['arriver, forme négative','I don\'t arrive, he doesn\'t arrive=je n\'arrive pas, il n\'arrive pas','I didn\'t arrive=je ne suis pas arrivé','I haven\'t arrived=je ne suis pas encore arrivé','I won\'t arrive=je n\'arriverai pas','I\'m not arriving=je n\'arrive pas en ce moment'],
+meet:['rencontrer','I meet, he meets=je rencontre, il rencontre','I met=j\'ai rencontré','I have met=j\'ai déjà rencontré','I will meet=je rencontrerai','I am meeting=je rencontre en ce moment'],
+read:['lire','I read, he reads=je lis, il lit','I read (dit « red »)=j\'ai lu','I have read (dit « red »)=j\'ai déjà lu','I will read=je lirai','I am reading=je suis en train de lire'],
+call:['appeler','I call, he calls=j\'appelle, il appelle','I called=j\'ai appelé','I have called=j\'ai déjà appelé','I will call=j\'appellerai','I am calling=je suis en train d\'appeler'],
+come:['venir','I come, he comes=je viens, il vient','I came=je suis venu','I have come=je suis déjà venu','I will come=je viendrai','I am coming=j\'arrive'],
+turn:['devenir, tourner','I turn, he turns=je deviens, il devient','I turned=je suis devenu','I have turned=je suis devenu','I will turn=je deviendrai','I am turning=je suis en train de tourner'],
+work:['travailler','I work, he works=je travaille, il travaille','I worked=j\'ai travaillé','I have worked=je travaille depuis','I will work=je travaillerai','I am working=je suis en train de travailler'],
+wake:['se réveiller (wake up)','I wake up, he wakes up=je me réveille, il se réveille','I woke up=je me suis réveillé','I have woken up=je me suis déjà réveillé','I will wake up=je me réveillerai','I am waking up=je suis en train de me réveiller']};
+/* Traduction des phrases de Conjugue, dans le même ordre que les questions. */
+{const TR={s:['Mes combattants sont prêts.','Il vit à Paris.','Je suis coach.','Elle a deux combats cette année.','Il n\'aime pas perdre.','Chaque soir, la foule crie son nom.','Ma sœur étudie l\'anglais le lundi.','Chacun d\'eux a un coach.','Cinquante euros suffisent.'],
+quest:['Où vit-il ?','Tu as vu le combat hier soir ?','Où sont tes gants ?','À quelle heure commence le spectacle ?','Pourquoi étaient-ils en retard hier ?','Combien de fois a-t-il gagné ?','Qui a gagné la ceinture l\'an dernier ?','Avec qui t\'entraînes-tu en ce moment ?'],
+past:['Nous sommes allés à la salle hier.','Nous étions fatigués après le voyage.','Il s\'est cassé la main en 2019.','Ils n\'ont pas combattu hier soir.','Il m\'a appris tout ce que je sais.','Il l\'a touché d\'un crochet du gauche au deuxième round.','Pendant que je dormais, le téléphone a sonné.','Je dormais quand tu as appelé.'],
+perf:['Je l\'ai vu hier.','As-tu déjà mangé des sushis ?','Je le connais depuis 2015.','Elle n\'est pas encore arrivée.','Ils se sont rencontrés en 2020.','J\'ai lu ce livre deux fois.','Il vit ici depuis dix ans, et il aime toujours ça.','Nous avons gagné trois combats jusqu\'ici cette année.'],
+fut:['Il va combattre samedi.','Je promets que je t\'appellerai ce soir.','Regarde, il va gagner !','Ne t\'inquiète pas, ça ira demain.','S\'il gagne demain, nous fêterons ça.','Quand elle arrivera, dis-le-moi.','Je promets que je ne serai pas en retard demain.'],
+pres:['J\'ai 34 ans.','Elle vient de Lyon.','Il est passé professionnel en 2021.','J\'aime travailler avec les débutants.','J\'ai hâte de te rencontrer.','Il a l\'habitude de se réveiller tôt.','Nous travaillons ensemble depuis 2020.']};
+for(const s of window.EN){if(TR[s.id].length!==s.j.length)throw Error('Traductions '+s.id);s.j.forEach((x,i)=>{x.tr=TR[s.id][i]})}}
