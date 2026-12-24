@@ -245,42 +245,36 @@ window.EN2=[['comp','Comparer','Comparer deux choses'],['prep','In, on, at','Pla
 // s synonymes [niv, mot, "synonyme|nuance"…]   m mission [mot, sens, exemple avec *mot*]
 window.FR=[
 {id:'tics',t:'Sans « du coup »',can:'Remplacer « du coup » et « en fait »',rule:['Pour une conséquence, trois mots remplacent « du coup ».','par conséquent','c\'est pourquoi','dès lors'],
-d:[[1,'Il pleuvait, je suis donc resté.','Il pleuvait, du coup je suis resté.','« Donc » suffit pour une conséquence.'],[1,'À vrai dire, je préfère partir.','En fait, genre, je préfère partir.','« À vrai dire » annonce une confidence.'],[1,'Il me faut cet outil.','Il me faut ce truc.','Le mot précis vaut mieux que « truc ».'],[2,'Il s\'est blessé ; dès lors, tout a changé.','Il s\'est blessé, du coup tout a changé.','« Dès lors » : à partir de ce moment.'],[2,'C\'est pourquoi je vous ai appelé.','C\'est pour ça que du coup je vous ai appelé.','Un seul lien logique par phrase.'],[3,'Il s\'est avéré que le dossier était incomplet.','En fait, le dossier était pas complet.','« Il s\'est avéré que » : on l\'a découvert ensuite.']],
 a:[[1,'J\'étais malade, du coup je suis pas venu.',['J\'étais souffrant, je n\'ai donc pas pu venir.','Simple et élégant'],['Étant malade, je n\'ai pu me joindre à vous.','Soutenu'],['La maladie m\'a empêché de venir.','Sobre']],[2,'En fait, c\'est un truc que j\'aime bien.',['À vrai dire, c\'est une chose que j\'apprécie.','Simple et élégant'],['J\'y suis, à vrai dire, assez attaché.','Chaleureux'],['C\'est, je l\'avoue, un de mes plaisirs.','Soutenu']],[3,'Voilà, du coup, on fait comme ça.',['Eh bien, c\'est entendu.','Bref'],['Nous procéderons donc ainsi.','Soutenu'],['L\'affaire est donc réglée.','Élégant']]],
 l:[[1,'Du coup, je suis parti.','Alors, je suis parti.','C\'est pourquoi je suis parti.','Dès lors, je m\'en suis allé.'],[2,'C\'est un truc de fou.','C\'est incroyable.','C\'est remarquable.','C\'est proprement stupéfiant.']],
 s:[[1,'Content','heureux|Un bonheur plus profond.','joyeux|La joie se voit.','ravi|Très content.','satisfait|On a obtenu ce qu\'on voulait.','enchanté|Content, avec politesse.','comblé|Il ne manque plus rien.','radieux|La joie se lit sur le visage.'],[2,'Donc','ainsi|De cette manière.','alors|Le plus courant.','par conséquent|Conséquence logique.','c\'est pourquoi|Pour expliquer.','dès lors|À partir de là.','partant|Rare et soutenu.']],
 m:[['par conséquent','Donc, en plus soigné.','La salle était fermée ; *par conséquent*, nous avons couru dehors.'],['à vrai dire','Pour être franc.','*À vrai dire*, je ne m\'y attendais pas.']]},
 
 {id:'nuance',t:'Nuancer',can:'Placer « néanmoins » et « certes »',rule:['Certes accorde un point. Néanmoins et toutefois marquent la réserve.','Certes, il est jeune.','Il a néanmoins gagné.','Toutefois, restons prudents.'],
-d:[[1,'Il était blessé ; il a néanmoins combattu.','Il était blessé, mais il a combattu quand même.','« Néanmoins » : malgré cela.'],[1,'Bien que fatigué, j\'irai.','Malgré que je sois fatigué, j\'irai.','« Malgré que » est à éviter.'],[2,'Certes, il est jeune, mais il est prêt.','Ok il est jeune, mais il est prêt.','« Certes » accorde un point avant de répondre.'],[2,'Je viendrai, à moins qu\'il ne pleuve.','Je viendrai, sauf si jamais il pleut pas.','« À moins que » demande le subjonctif.'],[2,'Quoi qu\'il en soit, nous partons.','Quoiqu\'il en soit, nous partons.','« Quoi qu\'il en soit » s\'écrit en deux mots.'],[3,'Si talentueux soit-il, il doit travailler.','Même s\'il est trop fort, il doit travailler.','« Si… soit-il » : quel que soit son talent.']],
 a:[[1,'Il a perdu, mais il s\'est bien battu.',['Il s\'est incliné, non sans avoir vaillamment combattu.','Soutenu'],['Malgré la défaite, il a livré un beau combat.','Élégant'],['Il a perdu ; il n\'a toutefois pas démérité.','Précis']],[2,'C\'est bien, mais c\'est trop cher.',['C\'est certes de qualité, mais le prix est excessif.','Élégant'],['L\'objet me plaît ; son prix, beaucoup moins.','Avec esprit'],['La qualité est là, le prix aussi.','Avec ironie']],[3,'Même si c\'est dur, on continue.',['Si difficile que ce soit, nous poursuivrons.','Soutenu'],['En dépit des difficultés, nous persévérons.','Élégant'],['La tâche est rude ; nous tiendrons bon.','Direct']]],
 l:[[1,'Il a gagné quand même.','Il a pourtant gagné.','Il a toutefois gagné.','Il l\'a néanmoins emporté.'],[2,'Ok, t\'as raison, mais…','D\'accord, mais…','Vous avez raison, cependant…','J\'en conviens ; toutefois…']],
 s:[[1,'Mais','cependant|Le plus sûr.','pourtant|Avec une surprise.','toutefois|Une réserve.','néanmoins|Malgré cela.','en revanche|Pour opposer.','or|Dans un raisonnement.'],[2,'Courageux','brave|Simple et noble.','vaillant|Au combat ou au travail.','intrépide|Sans aucune peur.','audacieux|Il ose.','valeureux|Avec du mérite.','téméraire|Trop courageux, imprudent.']],
 m:[['néanmoins','Malgré cela, pourtant.','Il était blessé ; il a *néanmoins* terminé le combat.'],['certes','Oui, je l\'accorde.','Il est jeune, *certes*, mais il apprend vite.']]},
 
 {id:'syn',t:'Le mot juste',can:'Trouver le mot juste',rule:['Un verbe précis remplace « faire », « dire » et « mettre ».','faire un effort : fournir un effort','dire un secret : confier un secret','mettre du temps : consacrer du temps'],
-d:[[1,'Il a commis une erreur.','Il a fait une erreur.','« Commettre » va avec erreur, faute et crime.'],[1,'Elle m\'a confié un secret.','Elle m\'a dit un secret.','On confie un secret.'],[2,'Ce livre m\'a bouleversé.','Ce livre m\'a trop touché de ouf.','Un seul mot fort suffit.'],[2,'Il a dressé la liste.','Il a fait la liste.','On dresse une liste.'],[2,'Cela pose une difficulté.','Ça fait un problème.','Une difficulté se pose.'],[3,'Il convient d\'agir vite.','Faut faire vite.','« Il convient de » : il est bon de.']],
 a:[[1,'C\'est trop bien.',['C\'est remarquable.','Simple'],['J\'en suis enchanté.','Élégant'],['Voilà qui est admirable.','Soutenu']],[2,'Il parle bien.',['Il s\'exprime avec aisance.','Élégant'],['Il a le verbe facile.','Imagé'],['Son éloquence est certaine.','Soutenu']],[3,'Ça m\'a fait bizarre.',['J\'en ai éprouvé un sentiment étrange.','Soutenu'],['Cela m\'a troublé.','Sobre'],['J\'en suis resté songeur.','Imagé']]],
 l:[[1,'Je suis crevé.','Je suis fatigué.','Je suis épuisé.','Je suis à bout de forces.'],[2,'Il est trop fort.','Il est très fort.','Il est redoutable.','Il est d\'une force peu commune.']],
 s:[[1,'Fatigué','las|Fatigué, avec lassitude.','épuisé|Plus aucune énergie.','éreinté|Après un gros effort.','exténué|Au bout de ses forces.','fourbu|Le corps est lourd.','harassé|Par trop de travail.'],[1,'Difficile','ardu|Demande un effort de l\'esprit.','rude|Dur à supporter.','délicat|Demande du tact.','complexe|Beaucoup d\'éléments.','éprouvant|Use les forces.','épineux|Plein de pièges.'],[2,'Beau','splendide|D\'une beauté éclatante.','élégant|Avec du goût.','sublime|Au plus haut point.','ravissant|Charmant et délicat.','magnifique|Beau et grand.','harmonieux|Bien équilibré.'],[2,'Dire','affirmer|Avec certitude.','déclarer|Officiellement.','confier|En secret.','avouer|À contrecœur.','préciser|Pour être exact.','soutenir|Défendre une idée.'],[3,'Triste','chagriné|Peiné.','morose|Sans entrain.','mélancolique|Une tristesse rêveuse.','abattu|Sans force.','affligé|Une grande peine.','accablé|Écrasé par la peine.']],
 m:[['remarquable','Digne d\'être remarqué.','Tu as fait un travail *remarquable*.'],['volontiers','Avec plaisir.','Je prendrais *volontiers* un café.']]},
 
 {id:'avis',t:'Donner son avis',can:'Donner mon avis avec élégance',rule:['Quelques débuts de phrase remplacent « moi je pense que ».','Il me semble que','J\'estime que','À mon sens'],
-d:[[1,'À mon sens, il mérite de gagner.','Moi personnellement, je pense qu\'il mérite de gagner.','« Moi personnellement » dit deux fois la même chose.'],[1,'Je ne pense pas qu\'il ait raison.','Je ne pense pas qu\'il a raison.','Après « je ne pense pas que » : subjonctif.'],[2,'J\'en suis convaincu.','Je suis sûr de ça à mort.','« Convaincu » suffit.'],[2,'Permettez-moi d\'en douter.','J\'y crois pas trop.','Une façon polie de marquer son désaccord.'],[2,'Je partage votre avis.','Je suis d\'accord avec vous sur ça.','Plus court et plus net.'],[3,'Force est de constater qu\'il progresse.','Faut bien dire qu\'il progresse.','« Force est de constater » : on ne peut le nier.']],
 a:[[1,'J\'ai pas trop aimé ce film.',['Ce film ne m\'a pas convaincu.','Simple et élégant'],['Ce film m\'a laissé sur ma faim.','Imagé'],['Je n\'ai guère apprécié ce film.','Soutenu']],[2,'Je suis pas d\'accord.',['Je ne partage pas cet avis.','Poli'],['Permettez-moi d\'en douter.','Avec esprit'],['Je me vois contraint de vous contredire.','Soutenu']],[3,'Tout le monde sait que c\'est le meilleur.',['Sa supériorité ne fait aucun doute.','Élégant'],['Nul ne conteste son talent.','Soutenu'],['Il est, de l\'avis général, le meilleur.','Mesuré']]],
 l:[[1,'Je kiffe.','J\'aime beaucoup.','J\'apprécie énormément.','J\'y suis très sensible.'],[2,'C\'est nul.','Ce n\'est pas bon.','C\'est décevant.','Cela laisse à désirer.']],
 s:[[1,'Penser','croire|Sans certitude.','estimer|Après réflexion.','considérer|Avec recul.','juger|Avec sévérité parfois.','présumer|On suppose.','songer|Penser à quelque chose.'],[2,'Important','essentiel|On ne peut s\'en passer.','crucial|Tout en dépend.','capital|De premier ordre.','majeur|Plus grand que les autres.','décisif|Il fait la différence.','primordial|Avant tout le reste.']],
 m:[['à mon sens','Selon moi.','*À mon sens*, il faut attendre.'],['tout à fait','Oui, entièrement.','Vous avez *tout à fait* raison.']]},
 
 {id:'tact',t:'Avec tact',can:'Dire non ou critiquer avec tact',rule:['Adoucir au conditionnel, puis proposer.','Je crains de ne pouvoir venir.','Il serait préférable de recommencer.','Puis-je vous suggérer une idée ?'],
-d:[[1,'Je crains de ne pas pouvoir venir.','Je peux pas venir, désolé.','« Je crains de » adoucit le refus.'],[1,'Pourriez-vous répéter, s\'il vous plaît ?','Hein ? Tu peux redire ?','Le conditionnel rend la demande polie.'],[2,'Ce travail gagnerait à être repris.','Ce travail est à refaire.','« Gagnerait à » : la critique ouvre une solution.'],[2,'Je me suis sans doute mal exprimé.','T\'as rien compris.','On prend sur soi, l\'autre reste à l\'aise.'],[3,'Je décline votre offre, avec regret.','Non merci, ça m\'intéresse pas.','« Décliner » : refuser poliment.'],[3,'Je vous saurais gré de me répondre.','Merci de me répondre vite.','« Savoir gré » : être reconnaissant.']],
 a:[[1,'Non, j\'ai pas le temps.',['Je crains de manquer de temps.','Poli'],['Mon emploi du temps ne me le permet pas.','Soigné'],['Ce serait avec plaisir, une autre fois.','Chaleureux']],[2,'T\'es encore en retard.',['Je t\'attendais plus tôt.','Avec tact'],['La ponctualité n\'est pas ton fort.','Avec humour'],['J\'aimerais pouvoir compter sur ton heure d\'arrivée.','Ferme et poli']],[3,'Ton idée est nulle.',['Je ne suis pas certain que ce soit la meilleure voie.','Avec tact'],['L\'idée mérite d\'être retravaillée.','Constructif'],['Permets-moi d\'être plus réservé.','Élégant']]],
 l:[[1,'Laisse-moi tranquille.','J\'aimerais être seul.','Je préférerais rester seul.','Je souhaiterais un moment de solitude.'],[2,'File-moi le sel.','Passe-moi le sel.','Peux-tu me passer le sel ?','Aurais-tu l\'amabilité de me passer le sel ?']],
 s:[[2,'Refuser','décliner|Refuser poliment.','rejeter|Sans hésiter.','repousser|Écarter.','s\'opposer|Dire non à une décision.','écarter|Mettre de côté.','récuser|Refuser l\'autorité de quelqu\'un.'],[2,'Gentil','aimable|Agréable avec les autres.','bienveillant|Il veut votre bien.','attentionné|Il pense aux détails.','prévenant|Il devance vos besoins.','généreux|Il donne.','affable|Accueillant et doux.']],
 m:[['je crains que','Pour annoncer une gêne.','*Je crains que* ce ne soit pas possible.'],['avec plaisir','Oui, volontiers.','*Avec plaisir*, à quelle heure ?']]},
 
 {id:'recit',t:'Raconter',can:'Raconter une histoire avec style',rule:['Pour tenir l\'attention, varier les débuts de phrase.','Ce jour-là, tout a basculé.','À peine était-il entré que…','Contre toute attente, il se releva.'],
-d:[[1,'Soudain, il s\'est relevé.','Et là, d\'un coup, il se relève.','« Soudain » suffit à créer la surprise.'],[1,'Ensuite, nous sommes partis.','Et après, on est partis, quoi.','« Ensuite » remplace « et après ».'],[2,'Contre toute attente, il a gagné.','Personne s\'y attendait, et bah il a gagné.','« Contre toute attente » : une surprise.'],[2,'C\'est l\'homme dont je vous ai parlé.','C\'est l\'homme que je vous ai parlé.','Parler de : « dont ».'],[3,'À peine était-il arrivé qu\'il repartit.','Il était juste arrivé qu\'il est reparti.','« À peine » renverse le sujet et le verbe.'],[3,'Après qu\'il est parti, tout a changé.','Après qu\'il soit parti, tout a changé.','« Après que » est suivi de l\'indicatif.']],
 a:[[1,'Et là, il se passe un truc de fou.',['C\'est alors que tout bascule.','Vif'],['Survient alors l\'inattendu.','Soutenu'],['Personne n\'était prêt pour la suite.','Suspense']],[2,'Le héros est trop fort mais il est seul.',['Sa force est immense ; sa solitude, plus encore.','Élégant'],['Il peut tout vaincre, sauf la solitude.','Imagé'],['Puissant, certes, mais seul.','Bref']],[3,'À la fin j\'ai pleuré.',['La fin m\'a tiré des larmes.','Simple et élégant'],['Je n\'ai pu retenir mes larmes.','Soutenu'],['La fin a eu raison de moi.','Imagé']]],
 l:[[1,'Il s\'est barré.','Il est parti.','Il s\'en est allé.','Il a pris congé.'],[2,'Il a flippé.','Il a eu peur.','Il a pris peur.','L\'effroi l\'a saisi.']],
 s:[[1,'Peur','crainte|Une peur mesurée.','effroi|Une peur qui glace.','angoisse|Une peur sans objet précis.','frayeur|Vive et courte.','terreur|Extrême.','appréhension|Avant que cela n\'arrive.'],[2,'Combat','lutte|Un effort long.','affrontement|Face à face.','duel|À deux.','bataille|À plusieurs.','joute|Un combat dans les règles.','empoignade|Corps à corps.']],
@@ -289,3 +283,177 @@ m:[['contre toute attente','Alors que personne ne le prévoyait.','*Contre toute
 window.SUJETS=['Explique ton métier.','Raconte ta journée d\'hier.','Présente un ami.','Résume un film ou un manga.','Décris l\'endroit où tu vis.','Explique une règle de ton sport.','Raconte un bon souvenir.','Défends un livre que tu aimes.','Parle de ton plat préféré.','Donne un conseil à un débutant.','Raconte un voyage.','Explique pourquoi tu apprends l\'anglais.'];
 window.TICS=[['du coup','par conséquent, dès lors'],['en fait','à vrai dire, en réalité'],['genre','par exemple, environ'],['truc','le mot précis'],['voilà','ne rien dire, simplement']];
 window.FR2=[['image','Les images','Parler avec des images'],['convaincre','Convaincre','Convaincre avec des arguments'],['subj','Le subjonctif','Employer le subjonctif'],['verbe','Verbes précis','Remplacer faire, mettre et avoir'],['oral','Prendre la parole','Ouvrir et conclure un discours'],['remerc','Remercier','Remercier et féliciter avec style'],['repartie','La répartie','Répondre avec esprit'],['ecrit','Bien écrire','Écrire un message soigné'],['emotion','Les émotions','Nommer précisément une émotion'],['fautes','Les fautes courantes','Éviter les fautes courantes'],['soutenu','Les mots rares','Placer un mot rare avec justesse'],['rythme','Le rythme','Varier le rythme de mes phrases']];
+
+// Règle : une mauvaise réponse est toujours crédible, jamais caricaturale. Une seule réponse possible.
+// j conjugue [niv, phrase à trou, verbe, réponses acceptées séparées par |, règle]   w mots à placer [niv, phrase à trous, réponses, intrus, note]
+// c sublime [niv, phrase de départ, phrase avec {bonne|fausse|fausse}, note]
+const PLUS={
+s:{j:[
+[1,"My fighters ___ ready.","be","are","My fighters, c'est « they » : are."],
+[1,"He ___ in Paris.","live","lives","Avec he, le verbe prend un « s »."],
+[1,"I ___ a coach.","be","am|'m","Avec I : am."],
+[2,"She ___ two fights this year.","have","has|'s got|has got","Avec she, have devient has."],
+[2,"He ___ losing.","like (négatif)","doesn't like|does not like","Doesn't, puis le verbe nu."],
+[2,"Every night, the crowd ___ his name.","shout","shouts","The crowd compte comme une seule personne."],
+[2,"My sister ___ English on Mondays.","study","studies","Consonne suivie de y : le y devient « ies »."],
+[3,"Each of them ___ a coach.","have","has|'s got|has got","Each est au singulier."],
+[3,"Fifty euros ___ enough.","be","is|'s","Une somme d'argent est au singulier."]]},
+quest:{j:[
+[1,"Where ___ he live?","do","does","Avec he : does."],
+[1,"___ you see the fight last night?","do","did","Last night, c'est du passé : did."],
+[1,"Where ___ your gloves?","be","are","Gloves est au pluriel."],
+[2,"What time ___ the show start?","do","does","The show, c'est « it » : does."],
+[2,"Why ___ they late yesterday?","be","were","Yesterday et they : were."],
+[2,"How many times did he ___?","win","win","Après did, le verbe reste nu."],
+[3,"Who ___ the belt last year?","win","won","Quand who est le sujet, pas de did."],
+[3,"Who ___ you train with these days?","do","do","Le sujet est you : do."]]},
+past:{j:[
+[1,"We ___ to the gym yesterday.","go","went","Go devient went."],
+[1,"We ___ tired after the trip.","be","were","Avec we au passé : were."],
+[2,"He ___ his hand in 2019.","break","broke","Break devient broke."],
+[2,"They ___ last night.","fight (négatif)","didn't fight|did not fight","Didn't, puis le verbe nu."],
+[2,"He ___ me everything I know.","teach","taught|has taught|'s taught","Teach devient taught."],
+[3,"He ___ him with a left hook in round two.","catch","caught","Catch devient caught."],
+[3,"While I ___, the phone rang.","sleep","was sleeping|slept","Une action en cours : was, puis -ing."],
+[3,"I ___ asleep when you called.","be","was","Avec I au passé : was."]]},
+perf:{j:[
+[1,"I ___ him yesterday.","see","saw","Yesterday est fini : passé simple."],
+[1,"Have you ever ___ sushi?","eat","eaten","Après have : eaten."],
+[2,"I ___ him since 2015.","know","have known|'ve known","Since 2015 et encore vrai : have known."],
+[2,"She ___ yet.","arrive (négatif)","hasn't arrived|has not arrived","Avec yet : hasn't, puis le participe."],
+[2,"They ___ in 2020.","meet","met","Une date passée : passé simple."],
+[2,"I have ___ this book twice.","read","read","Read ne change pas à l'écrit."],
+[3,"He ___ here for ten years, and he still loves it.","live","has lived|has been living|'s lived|'s been living","L'action dure encore : has lived."],
+[3,"We ___ three fights so far this year.","win","have won|'ve won","So far : jusqu'à maintenant, donc have won."]]},
+fut:{j:[
+[1,"He is going to ___ on Saturday.","fight","fight","Après going to, le verbe reste nu."],
+[1,"I promise I ___ you tonight.","call","will call|'ll call|am going to call|'m going to call","Une promesse : will."],
+[2,"Look, he ___ to win!","go","is going|'s going","On le voit déjà : is going to."],
+[2,"Don't worry, it ___ fine tomorrow.","be","will be|'ll be|is going to be|'s going to be","Pour rassurer : will be."],
+[3,"If he ___ tomorrow, we will celebrate.","win","wins","Après if, le présent, jamais will."],
+[3,"When she ___, tell me.","arrive","arrives|has arrived|'s arrived","Après when, le présent, jamais will."],
+[3,"I promise I ___ late tomorrow.","be (négatif)","won't be|will not be|'ll not be|'m not going to be|am not going to be","Will not se contracte en won't."]]},
+pres:{j:[
+[1,"I ___ 34 years old.","be","am|'m","L'âge se dit avec be."],
+[1,"She ___ from Lyon.","come","comes","Avec she, le verbe prend un « s »."],
+[2,"He ___ professional in 2021.","turn","turned","Une date passée : passé simple."],
+[2,"I enjoy ___ with beginners.","work","working","Après enjoy : -ing."],
+[3,"I look forward to ___ you.","meet","meeting","Après look forward to : -ing."],
+[3,"He is used to ___ up early.","wake","waking","Après be used to : -ing."],
+[3,"We ___ together since 2020.","work","have worked|have been working|'ve worked|'ve been working","Since 2020 et encore vrai : have."]]},
+
+tics:{d:[
+[1,"Il a réussi grâce à ton aide.","Il a réussi à cause de ton aide.","« Grâce à » pour un résultat heureux."],
+[1,"C'est la raison pour laquelle je pars.","C'est la raison pourquoi je pars.","La raison pour laquelle."],
+[2,"Finalement, il a renoncé.","Au final, il a renoncé.","« Au final » est critiqué ; « finalement » est sûr."],
+[2,"Par conséquent, nous partons.","Donc par conséquent, nous partons.","Les deux mots disent la même chose."],
+[3,"Il est tard ; aussi dois-je partir.","Il est tard ; aussi je dois partir.","« Aussi » au sens de « donc » inverse le sujet."],
+[3,"Je suis parti, car il était tard.","Je suis parti, car en effet il était tard.","« Car » et « en effet » font double emploi."]],
+w:[
+[1,"La salle était fermée ; nous avons ___ couru dehors, ce qui, ___, nous a fait du bien.",["donc","à vrai dire"],["car","faute de"],"« Donc » conclut, « à vrai dire » confie."],
+[2,"Il s'est blessé en mars ; ___, il a revu ses ambitions, ___ de pouvoir s'entraîner.",["dès lors","faute"],["puisque","quitte"],"« Faute de » : parce que cela manque."],
+[2,"La réunion a commencé sans lui ___ de son retard ; c'est ___ il ignore notre décision.",["en raison","pourquoi"],["à cause que","pour ça"],"« Pour ça » demanderait « que »."],
+[3,"Le budget a fondu, ___ l'abandon du projet ; nul ne s'en étonne, ___ les retards s'accumulaient.",["d'où","puisque"],["par conséquent","dès lors"],"« D'où » se place devant un nom."],
+[3,"Il n'a pas répondu, si ___ que je m'interroge ; ___ dit, je suis inquiet.",["bien","autrement"],["tant","à vrai"],"« Si bien que » : une conséquence."]],
+c:[
+[2,"En fait, j'ai pas compris ce qu'il voulait.","{À vrai dire|Au final|À vrai parler}, je n'ai pas {saisi|réalisé|conçu} {ce qu'il|ce dont il|de quoi il} voulait.","On veut quelque chose : « ce que », et non « ce dont »."],
+[3,"Du coup, on a changé de plan.","{Aussi avons-nous|Aussi nous avons|Du fait nous avons} {revu|solutionné|révolu} notre plan.","« Aussi » en tête de phrase inverse le sujet."],
+[2,"C'est pour ça qu'il est venu me voir.","C'est la raison {pour laquelle|que|dont} il est venu me {trouver|visiter|parvenir}.","On visite un lieu, pas une personne."],
+[2,"Il a raté son train, du coup il est arrivé tard.","Il a manqué son train, {si bien qu'il|de peur qu'il|à moins qu'il} est arrivé {tardivement|tardif|sur le tard}.","« Sur le tard » : à un âge avancé."]]},
+
+nuance:{d:[
+[1,"Bien qu'il soit fatigué, il viendra.","Bien qu'il est fatigué, il viendra.","« Bien que » demande le subjonctif."],
+[1,"Malgré sa blessure, il a combattu.","Malgré qu'il soit blessé, il a combattu.","« Malgré » est suivi d'un nom."],
+[2,"Quoi qu'il en soit, nous partons.","Quoiqu'il en soit, nous partons.","En deux mots : peu importe la chose."],
+[2,"Quoique jeune, il est prêt.","Quoi que jeune, il est prêt.","En un mot : bien que."],
+[2,"Il est doué, mais il manque de patience.","Il est doué, mais cependant il manque de patience.","Un seul mot d'opposition suffit."],
+[3,"Si talentueux soit-il, il doit travailler.","Si talentueux qu'il est, il doit travailler.","« Si… soit-il » demande le subjonctif."]],
+w:[
+[1,"Il est ___ jeune, mais redoutable ; ___ sa petite taille, il ne recule jamais.",["certes","malgré"],["bien que","quoique"],"« Malgré » est suivi d'un nom."],
+[2,"Il a tenu trois rounds, ___ épuisé, et n'a ___ jamais baissé les mains.",["bien que","pourtant"],["malgré","en dépit"],"« Bien que » peut précéder un adjectif."],
+[2,"Je l'apprécie ; je ne partage ___ pas son avis, ___ à le décevoir.",["toutefois","quitte"],["malgré","afin"],"« Quitte à » : en acceptant ce risque."],
+[3,"Son frère est bavard ; lui, ___, parle peu, ___ on l'interroge sur son métier.",["en revanche","sauf si"],["au contraire de","à moins de"],"« En revanche » oppose deux personnes."],
+[3,"Il a beau être ___, il n'en reste pas ___ humble.",["célèbre","moins"],["célébrité","autant"],"« Il n'en reste pas moins » : malgré tout."]],
+c:[
+[2,"C'est bien, mais c'est trop cher.","L'offre est {certes|malgré|quoique} séduisante, {mais|mais cependant|or mais} le prix me paraît {excessif|trop excessif|excédé}.","« Trop excessif » dit deux fois la même chose."],
+[3,"Il a perdu, mais il s'est bien battu.","Il {s'est incliné|a été incliné|s'est penché}, {non sans avoir|non sans qu'il a|sans non avoir} {livré|délivré|rendu} un beau combat.","On livre un combat."],
+[2,"Même s'il est blessé, il veut y aller.","{Bien qu'il soit|Bien qu'il est|Malgré qu'il soit} blessé, il tient {à|de|pour} y aller.","« Bien que » et le subjonctif ; « tenir à »."],
+[3,"T'as raison, mais c'est risqué.","{J'en conviens|Je le conviens|J'y conviens} ; {il n'en demeure pas moins|il n'en demeure que moins|il ne s'en demeure pas moins} que l'entreprise est risquée.","On convient de quelque chose : « j'en conviens »."]]},
+
+syn:{d:[
+[1,"Il faut résoudre ce problème.","Il faut solutionner ce problème.","« Résoudre » est le verbe juste."],
+[1,"Je me rappelle ce combat.","Je me rappelle de ce combat.","On se rappelle quelque chose, on se souvient de quelque chose."],
+[2,"Elle a pallié ce manque.","Elle a pallié à ce manque.","« Pallier » se passe de « à »."],
+[2,"Cette décision touchera tout le monde.","Cette décision impactera tout le monde.","« Impacter » est un anglicisme critiqué."],
+[3,"Il a recouvré la santé.","Il a recouvert la santé.","« Recouvrer » : retrouver. « Recouvrir » : couvrir."],
+[3,"Nous avons atteint notre objectif.","Nous avons rempli notre objectif.","On atteint un objectif, on remplit une mission."]],
+w:[
+[1,"Il a ___ une faute, puis a ___ ses excuses.",["commis","présenté"],["procédé","rendu"],"On commet une faute, on présente des excuses."],
+[2,"Elle ___ un profond respect à son maître et lui ___ ses secrets.",["voue","confie"],["tient","consacre"],"On voue du respect, on confie un secret."],
+[2,"Avant de ___ une décision, il faut ___ le pour et le contre.",["prendre","peser"],["faire","compter"],"On pèse le pour et le contre."],
+[3,"Le juge a ___ une enquête, qui a ___ des faits troublants.",["ordonné","révélé"],["commandité","dévoué"],"« Commanditer » : financer, souvent en secret."],
+[3,"Il a ___ les soupçons en ___ un silence obstiné.",["éveillé","gardant"],["allumé","tenant"],"On éveille les soupçons, on garde le silence."]],
+c:[
+[2,"Il m'a dit que j'avais fait une erreur.","Il m'a fait {remarquer|part|savant} que j'avais {commis|procédé|perpétré} une erreur.","On perpètre un crime, on commet une erreur."],
+[2,"Ce livre m'a trop touché.","Ce livre m'a {profondément|trop|grandiosement} {ému|émotionné|émouvant} ; j'en {garde|tiens|maintiens} un vif souvenir.","« Émouvoir » donne « ému »."],
+[3,"Il a fait beaucoup d'efforts pour y arriver.","Il a {fourni|rendu|procuré} des efforts {considérables|conséquents|considérés} pour {y parvenir|en parvenir|le parvenir}.","« Conséquent » ne veut pas dire « important »."],
+[3,"Ça fait un problème.","Cela {soulève|surélève|élève} une difficulté qu'il nous faut {surmonter|surpasser|sursauter}.","On soulève une difficulté, puis on la surmonte."]]},
+
+avis:{d:[
+[1,"Je ne pense pas qu'il ait raison.","Je ne pense pas qu'il a raison.","Après « je ne pense pas que » : subjonctif."],
+[1,"À mon avis, il a tort.","À mon avis, je pense qu'il a tort.","L'un ou l'autre, jamais les deux."],
+[2,"Quant à moi, je préfère attendre.","Tant qu'à moi, je préfère attendre.","« Quant à » : en ce qui concerne."],
+[2,"C'est ce dont je suis convaincu.","C'est ce que je suis convaincu.","Convaincu de quelque chose : « dont »."],
+[3,"Il me semble que c'est juste.","Il me semble que ce soit juste.","« Il me semble que » : indicatif."],
+[3,"Force est de constater qu'il progresse.","Force est à constater qu'il progresse.","L'expression est « force est de »."]],
+w:[
+[1,"À mon ___, il mérite sa victoire ; je n'en ___ pas un instant.",["sens","doute"],["point","soupçonne"],"« Douter de » donne « j'en doute »."],
+[2,"Les autres hésitent ; ___ à moi, je ___ que le risque en vaut la peine.",["quant","considère"],["quand","partage"],"« Quant à », avec un t."],
+[2,"Il me ___ que vous avez raison, bien ___ rien ne soit prouvé.",["semble","que"],["pense","quand"],"« Bien que » demande le subjonctif : soit."],
+[3,"Sa méthode me dérange à tel ___ que je ne ___ l'approuver.",["point","saurais"],["mesure","puisse"],"« Je ne saurais » : je ne peux pas, en soutenu."],
+[3,"Permettez-moi d'en ___ : ___ n'est moins certain.",["douter","rien"],["hésiter","aucun"],"« Rien n'est moins certain » : c'est très douteux."]],
+c:[
+[2,"Moi je trouve que c'est pas juste.","À mon {sens|point de vue|regard}, cette décision {manque|se manque|est manquée} d'équité.","On dit « de mon point de vue », avec « de »."],
+[2,"J'ai pas trop aimé ce film.","{Je n'ai guère|Je n'ai pas guère|J'ai guère} {goûté|dégusté|savouré de} ce film.","« Ne… guère » : pas beaucoup. « Pas » est en trop."],
+[2,"Je suis pas d'accord, et je vais te dire pourquoi.","Je ne {partage|rejoins à|concorde} pas ton avis, et je {m'en|m'y|me l'} explique volontiers.","On s'explique de quelque chose : « je m'en explique »."],
+[3,"Tout le monde sait que c'est le meilleur.","{Nul n'ignore|Nul n'est sans ignorer|Nul ne l'ignore} qu'il est {sans rival|sans pareille|hors de paire}.","« N'être pas sans savoir », jamais « sans ignorer »."]]},
+
+tact:{d:[
+[1,"Si j'avais su, je serais venu.","Si j'aurais su, je serais venu.","Après « si », jamais de conditionnel."],
+[1,"Je vous prie de m'excuser.","Je m'excuse.","On demande pardon, on ne se l'accorde pas."],
+[2,"Je vous saurais gré de me répondre.","Je vous serais gré de me répondre.","L'expression est « savoir gré »."],
+[2,"Je crains qu'il ne soit trop tard.","Je crains qu'il est trop tard.","« Craindre que » demande le subjonctif."],
+[3,"Ce travail gagnerait à être repris.","Ce travail gagnerait d'être repris.","« Gagner à » : tirer avantage."],
+[3,"Auriez-vous l'amabilité de m'attendre ?","Auriez-vous l'amabilité à m'attendre ?","L'amabilité de faire quelque chose."]],
+w:[
+[1,"Je ___ de ne pouvoir venir ; j'en suis sincèrement ___.",["crains","navré"],["doute","regretté"],"« Je crains de » adoucit le refus."],
+[2,"Je vous ___ gré de bien ___ me répondre.",["saurais","vouloir"],["serais","pouvoir"],"« Savoir gré » : être reconnaissant."],
+[2,"Votre texte ___ à être raccourci ; il n'en serait que plus ___.",["gagnerait","percutant"],["mériterait","percuté"],"« Gagner à », mais « mériter de »."],
+[3,"Sans vouloir vous ___, il me semble que vous faites ___ route.",["offenser","fausse"],["offusqué","mauvais"],"« Faire fausse route » : se tromper."],
+[3,"Je ne ___ accepter, ___ touché que je sois par votre offre.",["saurais","si"],["puisse","tel"],"« Si touché que je sois » : bien que très touché."]],
+c:[
+[2,"Non, j'ai pas le temps.","Je crains {de manquer|que je manque|à manquer} de temps ; ce sera {avec plaisir|à plaisir|de plaisir} une autre fois.","« À plaisir » veut dire : sans raison, par caprice."],
+[2,"Réponds-moi vite.","Je vous {saurais gré|serais gré|saurais grâce} de me répondre dans les {meilleurs|plus meilleurs|mieux} délais.","On sait gré, on rend grâce."],
+[3,"T'as rien compris.","Je me suis {sans doute|sans doutes|sans nul doutes} mal exprimé ; permettez {que je reprenne|que je reprends|à moi de reprendre}.","« Permettre que » demande le subjonctif."],
+[3,"C'est à refaire, mais l'idée est bonne.","Ce travail {gagnerait à|gagnerait d'|bénéficierait d'} être repris ; l'idée, {elle|au contraire de|quand à elle}, est bonne.","On écrit « quant à elle », avec un t."]]},
+
+recit:{d:[
+[1,"Il ouvrit la porte et sortit.","Il ouvra la porte et sortit.","Ouvrir au passé simple : il ouvrit."],
+[1,"C'est l'homme dont je vous ai parlé.","C'est l'homme que je vous ai parlé.","Parler de quelqu'un : « dont »."],
+[2,"Soudain, la lumière s'éteignit.","Soudain, la lumière s'éteigna.","Éteindre au passé simple : il éteignit."],
+[2,"À peine était-il arrivé qu'il repartit.","À peine qu'il était arrivé, il repartit.","« À peine » en tête inverse le sujet."],
+[2,"Avant qu'il ne parte, elle lui parla.","Avant qu'il ne part, elle lui parla.","« Avant que » demande le subjonctif."],
+[3,"Après qu'il est parti, tout a changé.","Après qu'il soit parti, tout a changé.","« Après que » : indicatif, car le fait est réel."]],
+w:[
+[1,"La nuit tombait ; ___, un cri ___ le silence.",["soudain","déchira"],["aussitôt que","cassa"],"Un cri déchire le silence."],
+[2,"À ___ avait-il franchi la porte ___ la salle se leva.",["peine","que"],["moins","dont"],"« À peine… que » : deux actions presque en même temps."],
+[2,"Le favori s'inclina, ___ toute attente, ___ avoir mené deux rounds.",["contre","après"],["malgré","avant"],"« Contre toute attente » : une surprise."],
+[3,"Il se releva tant ___ que mal, la foule ___ son nom.",["bien","scandant"],["mieux","scanda"],"« Tant bien que mal » : avec difficulté."],
+[3,"C'est alors que ___ le champion, ___ nul n'attendait plus.",["surgit","que"],["surgi","dont"],"On attend quelqu'un : « que »."]],
+c:[
+[2,"Et là, tout change.","C'est {alors|lors|or} que tout {bascule|se bascule|chavire à}.","« Basculer » s'emploie sans « se »."],
+[3,"Il a eu très peur.","{L'effroi|L'effroyable|L'effarant} le {saisit|saisissa|saisa}.","« L'effroi » est le nom ; saisir donne « saisit »."],
+[2,"Il s'est levé et il est parti sans rien dire.","Il se leva et {prit congé|prit le congé|rendit congé} sans mot {dire|dit|disant}.","« Sans mot dire » : l'infinitif après « sans »."],
+[3,"À la fin, tout le monde pleurait.","Au {dénouement|dénuement|dénouage}, nul {ne put|ne pût|put} retenir ses larmes.","« Dénuement » : la misère. « Dénouement » : la fin."]]}
+};
+for(const s of [...window.EN,...window.FR])Object.assign(s,PLUS[s.id]);

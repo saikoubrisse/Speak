@@ -6,6 +6,8 @@ Petite appli web de Saïkou : anglais (10 min par jour) et français élégant (
 - Toujours en français, simple, franc. Ne jamais dire qu'une chose marche sans l'avoir testée.
 - Décidé : anglais et français séparés ; la flamme monte seulement si les deux sont faits dans la journée, aucun jour de repos ; compteur de bonnes réponses d'affilée ; pas de points ni de ceintures ; « Ce que je sais faire » ; revanche de la semaine sur ses erreurs ; plus dur après 5 bonnes réponses d'affilée, plus facile après 2 erreurs ; ce qui est su disparaît ; ses phrases dites à voix haute sont corrigées à la fin de la partie.
 - Couleurs vives, une par jeu ; coq (il l'enlèvera peut-être) ; pas d'emojis, pas de boutons + et −, rien qui saute.
+- Exercices : une mauvaise réponse est toujours crédible (une faute que font aussi les gens instruits), jamais caricaturale ; une seule réponse possible ; verdict clair, juste ou faux. « Dis-le autrement » seulement avec l'IA, car sans elle on ne sait pas si c'est réussi. Majuscule au début de tout texte affiché seul.
+- Une partie quittée reprend à la même question (`hold` / `resume`, `speak-g` ; enregistrements dans le cache `sp-voix`). Correction toujours réécoutable. Après le micro, attendre avant de parler (`say`), sinon la voix est hachée sur iPhone.
 - `contenu.js` : programme de départ, format expliqué en tête. `index.html` : toute l'appli. `sw.js` : hors ligne.
 - L'IA (Gemini, gratuite) corrige la voix et écrit la suite sans fin (`refill`). Sans clé, tout marche en s'évaluant soi-même. La clé reste dans l'appareil (`sp-key`), jamais ici : le dépôt est public.
 - Progression dans l'appareil (`speak-2`), à sauvegarder dans Réglages. Ne jamais changer l'énoncé d'une question sans raison : son identifiant en dépend.
