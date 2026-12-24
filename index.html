@@ -24,7 +24,7 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke
 .end{flex-shrink:0;position:sticky;bottom:0;z-index:1;background:var(--bg);padding-top:10px;display:flex;flex-direction:column;gap:12px;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
 .tiles{display:flex;flex-direction:column;gap:10px}.wrap{display:flex;flex-wrap:wrap;gap:15px 11px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
 .tile{min-height:60px;padding:11px 17px;border-radius:20px;background:#fff;color:var(--k);font-size:18px;line-height:1.3;font-weight:500;transition:transform .12s}.two .tile{min-height:70px;padding:8px;font-size:17px;overflow-wrap:anywhere}
-[data-a="okp"]{position:sticky;bottom:14px;z-index:2;flex-shrink:0}[data-a="okp"]:disabled{opacity:1;background:var(--s);color:#fff}.wrap .tile{min-height:48px;padding:8px 14px;border-radius:24px}.tile.g{background:var(--ok);color:#fff}.tile.r{background:var(--no);color:#fff}.tile.r2{background:#5E1115;color:#fff}.tile.s{background:#CDE3FF}.tile.o{visibility:hidden}
+[data-a="okp"]{position:sticky;bottom:14px;z-index:2;flex-shrink:0}[data-a="okp"]:disabled{opacity:1;background:var(--s);color:#fff}.left{width:52px;text-align:right;font-size:15px;font-weight:500;flex-shrink:0}.live{min-height:72px;padding:14px 18px;border-radius:20px;background:#fff;color:#1B1B22;font-size:20px;line-height:1.35;font-weight:500}.live.e{color:#5A5D68;font-size:16px;font-weight:400}.btn.rec{background:#FFD9D6;color:#A3130F}.wrap .tile{min-height:48px;padding:8px 14px;border-radius:24px}.tile.g{background:var(--ok);color:#fff}.tile.r{background:var(--no);color:#fff}.tile.r2{background:#5E1115;color:#fff}.tile.s{background:#CDE3FF}.tile.o{visibility:hidden}
 .tile .n{display:inline-flex;width:32px;height:32px;border-radius:16px;background:rgba(0,0,0,.12);align-items:center;justify-content:center;flex-shrink:0;margin-right:13px}
 .foot:has(.sheet){position:sticky;bottom:0;z-index:2}.foot{flex-shrink:0;height:calc(186px + env(safe-area-inset-bottom));margin:0 -20px}
 .sheet{height:100%;padding:18px 20px calc(24px + env(safe-area-inset-bottom));border-radius:28px 28px 0 0;background:#fff;color:var(--k);display:flex;flex-direction:column;justify-content:space-between;animation:up .28s ease-out}.sheet b.v{font-size:21px;font-weight:900}.sheet .btn{color:#fff}
@@ -115,7 +115,7 @@ const GS=()=>{try{return JSON.parse(raw('speak-g'))||{}}catch{return{}}};
 const held=l=>{const g=GS()[l];return g&&g.d>=day(-1)&&g.G.every(s=>(!s.id||BY[s.id])&&(!s.b||s.b.every(i=>BY[i]))&&(!s.sid||skills(l).some(k=>k.id===s.sid)))?g:null};
 function drop(l){const a=GS();delete a[l];put('speak-g',JSON.stringify(a));clipsPut(l,[])}
 function hold(){const g=game,s=g.G[g.i],a=GS();if(!s)return;const over=u.res?!u.res.self:s.k==='r'&&u.shown&&g.clips.some(c=>c.it===s.it)||u.done&&u.v!==undefined;
- a[g.l]={d:day(),l:g.l,kind:g.kind,S:g.S,i:g.i+(over?1:0),ok:g.ok,t:g.t,mute:g.mute,won:g.won,bad:g.bad.map(i=>i.id),good:g.good.map(i=>i.id),G:g.G.map(s=>({k:s.k,id:s.it?.id,again:s.again,chk:s.chk,t:s.t,sid:s.s?.id,b:s.b?.map(i=>i.id),n:s.n==null?undefined:s.n+(s.k==='boss'&&u.show&&(g.mute||u.said?.ok)&&s===g.G[g.i]?1:0)}))};put('speak-g',JSON.stringify(a))}
+ a[g.l]={d:day(),sec:g.sec,ex:g.ex,l:g.l,kind:g.kind,S:g.S,i:g.i+(over?1:0),ok:g.ok,t:g.t,mute:g.mute,won:g.won,bad:g.bad.map(i=>i.id),good:g.good.map(i=>i.id),G:g.G.map(s=>({k:s.k,id:s.it?.id,again:s.again,chk:s.chk,t:s.t,sid:s.s?.id,b:s.b?.map(i=>i.id),n:s.n==null?undefined:s.n+(s.k==='boss'&&u.show&&(g.mute||u.said?.ok)&&s===g.G[g.i]?1:0)}))};put('speak-g',JSON.stringify(a))}
 const clipsPut=async(l,c)=>{try{const C=await caches.open('sp-voix');c.length?await C.put('voix-'+l,new Response(JSON.stringify(c.map(c=>({id:c.it.id,b:c.b}))))):await C.delete('voix-'+l)}catch{}};
 async function resume(l){const g=held(l);audio();let c=[];try{const r=await(await caches.open('sp-voix')).match('voix-'+l);if(r)c=(await r.json()).filter(c=>BY[c.id]&&c.b).map(c=>({it:BY[c.id],b:c.b}))}catch{}
  game={...g,G:g.G.map(s=>({...s,it:s.id&&BY[s.id],s:s.sid&&skills(l).find(k=>k.id===s.sid),b:s.b?.map(i=>BY[i])})),bad:g.bad.map(i=>BY[i]).filter(Boolean),good:g.good.map(i=>BY[i]).filter(Boolean),clips:c,res:null,was:l!=='mix'&&done(l),okd:!!today().ok};go()}
@@ -129,7 +129,16 @@ function start(l,kind='',S=cur(l).id){
  else if(l==='en'){if(!sk(S).seen)G.push({k:'rule',s:skills(l).find(s=>s.id===S)});'jqrpejfrijer'.split('').forEach(add);const b=[];used.boss=1;for(let n=0;n<5;n++){const i=pick(l,'r',S,used);if(i)b.push(i)}G.push({k:'boss',b,n:0})}
  else{if(st.mis&&st.mis.d<day()&&!st.mis.ok)G.push({k:'mc'});if(!sk(S).seen)G.push({k:'rule',s:skills(l).find(s=>s.id===S)});'wcdswlc'.split('').forEach(add);if(ai())add('a');if(ai())G.push({k:'x',t:SUJETS[st.n%SUJETS.length]});add('d');if(st.mis?.d!==day())G.push({k:'m'})}
  st.n++;game={l,kind,S,G,i:0,ok:0,bad:[],good:[],won:[],clips:[],mute:false,res:null,was:done(l),okd:!!today().ok};go()}
-function go(){const s=game.G[game.i];if(!s)return finish();if(!game.pre){game.pre=1;preload(game)}view='play';u={};clearInterval(tm);T0=Date.now();
+/* C'est le temps qui décide de la fin : des questions s'ajoutent, au rythme de chacun, jusqu'à la durée choisie. Le boss (ou la mission) reste pour la fin. */
+const timed=g=>g&&!g.kind&&(g.l==='en'||g.l==='fr'),goalSec=g=>st.goal[g.l]*60;
+function extend(){const g=game,s=g.G[g.i],l=g.l;if(!timed(g))return;const end=x=>['boss','m'].includes(x.k),late=(g.sec||0)>=goalSec(g)-(l==='en'?Math.min(150,Math.max(30,3*(g.sec||0)/(g.i||1))):0);
+ /* L'heure est là : on passe au boss. Les erreurs non reprises reviennent les jours suivants. */
+ if(late&&g.pre&&s&&!end(s)&&!s.chk){const e=g.G.findIndex((x,i)=>i>g.i&&end(x));g.G.splice(g.i,(e<0?g.G.length:e)-g.i);return}
+ if((s?late:g.i&&done(l))||s&&!end(s)||s?.n||g.G.length>150)return;
+ const S=cur(l).id;if(S!==g.S&&sk(g.S).done&&!sk(S).seen){g.S=S;return g.G.splice(g.i,0,{k:'rule',s:skills(l).find(k=>k.id===S)})}
+ const used=new Set(g.G.flatMap(x=>x.b?x.b.map(i=>i.id):x.it?[x.it.id]:[])),K=l==='en'?'jqrfpejqifr':'dwcsdwlc'+(ai()?'a':'');g.ex=g.ex||0;used.due=g.ex%3?9:0;
+ for(let n=0;n<K.length;n++){const k=K[g.ex++%K.length],it=pick(l,k,S,used);if(it)return g.G.splice(g.i,0,{k,it})}}
+function go(){extend();const s=game.G[game.i];if(!s)return finish();if(!game.pre){game.pre=1;preload(game)}else preload({G:[s]});view='play';u={};clearInterval(tm);T0=Date.now();
  const x=s.it?.x;
  if('qei'.includes(s.k))u.o=shuf(s.k==='e'?[x[1],x[2],x[3]]:x.slice(2,5)),u.good=s.k==='e'?x[1]:x[2];
  if(s.k==='d')u.o=shuf([x[1],x[2]]),u.good=x[1];
@@ -140,7 +149,7 @@ function go(){const s=game.G[game.i];if(!s)return finish();if(!game.pre){game.pr
  if(s.k==='c')u.pt=x[2].split(/\{(.*?)\}/).map((t,i)=>i%2?t.split('|')[0]:t),u.op=[...x[2].matchAll(/\{(.*?)\}/g)].map(m=>shuf(m[1].split('|'))),u.f=[],u.cur=0;
  if(s.k==='m'){const L=skills('fr').flatMap(k=>k.m||[]),C=cur('fr').m||[];const old=st.old||[];u.m=[...C,...L].find(m=>!old.includes(m[0]))||L[st.n%L.length]}
  if(s.k==='r'||s.k==='boss'&&s.n<s.b.length)tiles(s);
- draw();if('jsa'.includes(s.k))$('#txt')?.focus();if('sa'.includes(s.k)&&$('#txt'))count();
+ draw();if(s.k==='j'||'sa'.includes(s.k)&&!canHear())$('#txt')?.focus();if('sa'.includes(s.k)&&$('#txt'))count();
  if(s.k==='q'&&game.kind!=='test'){const N=(15-2*Math.min(4,st.lv.en))*1000;tm=setInterval(()=>{const p=1-(Date.now()-T0)/N,b=$('.bar.t i');if(b)b.style.width=Math.max(0,p*100)+'%';if(p<=0){clearInterval(tm);u.late=1;choose(-1)}},200)}
  if(s.k==='e')say(x[1],1);if(s.k==='i')say(x[1])}
 const phrase=s=>s.k==='boss'?s.b[s.n]:s.it;
@@ -148,7 +157,7 @@ const phrase=s=>s.k==='boss'?s.b[s.n]:s.it;
 const TRAP=Object.fromEntries('have:has|has:have|is:are|are:is|was:were|were:was|do:does|does:do|don’t:doesn’t|doesn’t:don’t|did:does|didn’t:doesn’t|for:since|since:for|at:in|on:at|from:of|much:many|yet:already|him:he|met:meet|been:be|seen:saw|taught:teached|won:winned|known:knew|lost:lose|finished:finish|arrived:arrive|eaten:ate|coaching:coach|meeting:meet|training:train|sleeping:sleep|fighting:fight|wins:win|starts:start|finishes:finish|depends:depend|start:starts|give:gave|speaks:speak|speak:speaks|trains:train|fights:fight|eat:eats|know:knows|knows:know|stronger:more|good:well|like:likes|won’t:don’t|losing:lose|improving:improve|listened:listen|loss:lose|wants:want|come:came|sleep:slept|ate:eated|lived:live|working:work|backs:back'.split('|').map(t=>t.split(':')));
 const bare=t=>ty(t).replace(/[.?!,]/g,'');
 function tiles(s){const x=phrase(s).x,W=bare(x[2]).split(' ').map((t,i)=>i||/^I(’|$)/.test(t)?t:t.charAt(0).toLowerCase()+t.slice(1)),P=typeof x[3]==='string'?ty(x[3]).split(' '):shuf([...new Set(W.map(w=>TRAP[w]).filter(Boolean))]).slice(0,2);u.w=shuf([...W,...P.filter(t=>!W.includes(t))].map((t,i)=>({t,i})));u.a=[]}
-const spent=c=>{const t=Math.min(c||45,(Date.now()-T0)/1000);T0=Date.now();const d=today();d[game.l==='mix'?game.G[game.i]?.it?.l||'en':game.l]+=t;if(done('en')&&done('fr'))d.ok=1;save()};
+const spent=c=>{const t=Math.min(c||45,(Date.now()-T0)/1000);T0=Date.now();if(game)game.sec=(game.sec||0)+t;const d=today();d[game.l==='mix'?game.G[game.i]?.it?.l||'en':game.l]+=t;if(done('en')&&done('fr'))d.ok=1;save()};
 function judge(ok,note,v){const s=game.G[game.i],it=s.it;clearInterval(tm);snd(ok?'ok':'no');u.done=1;u.v=ok;u.note=note;u.title=v||(ok?'Exact':'Pas tout à fait');
  if(it&&!s.again){if(game.kind==='test')(game.t=game.t||{})[it.sk]=(game.t?.[it.sk]||0)+(ok?1:0),game.ok+=ok?1:0;
   else{mark(it,ok);if(ok){game.ok++;game.good.push(it)}else if(s.chk)game.bad.push(it);else{game.bad.push(it);const c={...s,again:1},e=game.G.findIndex(g=>['boss','m'].includes(g.k));e<0?game.G.push(c):game.G.splice(Math.max(e,game.i+1),0,c)}}}
@@ -168,7 +177,7 @@ function reason(s){if(!s.it||!'qjfdwc'.includes(s.k)||game.kind==='test')return 
 /* Une autre question de la même règle, sinon du même thème. */
 function twin(s){const R=ruleOf(s.it),now=new Set(game.G.slice(0,game.i+1).map(g=>g.it?.id)),all=new Set(game.G.map(g=>g.it?.id)),L=POOL[s.it.l].filter(i=>'qjfdwc'.includes(i.k)&&i.id!==s.it.id&&(R?ruleOf(i)===R:i.sk===s.it.sk&&i.k===s.k));
  return shuf(L.filter(i=>!all.has(i.id)))[0]||shuf(L.filter(i=>!now.has(i.id)))[0]||shuf(L)[0]}
-function next(){const s=game.G[game.i];hush();spent(['s','a','x'].includes(s.k)?90:45);game.i++;go()}
+function next(){const s=game.G[game.i];if(u.score){const f=u.score;u.score=null;f()}hush();spent(['s','a','x'].includes(s.k)||u.ask?90:45);game.i++;go()}
 function choose(i){if(u.done)return;const s=game.G[game.i],x=s.it.x;u.p=i;judge(i>=0&&u.o[i]===u.good,x[s.k==='d'?3:s.k==='e'?4:5],u.late&&i<0?'Trop tard':0);if(s.k!=='d'&&s.k!=='e'){const U=u;setTimeout(()=>u===U&&say(label(s.it)),450)}}
 function finish(){clearInterval(tm);const g=game;drop(g.l);
  if(g.kind==='test'){for(const s of EN)if(g.t?.[s.id]===2)sk(s.id).done=day();st.tested=day();if(g.ok>=8)st.lv.en=2;if(g.ok>=11)st.lv.en=3}
@@ -179,6 +188,9 @@ function finish(){clearInterval(tm);const g=game;drop(g.l);
 const btn=(a,t,x='',c='btn')=>`<button class="${c}" data-a="${a}" ${x}>${t}</button>`;
 const top=(t,a='home')=>`<div class="row">${btn(a,ic(I.back),'aria-label="Retour"','ib')}<h1>${t}</h1></div>`;
 const bar=(p,c='')=>`<div class="bar ${c}"><i style="width:${p}%"></i></div>`;
+/* À relire : les synonymes sont donnés, pas seulement le mot. */
+const full=i=>i.k==='s'?`${esc(label(i))} :<br><b style="color:#1B1B22">${esc(i.x.slice(2).map(w=>w.split('|')[0]).join(', '))}</b>`:esc(label(i));
+const progress=()=>{const g=game,s=g.G[g.i];if(!timed(g))return Math.round(g.i/g.G.length*100);return s?.k==='boss'?Math.round(92+8*s.n/s.b.length):Math.round(Math.min(92,(g.sec||0)/goalSec(g)*92))};
 const conf=()=>`<div class="conf" aria-hidden="true">${[...Array(24)].map((_,i)=>`<i style="left:${(i*37+9)%96}%;top:${(i*17)%22}%;background:${['#FF8A4C','#4ADE80','#fff','#FF6FB0','#7CC4FF'][i%5]};transform:rotate(${i*47%170}deg);animation-delay:${i%6*.07}s"></i>`).join('')}</div>`;
 const plu=(n,w)=>n+' '+w+(n>1?'s':'');
 function bubble(){if(!st.tested)return'On commence par un petit test d’anglais.';const a=Math.max(0,st.goal.en-mins('en')),b=Math.max(0,st.goal.fr-mins('fr'));
@@ -189,9 +201,9 @@ const V={
  home(){const c=l=>`<div class="card" style="background:${COL[l]};--bg:${COL[l]}"><h2 style="font-size:26px;font-weight:700">${LG[l]}</h2>${bar(Math.min(100,today()[l]/st.goal[l]/.6))}<span>${mins(l)} sur ${st.goal[l]} minutes</span>${btn('play',held(l)?'Reprendre':'Jouer',`data-i="${l}"`)}</div>`;
   return[DK,`<div class="row sp"><h1 style="font-size:30px">Speak</h1><div class="row"><span class="fire">${FIRE(26)}${plu(flame(),'jour')}</span>${btn('set',ic(I.set),'aria-label="Réglages" style="margin:0 -10px 0 0"','ib')}</div></div><div class="row" style="margin-top:14px"><p class="bub">${bubble()}${st.tested&&!raw('sp-key')?`<br>${btn('set','Remettre ma clé Gemini','style="color:#A8C7FA;font-weight:700;min-height:32px"','')}`:''}</p></div><div class="mid" style="gap:18px">${c('en')}${c('fr')}</div><div class="row sp end" style="flex-direction:row">${btn('path','Mon parcours','style="padding:0"','lk')}${btn('can','Ce que je sais faire','style="padding:0"','lk')}</div>`]},
  play(){const s=game.G[game.i],k=s.k==='rule'?game.l:s.k,[m,f]=u.ask?because():(P[s.k])(s);
-  return[COL[k],`<div class="row">${btn('quit',ic(I.x),'aria-label="Fermer"','ib')}${bar(Math.round(game.i/game.G.length*100))}</div><h1 style="margin-top:12px">${u.ask?'Pourquoi':s.chk?'As-tu compris ?':s.k==='rule'?esc(s.s.t):game.kind==='test'?'Petit test':NOM[s.k]}</h1><div class="mid"${u.ask||s.k==='rule'||"jwc".includes(s.k)||"sa".includes(s.k)&&!u.res&&(u.write||!ai())?' style="justify-content:flex-start;padding-top:26px"':""}>${m}</div>${f===undefined?sheet():f}`]},
+  return[COL[k],`<div class="row">${btn('quit',ic(I.x),'aria-label="Fermer"','ib')}${bar(progress())}${timed(game)?`<span class="left">${Math.max(0,Math.ceil((goalSec(game)-(game.sec||0))/60))} min</span>`:''}</div><h1 style="margin-top:12px">${u.ask?'Pourquoi':s.chk?'As-tu compris ?':s.k==='rule'?esc(s.s.t):game.kind==='test'?'Petit test':NOM[s.k]}</h1><div class="mid"${u.ask||s.k==='rule'||"jwc".includes(s.k)||"sa".includes(s.k)&&!u.res&&(u.write||!ai())?' style="justify-content:flex-start;padding-top:26px"':""}>${m}</div>${f===undefined?sheet():f}`]},
  fin(){const g=game,l=g.l==='mix'?'en':g.l,d=done(l),o=l==='en'?'fr':'en',row=(t,c,x)=>x?`<div><b style="color:${c};font-size:16px">${t}</b><br>${x}</div>`:'';
-  const uniq=a=>[...new Set(a.map(i=>esc(label(i))))].slice(0,3).join('<br>');
+  const uniq=a=>[...new Set(a.map(full))].slice(0,3).join('<br>');
   const won=[...g.won.map(id=>esc(skills(l).find(s=>s.id===id)?.can||''))];
   const T=g.kind==='test'?['Test terminé',g.ok+' sur '+g.G.length]:g.kind==='rev'?['Revanche terminée',g.ok+' sur '+(g.ok+g.bad.length)]:[d?LG[l]+', c’est fait':'Partie terminée',`${mins(l)} min`];
   const known=g.kind==='test'?EN.filter(s=>sk(s.id).done).map(s=>esc(s.can)).join('<br>'):'';
@@ -229,7 +241,7 @@ const opts=()=>`<div class="tiles">${u.o.map((t,i)=>btn('pick',esc(t),`data-i="$
 const mic=(t='Parler')=>`<div class="c">${btn('mic',ic(I.mic,48),`aria-label="${u.on?'Terminer':'Parler'}"`,'mic'+(u.on?' on':''))}<p style="margin-top:18px;font-weight:700">${u.wait?'Je regarde…':u.on?'Je t’écoute':t}</p></div>`;
 const bad=()=>u.err?`<p class="err" role="alert">${esc(u.err)}</p>`:'';
 /* Parler sans clé : le micro est toujours là. */
-const talk=t=>`${mic(t)}<p id="live" class="c" lang="en" style="min-height:26px"></p><div class="row" style="justify-content:center;gap:12px">${btn('show','Voir la réponse','','lk')}${btn('mute','Sans parler','','lk')}</div>`;
+const talk=t=>`${mic(t)}${liveBox()}<div class="row" style="justify-content:center;gap:12px">${btn('show','Voir la réponse','','lk')}${btn('mute','Sans parler','','lk')}</div>`;
 const spoken=i=>{const w=u.said;return w.url?`<div class="row" style="gap:12px">${btn('mine','Ma voix')}${btn('model','Le modèle')}</div>`:`<div class="pan"><div>J’ai entendu<br><b lang="en" style="color:#1B1B22">${esc(cap(w.txt))}</b></div></div>`};
 const answerOf=i=>u.said?.marks&&!u.said.ok?u.said.marks.map(([t,k])=>k?esc(t):`<span style="background:#C62828;border-radius:8px;padding:0 6px">${esc(t)}</span>`).join(' '):esc(i.x[2]);
 const again=()=>`<div class="end">${btn('retry','Réessayer')}<div class="row" style="justify-content:center;gap:12px">${btn(step().k==='r'?'self':'bself','Passer','data-i="0"','lk')}${btn(step().k==='r'?'self':'bself','Je l’avais bien dit','data-i="1"','lk')}</div></div>`;
@@ -238,6 +250,7 @@ const slots=()=>`<p class="txt">${u.pt.map((t,i)=>{if(!(i%2))return esc(t);const
 const clock=()=>`<div class="row">${bar(u.left==null?100:u.left/.3,'t c30')}<b class="sec" style="min-width:30px;text-align:right;font-size:20px">${Math.ceil(u.left??30)}</b></div>`;
 /* 30 secondes ; le temps s'arrête quand l'appli est en arrière-plan. */
 function count(){clearInterval(tm);u.left=30;const me=u;tm=setInterval(()=>{if(u!==me||u.res)return clearInterval(tm);if(document.hidden)return;u.left=Math.max(0,u.left-.2);const b=$('.c30 i'),n=$('.sec');if(b)b.style.width=u.left/.3+'%';if(n){const v=Math.ceil(u.left)+'';if(n.textContent!==v){n.textContent=v;if(v<=5&&v>0){n.style.color='#FFE08A';mv(n,'pop');snd('tap')}}}if(u.left<=0){clearInterval(tm);A.send(1)}},200)}
+const voiceFree=ph=>`${clock()}<textarea id="txt" rows="3" aria-label="${ph}" placeholder="Parle ou écris"></textarea><div class="row" style="gap:12px">${btn('mic',ic(I.mic,28)+`<span style="margin-left:8px">${u.on?'Terminer':'Parler'}</span>`,`style="display:flex;align-items:center;justify-content:center"`,'btn'+(u.on?' rec':''))}${btn('send','Valider')}</div>`;
 const free=(ph)=>`${clock()}<textarea id="txt" rows="3" aria-label="${ph}" placeholder="${ph}"></textarea>${btn('send','Valider')}`;
 const P={
  rule:s=>{const R=s.s.rule,L=Array.isArray(R[0])?R:[...R[0].split(/(?<=\.) /).map(t=>[t,'']),...R.slice(1).map(t=>['',t])];return[`<div class="rules">${L.map(([t,x])=>`<div>${t?`<p>${esc(t)}</p>`:''}${x?`<p class="ex"${game.l==='en'?' lang="en"':''}>${esc(cap(x)).replace(/\*(.*?)\*/g,'<b>$1</b>')}</p>`:''}</div>`).join('')}</div>`,`<div class="end">${btn('seen','Commencer')}</div>`]},
@@ -251,17 +264,17 @@ const P={
  f:s=>[`<p>Touche le mot faux</p><div class="wrap">${u.o.map((w,i)=>btn('word',(u.done&&w.g?s.it.x[2]==='(rien)'?`<s>${esc(w.t)}</s>`:esc(s.it.x[2]):esc(w.t))+(w.e||''),`data-i="${i}" style="font-size:23px"`,'tile '+(u.done?w.g?'g':i===u.p?'r2':'':''))).join('')}</div>`],
  p:()=>[`<div class="two"><h2 class="c">Anglais</h2><h2 class="c">Français</h2>${u.o.map((w,i)=>btn('pair',esc(cap(w.t)),`data-i="${i}"`,'tile '+(u.ok.includes(w.i)?'g':u.s===i?'s':u.no===i?'r':''))).join('')}</div>`],
  l:()=>[`<p class="big" style="font-size:26px">Du plus familier au plus élégant</p><div class="tiles">${u.o.map((w,i)=>{const n=u.s.indexOf(i);return btn('rank',`<span class="n">${n<0?'':n+1}</span><span>${esc(w.t)}</span>`,`data-i="${i}" style="display:flex;align-items:center;text-align:left"`,'tile '+(u.done?w.i===n?'g':'r':n>=0?'s':''))}).join('')}</div>`],
- r:s=>{const x=s.it.x,A=ai();if(game.mute)return[`<p class="big" style="font-size:25px">${esc(x[1])}</p>${u.done?`<p class="big" lang="en" style="font-weight:900">${esc(x[2])}</p>`:build()}`];
+ r:s=>{const x=s.it.x,A=ai()&&!canHear();if(game.mute)return[`<p class="big" style="font-size:25px">${esc(x[1])}</p>${u.done?`<p class="big" lang="en" style="font-weight:900">${esc(x[2])}</p>`:build()}`];
   return[`<p class="big">${esc(x[1])}</p>${u.shown?`<div class="row"><p class="big" lang="en" style="font-weight:900;flex:1">${answerOf(s.it)}</p>${btn('say',ic(I.spk,30),'aria-label="Écouter"','ib')}</div>${u.said?spoken():''}`:A?mic()+btn('mute','Sans parler','','lk'):talk()}${bad()}`,u.said?.txt&&!u.said.ok&&!u.done?again():u.shown&&!A&&u.v===undefined?sheet((u.done=1,u.title='Alors ?',u.note='Tu l’avais dit comme ça ?',1)):u.shown&&u.v!==undefined?sheet():u.shown?`<div class="end">${btn('next','Continuer')}</div>`:'<div class="foot"></div>']},
- boss:s=>{const i=s.b[Math.min(s.n,s.b.length-1)],A=ai();
+ boss:s=>{const i=s.b[Math.min(s.n,s.b.length-1)],A=ai()&&!canHear();
   return[`${s.n>=s.b.length?`<div class="done">${ic(I.ok,46)}</div>`:''}<div class="row" style="gap:8px">${s.b.map((_,j)=>`<div class="seg${j<s.n?' on':''}"></div>`).join('')}</div>${s.n>=s.b.length?'<p class="big c">Boss terminé</p>':`<p class="big c" style="font-size:27px">${esc(i.x[1])}</p>${u.show?`<p class="big c" lang="en" style="font-weight:900">${answerOf(i)}</p>${u.said?spoken():''}`:game.mute?build():A?mic(s.n+1+' sur '+s.b.length)+btn('mute','Sans parler','','lk'):talk(s.n+1+' sur '+s.b.length)}`}${bad()}`,
    s.n>=s.b.length?`<div class="end">${btn('next','Continuer')}</div>`:u.show?(u.said?.txt&&!u.said.ok?again():game.mute||u.said?.ok?`<div class="end">${btn('bnext','Continuer')}</div>`:`<div class="end"><div class="row" style="gap:12px">${btn('bself','Raté','data-i="0"')}${btn('bself','Réussi','data-i="1"')}</div></div>`):'']},
- s:s=>{const x=s.it.x;if(u.res){const f=u.res;return[`${f.found.length?`<h2>Trouvés</h2><div class="chips">${f.found.map(w=>`<span class="chip g">${esc(cap(w))}</span>`).join('')}</div>`:''}${f.no?.length?`<h2>Pas des synonymes</h2><div class="chips">${f.no.map(w=>`<span class="chip">${esc(cap(w))}</span>`).join('')}</div>`:''}<h2>À découvrir</h2><div class="pan">${f.miss.map(([w,n])=>`<div><b>${esc(cap(w))}</b><br>${esc(cap(n))}</div>`).join('')}</div>`,`<div class="end">${btn('next','Continuer')}</div>`]}
-  return[`<p class="xl" style="font-size:min(66px,${(140/Math.max(8,x[1].length)).toFixed(1)}vw)">${esc(x[1])}</p><p>${u.write||!ai()?'Écris':'Dis'} tous ceux qui te viennent</p>${u.write||!ai()?free('Tes synonymes'):(u.on?bar(100,'t'):'')+mic(u.on?'':'Parler')+btn('write','Écrire','','lk')}${bad()}`,'']},
- a:s=>{const x=s.it.x;if(u.res)return[`${u.res.self?'':`<p class="big" style="font-weight:900">${u.res.ok?'Réussi':'À retravailler'}</p>`}${u.res.said?`<h2>Ta version</h2><p class="big" style="font-size:22px">${esc(u.res.said)}</p>`:''}${u.res.note?`<p>${esc(u.res.note)}</p>`:''}<h2>Tu aurais aussi pu dire</h2><div class="pan">${x.slice(2).map(([v,t])=>`<div><b>${esc(v)}</b><br>${esc(t)}</div>`).join('')}</div>`,u.res.self?`<div class="end"><div class="row" style="gap:12px">${btn('aself','À revoir','data-i="0"')}${btn('aself','Réussi','data-i="1"')}</div></div>`:`<div class="end">${btn('next','Continuer')}</div>`];
-  return[`<p class="big">« ${esc(x[1])} »</p><p>Dis-le avec plus d’élégance</p>${u.write||!ai()?free('Ta version'):(u.on?bar(100,'t'):'')+mic()+btn('write','Écrire','','lk')}${bad()}`,'']},
+ s:s=>{const x=s.it.x;if(u.res){const f=u.res;return[`<p class="xl" style="font-size:min(44px,${(140/Math.max(8,x[1].length)).toFixed(1)}vw)">${esc(x[1])}</p>${f.pend?'<p>Je vérifie tes autres mots…</p>':f.info?`<p>${esc(f.info)}</p>`:''}${f.found.length?`<h2>Trouvés</h2><div class="chips">${f.found.map(w=>`<span class="chip g">${esc(cap(w))}</span>`).join('')}</div>`:''}${f.no?.length?`<h2>Pas des synonymes</h2><div class="chips">${f.no.map(w=>`<span class="chip">${esc(cap(w))}</span>`).join('')}</div>`:''}<h2>À découvrir</h2><div class="pan">${f.miss.map(([w,n])=>`<div><b>${esc(cap(w))}</b><br>${esc(cap(n))}</div>`).join('')}</div>`,f.self?`<div class="end"><div class="row" style="gap:12px">${btn('aself','À revoir','data-i="0"')}${btn('aself','Réussi','data-i="1"')}</div></div>`:`<div class="end">${btn('next','Continuer')}</div>`]}
+  return[`<p class="xl" style="font-size:min(66px,${(140/Math.max(8,x[1].length)).toFixed(1)}vw)">${esc(x[1])}</p><p>${!canHear()&&(u.write||!ai())?'Écris':'Dis'} tous ceux qui te viennent</p>${canHear()?voiceFree('Tes synonymes'):u.write||!ai()?free('Tes synonymes'):(u.on?bar(100,'t'):'')+mic(u.on?'':'Parler')+btn(u.wait||u.slow?'seeall':'write',u.wait||u.slow?'Voir les réponses':'Écrire','','lk')}${bad()}`,'']},
+ a:s=>{const x=s.it.x;if(u.res)return[`<h2>Phrase de départ</h2><p class="big" style="font-size:22px">${esc(x[1])}</p>${u.res.pend?'<p class="big" style="font-weight:900">Correction en cours…</p>':u.res.self?(u.res.info?`<p>${esc(u.res.info)}</p>`:''):`<p class="big" style="font-weight:900">${u.res.ok?'Réussi':'À retravailler'}</p>`}${u.res.said?`<h2>Ta version</h2><p class="big" style="font-size:22px">${esc(u.res.said)}</p>`:''}${u.res.note?`<p>${esc(u.res.note)}</p>`:''}<h2>Tu aurais aussi pu dire</h2><div class="pan">${x.slice(2).map(([v,t])=>`<div><b>${esc(v)}</b><br>${esc(t)}</div>`).join('')}</div>`,u.res.self?`<div class="end"><div class="row" style="gap:12px">${btn('aself','À revoir','data-i="0"')}${btn('aself','Réussi','data-i="1"')}</div></div>`:`<div class="end">${btn('next','Continuer')}</div>`];
+  return[`<p class="big">« ${esc(x[1])} »</p><p>Dis-le avec plus d’élégance</p>${canHear()?voiceFree('Ta version'):u.write||!ai()?free('Ta version'):(u.on?bar(100,'t'):'')+mic()+btn(u.wait||u.slow?'seeall':'write',u.wait||u.slow?'Voir les réponses':'Écrire','','lk')}${bad()}`,'']},
  x:s=>{if(u.res){const n=u.res.hit.reduce((a,h)=>a+h[1],0);return[`<h2>Mots interdits prononcés</h2><div class="row" style="gap:16px"><p class="xl">${n}</p><div class="chips">${u.res.hit.map(h=>`<span class="chip">${esc(cap(h[0]))}</span>`).join('')}</div></div>${u.res.note?`<p>${esc(u.res.note)}</p>`:''}<h2>À la place</h2><div class="pan">${(n?TICS.filter(t=>u.res.hit.some(h=>h[0]===t[0])):TICS.slice(0,3)).map(t=>`<div><b>${esc(cap(t[0]))}</b><br>${esc(cap(t[1]))}</div>`).join('')}</div>`,`<div class="end">${btn('next','Continuer')}</div>`]}
-  return[`<p class="big">${esc(s.t)}</p><div class="chips">${TICS.map(t=>`<span class="chip">${cap(t[0])}</span>`).join('')}</div>${u.on?bar(100,'t'):''}${mic('20 secondes')}${btn('next','Passer','','lk')}${bad()}`,'']},
+  return[`<p class="big">${esc(s.t)}</p><div class="chips">${TICS.map(t=>`<span class="chip">${cap(t[0])}</span>`).join('')}</div>${u.on?bar(100,'t'):''}${mic('20 secondes')}${canHear()?liveBox():''}${btn('next','Passer','','lk')}${bad()}`,'']},
  m:()=>{const[w,d,x]=u.m;return[`<p class="xl" style="font-size:42px">${esc(w[0].toUpperCase()+w.slice(1))}</p><p>${esc(d)}</p><div class="pan"><div style="font-size:19px">${esc(x).replace(/\*(.*?)\*/,'<b style="color:inherit">$1</b>')}</div></div><p class="big" style="font-size:22px">Place-le dans une conversation aujourd’hui.</p>`,`<div class="end">${btn('mis','Mission acceptée')}</div>`]},
  mc:()=>[`<p class="big">Tu as placé « ${esc(st.mis.w)} » dans une conversation ?</p>`,`<div class="end">${btn('misok','Oui','data-i="1"')}${btn('misok','Pas encore','data-i="0"','lk')}</div>`]
 };
@@ -288,15 +301,27 @@ function say(t,vary){clearTimeout(sayT);const S=window.speechSynthesis,on=S?.spe
 function speak(t,vary){try{const S=speechSynthesis,L=st.lv.en,A=S.getVoices().filter(v=>/^en/i.test(v.lang)&&/Samantha|Daniel|Karen|Moira|Tessa|Rishi|Aaron|Nicky|Arthur|Martha|Catherine|Gordon|Google/.test(v.name));const U=new SpeechSynthesisUtterance(ty(t)),best=[/premium/i,/enhanced|améliorée/i,/Samantha/,/Google US/].map(r=>A.find(v=>r.test(v.name+v.voiceURI))).find(Boolean)||A.find(v=>/US/i.test(v.lang))||A[0],v=vary&&L>1&&A.length?A[parseInt(hash(t),36)%A.length]:best;if(v)U.voice=v;U.lang=v?v.lang:'en-US';U.rate=vary?Math.min(1.25,.9+.08*L):.95;S.speak(U)}catch{}}
 let rec=null;
 /* Reconnaissance vocale du téléphone, quand elle existe : rend le texte entendu. Sinon null, et on enregistre. */
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let srOff=raw('sp-sr')==='0',sr=null;
-function hearMe(){return new Promise(done=>{hush();u.err='';let R,txt='',alts=[],alive=0,end=0,why='';try{R=new SR()}catch{srOff=true;return done(null)}
- sr=R;R.lang='en-US';R.interimResults=true;R.maxAlternatives=4;const fin=v=>{if(end)return;end=1;clearTimeout(w1);clearTimeout(w2);sr=null;micEnd=Date.now();done(v)};
- const w1=setTimeout(()=>{if(!alive){why='muet';try{R.abort()}catch{}srOff=true;fin(null)}},3500),w2=setTimeout(()=>{try{R.stop()}catch{}setTimeout(()=>fin(alts.length?alts:txt?[txt]:[]),900)},12000);
- R.onaudiostart=R.onspeechstart=()=>{alive=1};
- R.onresult=e=>{alive=1;txt=[...e.results].map(r=>r[0].transcript).join(' ');const L=$('#live');if(L)L.textContent=txt;const F=e.results[e.results.length-1];if(F.isFinal)alts=e.results.length===1?[...F].map(a=>a.transcript):[txt]};
- R.onerror=e=>{why=e.error;if(/not-allowed|service|language|network|audio-capture/.test(why)){srOff=true;if(!/network/.test(why))put('sp-sr','0');fin(null)}};
- R.onend=()=>fin(alts.length?alts:txt?[txt]:[]);
- try{R.start();u.on=1;draw()}catch{srOff=true;fin(null)}})}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let srOff=false,sr=null;
+/* Écrit en direct (show) ce qui est dit. Relance l'écoute si le téléphone coupe trop tôt : une hésitation ne termine pas la phrase. */
+const canHear=()=>!!SR&&!srOff;
+function hearMe({lang='en-US',max=15,quiet=2600,show}){return new Promise(done=>{hush();u.err='';let R,base='',cur='',alts=null,alive=0,end=0,halt=0,t0=0,last=0,tries=0;
+ const all=()=>(base+' '+cur).trim(),fin=v=>{if(end)return;end=1;clearTimeout(w);clearInterval(loop);sr=null;micEnd=Date.now();done(v)},off=()=>{srOff=true;put('sp-ecoute','1');fin(null)},out=()=>fin(alts&&!base?alts:all()?[all()]:[]);
+ const stopNow=()=>{if(halt)return;halt=1;try{R.stop()}catch{}setTimeout(out,1200)};
+ /* La première fois, l'iPhone demande deux autorisations : laisser le temps de répondre. */
+ const w=setTimeout(()=>{if(!alive){try{R.abort()}catch{}off()}},raw('sp-ecoute')==='1'?5000:25000);
+ const loop=setInterval(()=>{if(!alive)return;const n=Date.now(),b=$('.bar.t i');if(b)b.style.width=Math.max(0,100-(n-t0)/max/10)+'%';if(n-t0>max*1000||quiet&&all()&&n-last>quiet)stopNow()},150);
+ const open=()=>{R=new SR();R.lang=lang;R.interimResults=true;R.continuous=true;R.maxAlternatives=4;
+  R.onaudiostart=R.onspeechstart=()=>{if(!alive){alive=1;t0=last=Date.now()}};
+  R.onresult=e=>{if(end)return;if(!alive){alive=1;t0=Date.now()}last=Date.now();put('sp-ecoute','1');const L=[...e.results];cur=L.map(r=>r[0].transcript.trim()).join(' ');alts=L.length===1&&L[0].isFinal?[...L[0]].map(a=>a.transcript):null;show?.(all())};
+  R.onerror=e=>{if(end||halt)return;if(/not-allowed|service|language|network|audio-capture/.test(e.error))off()};
+  R.onend=()=>{if(end)return;if(halt||!alive||++tries>8||Date.now()-t0>max*1000||quiet&&all()&&Date.now()-last>quiet)return out();base=all();cur='';alts=null;setTimeout(()=>{if(!end&&!halt)try{open()}catch{out()}},120)};
+  R.start()};
+ sr={stop:stopNow,abort(){halt=1;try{R.abort()}catch{}fin([])}};
+ try{open();u.on=1;draw()}catch{off()}})}
+const live=t=>{const L=$('#live');if(L){L.textContent=cap(t);L.className='live'}};
+const liveBox=()=>canHear()?`<p id="live" class="live e" aria-live="polite">${u.on?'Parle, tes mots s’écrivent ici':'Tes mots s’écriront ici'}</p>`:'<p class="c" style="font-size:15px;font-weight:400">Texte en direct indisponible sur cet appareil</p>';
+/* Dictée dans la zone de texte : on voit, on complète, on corrige, puis on valide. */
+async function dictate(){if(sr)return sr.stop();const U=u,e=$('#txt'),had=e?.value.trim()||'';e?.blur();count();const a=await hearMe({lang:'fr-FR',max:30,quiet:0,show:t=>{const x=$('#txt');if(x&&u===U)x.value=(had?had+', ':'')+t}});if(u!==U||view!=='play'||u.res||u.wait)return;u.on=0;if(a===null){u.err='Appuie encore une fois et parle';if(ai())clearInterval(tm)}draw()}
 /* Compare mot à mot ce qui a été entendu et la phrase. */
 const NUM=Object.fromEntries('zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(' ').map((w,i)=>[w,''+i])),HOM={won:'1',weigh:'way',weight:'wait',their:'there',fifty:'50'};
 const words=t=>ty(t).toLowerCase().replace(/’/g,"'").replace(/won't/g,'will not').replace(/can't|cannot/g,'can not').replace(/n't\b/g,' not').replace(/'(m|re|ve|ll|s|d)\b/g," '$1").replace(/-/g,' ').replace(/isation/g,'ization').replace(/elled\b/g,'eled').replace(/[^a-z0-9' ]/g,' ').split(' ').filter(Boolean).map(w=>({"'m":'am',"'re":'are',"'ve":'have',"'ll":'will'})[w]||NUM[w]||HOM[w]||w);
@@ -306,8 +331,8 @@ function compare(target,heard){const T=ty(target).split(' '),W=T.flatMap((t,i)=>
  const no=new Set();let i=0,j=0;while(i<n){if(j<m&&same(W[i].w,H[j])){i++;j++}else if(j<m&&D[i][j+1]>=D[i+1][j])j++;else no.add(W[i++].i)}
  return{txt:heard,marks:T.map((t,k)=>[t,!no.has(k)]),miss:no.size,ok:!no.size&&m-n<=1}}
 /* Dire une phrase sans IA : validée par la reconnaissance du téléphone, sinon on se réécoute. */
-async function talkMic(){if(sr){try{sr.stop()}catch{}return}const s=step(),g=game,U=u,it=phrase(s),here=()=>game===g&&u===U&&view==='play';
- if(SR&&!srOff){const a=await hearMe();if(!here())return;u.on=0;
+async function talkMic(){if(sr)return sr.stop();const s=step(),g=game,U=u,it=phrase(s),here=()=>game===g&&u===U&&view==='play';
+ if(canHear()){const a=await hearMe({show:live});if(!here())return;u.on=0;
   if(a===null){u.err='Appuie encore une fois et parle';return draw()}
   if(!a.length){u.err='Je n’ai rien entendu';return draw()}
   u.said=a.map(t=>compare(it.x[2],t)).sort((x,y)=>y.ok-x.ok||x.miss-y.miss)[0];if(u.said.ok){u.shown=1;put1(true)}else{snd('no');s.k==='r'?u.shown=1:u.show=1;draw()}say(it.x[2]);return}
@@ -318,7 +343,7 @@ async function listen(max,auto){if(rec)return stop();hush();u.err='';let S;mode(
  try{S=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}catch(e){mode('auto');u.err='Micro refusé';draw();return null}
  return new Promise(done=>{const bits=[],r=new MediaRecorder(S),t0=Date.now();let spoke=0,quiet=0;rec=r;r.ondataavailable=e=>e.data.size&&bits.push(e.data);
   let an,buf,src;try{an=ac.createAnalyser();buf=new Uint8Array(an.fftSize=1024);src=ac.createMediaStreamSource(S);src.connect(an)}catch{an=null}
-  const loop=setInterval(()=>{const t=Date.now()-t0,b=$('.bar.t i');if(b)b.style.width=Math.max(0,100-t/max/10)+'%';if(an&&auto){an.getByteTimeDomainData(buf);let p=0;for(const v of buf)p=Math.max(p,Math.abs(v-128));if(p>9){spoke+=100;quiet=0}else quiet+=100;if(spoke>=300&&quiet>=1300)stop()}if(t>max*1000)stop()},100);
+  const loop=setInterval(()=>{const t=Date.now()-t0,b=$('.bar.t i');if(b)b.style.width=Math.max(0,100-t/max/10)+'%';if(an&&auto){an.getByteTimeDomainData(buf);let p=0;for(const v of buf)p=Math.max(p,Math.abs(v-128));if(p>9){spoke+=100;quiet=0}else quiet+=100;if(spoke>=300&&quiet>=2300)stop()}if(t>max*1000)stop()},100);
   r.onstop=()=>{clearInterval(loop);try{src?.disconnect()}catch{}S.getTracks().forEach(t=>t.stop());rec=null;mode('auto');micEnd=Date.now();done(r.dead?null:new Blob(bits,{type:r.mimeType}))};
   r.start();u.on=1;draw()})}
 function stop(dead){if(rec&&rec.state!=='inactive'){rec.dead=dead===true;rec.stop()}}
@@ -332,16 +357,19 @@ async function wav(blob){const A=window.AudioContext||window.webkitAudioContext,
 /* ---------- Gemini ---------- */
 const API='https://generativelanguage.googleapis.com/v1beta/';let off=0;
 const ai=()=>!!raw('sp-key')&&raw('sp-bad')!==raw('sp-key')&&navigator.onLine!==false&&Date.now()>off;
-async function call(path,body){const C=new AbortController(),t=setTimeout(()=>C.abort(),60000);let r,j;
- try{r=await fetch(API+path,{method:body?'POST':'GET',signal:C.signal,headers:{'x-goog-api-key':raw('sp-key'),...(body?{'content-type':'application/json'}:{})},body:body&&JSON.stringify(body)});j=await r.json().catch(()=>({}))}catch{throw Object.assign(new Error('Pas de connexion'),{code:0})}finally{clearTimeout(t)}
+async function call(path,body,ms=60000){const C=new AbortController(),t=setTimeout(()=>C.abort(),ms);let r,j;
+ try{r=await fetch(API+path,{method:body?'POST':'GET',signal:C.signal,headers:{'x-goog-api-key':raw('sp-key'),...(body?{'content-type':'application/json'}:{})},body:body&&JSON.stringify(body)});j=await r.json().catch(()=>({}))}catch{throw Object.assign(new Error(C.signal.aborted?'Google met trop de temps à répondre':'Pas de connexion'),{code:0})}finally{clearTimeout(t)}
  if(r.ok)return j;const k=/API_KEY_INVALID|API key not valid/.test(JSON.stringify(j));throw Object.assign(new Error(k?'Cette clé ne marche pas':j.error?.message||'Erreur '+r.status),{code:r.status,key:k})}
 async function models(fresh){const c=raw('sp-models');if(c&&!fresh){const[d,...L]=c.split('|');if(d===day())return L}
  const j=await call('models?pageSize=1000'),v=n=>parseFloat((n.match(/gemini-([\d.]+)/)||[0,0])[1]),s=n=>(n==='gemini-flash-latest'?500:n==='gemini-flash-lite-latest'?400:0)+v(n)*10-(/lite/.test(n)?1:0)-(/preview|exp/.test(n)?5:0);
  const L=(j.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')).map(m=>m.name.replace('models/','')).filter(n=>/^gemini-.*flash/.test(n)&&!/image|tts|live|audio|robotics|computer|thinking/.test(n)).sort((a,b)=>s(b)-s(a)).slice(0,5);
  if(!L.length)throw new Error('Aucun modèle disponible avec cette clé');put('sp-models',[day(),...L].join('|'));return L}
 /* Si un modèle est à sa limite gratuite, on essaie le suivant. */
-async function ask(sys,parts,schema){let last;try{for(const m of await models()){try{const j=await call(`models/${m}:generateContent`,{systemInstruction:{parts:[{text:sys}]},contents:[{role:'user',parts}],generationConfig:{responseMimeType:'application/json',responseSchema:schema}});
-   return JSON.parse((j.candidates?.[0]?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||'').join(''))}catch(e){if(e.key||e.code===0||(e.code&&![400,404,429,500,503].includes(e.code)))throw e;last=e}}}catch(e){if(e.key)put('sp-bad',raw('sp-key'));last=e}
+async function ask(sys,parts,schema,fast){let last;const end=Date.now()+fast,no=raw('sp-reflexion')||'';try{let L=await models();if(fast)L=[...L].sort((a,b)=>/lite/.test(b)-/lite/.test(a));
+ /* fast : quelqu'un attend. Réflexion coupée quand le modèle l'accepte. */
+ const T=m=>fast&&!(raw('sp-reflexion')||no).includes(m+';')?[1,0]:[0];
+ for(const m of L)for(const t of T(m)){const ms=fast?Math.min(8000,end-Date.now()):60000;if(ms<500)throw Object.assign(new Error('Google met trop de temps à répondre'),{code:0});try{const j=await call(`models/${m}:generateContent`,{systemInstruction:{parts:[{text:sys}]},contents:[{role:'user',parts}],generationConfig:{responseMimeType:'application/json',responseSchema:schema,...(t?{thinkingConfig:{thinkingBudget:0}}:{})}},ms);
+   return JSON.parse((j.candidates?.[0]?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||'').join(''))}catch(e){if(t&&e.code===400&&!e.key){put('sp-reflexion',(raw('sp-reflexion')||'')+m+';');last=e;continue}if(e.key||e.code===0||(e.code&&![400,404,429,500,503].includes(e.code)))throw e;last=e;break}}}catch(e){if(e.key)put('sp-bad',raw('sp-key'));last=e}
  if(last.code===429)off=Date.now()+6e5;throw new Error(last.code===429?'Limite gratuite atteinte pour le moment':last.code===0||last.key?last.message:'L’IA ne répond pas')}
 const S_={type:'STRING'},B_={type:'BOOLEAN'},N_={type:'INTEGER'},arr=i=>({type:'ARRAY',items:i}),obj=p=>({type:'OBJECT',required:Object.keys(p),properties:p});
 const AU=b=>({inlineData:{mimeType:'audio/wav',data:b}});
@@ -354,14 +382,19 @@ async function correct(g){g.sent=1;const C=g.clips;try{
 const nk=s=>ty(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z ]/g,' ').trim();
 async function answer(part,txt){const s=game.G[game.i],x=s.it?.x,g=game,here=()=>game===g&&g.G[g.i]===s&&view==='play';u.wait=1;u.err='';draw();const A=ai();
  try{
- if(s.k==='s'){const L=x.slice(2).map(w=>w.split('|'));let F=[],no=[];if(A){const r=await ask('Tu es professeur de français. L’élève cite des synonymes du mot donné. Relève chaque mot ou expression cité, au masculin singulier ou à l’infinitif. "ok" : vrai si c’est un synonyme acceptable, même familier. N’invente rien ; liste vide si tu n’entends rien.',[{text:'Mot : '+x[1]},part],arr(obj({mot:S_,ok:B_})));F=r.filter(r=>r.ok&&nk(r.mot)!==nk(x[1])).map(r=>r.mot);no=r.filter(r=>!r.ok).map(r=>r.mot)}
-   else F=L.map(l=>l[0]).filter(w=>(' '+nk(txt)+' ').includes(' '+nk(w)+' '));
-   if(!here())return;F=[...new Set(F)];const have=F.map(nk),ok=F.length>=3;u.res={found:F,no,miss:L.filter(l=>!have.includes(nk(l[0]))).slice(0,4)};soft(s,ok)}
+ if(s.k==='s'){const L=x.slice(2).map(w=>w.split('|')),miss=F=>{const h=F.map(nk);return L.filter(l=>!h.includes(nk(l[0]))).slice(0,4)};
+   let F=[],rest='';if(txt!=null){let t=' '+nk(txt).replace(/ +/g,' ')+' ';for(const[w]of[...L].sort((a,b)=>b[0].length-a[0].length)){const k=' '+nk(w)+' ';if(t.includes(k)){F.push(w);t=t.split(k).join('  ')}}rest=t.replace(/\b(et|ou|euh|aussi)\b/g,' ').trim()}
+   if(txt!=null){u.wait=0;u.res={found:F,no:[],miss:miss(F)};if(!A||!rest){soft(s,F.length>=3);return draw()}u.res.pend=1;u.score=()=>soft(s,u.res.found.length>=3);draw()}
+   const U=u,K=()=>here()&&u===U&&!(txt==null&&u.res);let r;try{r=await ask('Tu es professeur de français. L’élève cite des synonymes du mot donné. Relève chaque mot ou expression cité, au masculin singulier ou à l’infinitif. "ok" : vrai si c’est un synonyme acceptable, même familier. N’invente rien ; liste vide si tu n’entends rien.',[{text:'Mot : '+x[1]},part],arr(obj({mot:S_,ok:B_})),12000)}catch(e){if(!K())return;if(txt==null)throw e;u.res.pend=0;u.res.info='Tes autres mots n’ont pas pu être vérifiés.';return draw()}
+   if(!K())return;const have=new Set(F.map(nk));for(const w of r.filter(r=>r.ok&&nk(r.mot)!==nk(x[1])))if(!have.has(nk(w.mot))){have.add(nk(w.mot));F.push(w.mot)}const no=r.filter(r=>!r.ok&&!have.has(nk(r.mot))).map(r=>r.mot);
+   if(txt!=null){u.res={found:F,no,miss:miss(F)};const f=u.score;u.score=null;f()}else{u.res={found:F,no,miss:miss(F)};soft(s,F.length>=3)}}
  if(s.k==='a'){if(!A){u.res={said:txt,self:1};u.wait=0;return draw()}
-   const r=await ask('Tu es professeur d’éloquence française. L’élève reformule la phrase donnée avec plus d’élégance. "said" : exactement ce qu’il a dit ou écrit, vide si rien. "ok" : vrai si le sens est gardé, si le français est correct et si c’est plus élégant que la phrase de départ. "note" : une phrase courte et précise, en le tutoyant : ce qui est réussi, ou ce qu’il faut changer.',[{text:'Phrase : '+x[1]},part],obj({said:S_,ok:B_,note:S_}));if(!here())return;if(!r.said)throw new Error('Je n’ai rien entendu');u.res=r;soft(s,r.ok)}
- if(s.k==='x'){const r=await ask('Transcris exactement ce que dit cette personne en français, avec les hésitations et les tics de langage, sans rien corriger. "note" : un conseil court en français, en la tutoyant, pour s’exprimer avec plus d’élégance, tiré d’un passage précis. Vide si rien n’est dit.',[{text:'Sujet : '+s.t},part],obj({said:S_,note:S_}));if(!here())return;if(!r.said)throw new Error('Je n’ai rien entendu');
+   if(txt!=null){u.wait=0;u.res={said:txt,pend:1};draw()}const U=u,K=()=>here()&&u===U&&!(txt==null&&u.res);let r;
+   try{r=await ask('Tu es professeur d’éloquence française. L’élève reformule la phrase donnée avec plus d’élégance. "said" : exactement ce qu’il a dit ou écrit, vide si rien. "ok" : vrai si le sens est gardé, si le français est correct et si c’est plus élégant que la phrase de départ. "note" : une phrase courte et précise, en le tutoyant : ce qui est réussi, ou ce qu’il faut changer.',[{text:'Phrase : '+x[1]},part],obj({said:S_,ok:B_,note:S_}),12000)}catch(e){if(!K())return;if(txt==null)throw e;u.res={said:txt,self:1,info:e.message};return draw()}
+   if(!K())return;if(!r.said&&txt==null)throw new Error('Je n’ai rien entendu');u.res={...r,said:txt??r.said};soft(s,r.ok)}
+ if(s.k==='x'){const r=await ask('Transcris exactement ce que dit cette personne en français, avec les hésitations et les tics de langage, sans rien corriger. "note" : un conseil court en français, en la tutoyant, pour s’exprimer avec plus d’élégance, tiré d’un passage précis. Vide si rien n’est dit.',[{text:'Sujet : '+s.t},part],obj({said:S_,note:S_}),15000);if(!here())return;if(!r.said)throw new Error('Je n’ai rien entendu');
    const t=' '+nk(r.said)+' ',hit=TICS.map(([w])=>[w,t.split(new RegExp(' '+nk(w)+'s?(?= )')).length-1]).filter(h=>h[1]);u.res={hit,note:r.note};const ok=!hit.length;snd(ok?'ok':'no');tally('fr',ok);save()}
- }catch(e){if(!here())return;u.err=e.message}
+ }catch(e){if(!here())return;u.err=e.message;u.slow='sa'.includes(s.k)}
  u.wait=0;draw()}
 function soft(s,ok){snd(ok?'ok':'no');if(!s.again){mark(s.it,ok);(ok?game.good:game.bad).push(s.it);if(ok)game.ok++}}
 
@@ -461,9 +494,10 @@ const A={
  mute(){game.mute=true;stop(true);try{sr?.abort()}catch{}u={};tiles(step());draw()},show(){const s=step();s.k==='r'?u.shown=1:u.show=1;say(phrase(s).x[2]);draw()},
  self(i){judge(i==='1',phrase(step()).x[2]);},bself(i){const s=step(),b=s.b[s.n],ok=i==='1';snd(ok?'ok':'no');mark(b,ok);(ok?game.good:game.bad).push(b);if(ok)game.ok++;bnext()},bnext,
  aself(i){soft(step(),i==='1');next()},write(){u.write=1;stop(true);count();draw();$('#txt')?.focus()},
- send(late){const e=$('#txt');if(!e||u.wait||u.res)return;const t=e.value.trim(),s=step();if(!t&&late===1){e.blur();u.res=s.k==='s'?{found:[],no:[],miss:s.it.x.slice(2,6).map(w=>w.split('|'))}:{said:'',ok:false,note:'Le temps est écoulé.'};soft(s,false);return draw()}if(t){clearInterval(tm);e.blur();answer({text:'Réponse : '+t},t)}},
+ send(late){const e=$('#txt');if(!e||u.wait||u.res)return;if(sr)sr.abort();const t=e.value.trim(),s=step();if(!t&&late===1){e.blur();u.res=s.k==='s'?{found:[],no:[],miss:s.it.x.slice(2,6).map(w=>w.split('|'))}:{said:'',ok:false,note:'Le temps est écoulé.'};soft(s,false);return draw()}if(t){clearInterval(tm);e.blur();answer({text:'Réponse : '+t},t)}},
+ seeall(){const s=step(),x=s.it.x;u.wait=0;u.err='';if(s.k==='s'){u.res={found:[],no:[],miss:x.slice(2,8).map(w=>w.split('|')),self:1}}else u.res={said:'',self:1};draw()},
  mine(){hush();try{PL.src=u.said.url;PL.playbackRate=1;PL.play().catch(()=>{})}catch{}},model(){say(phrase(step()).x[2])},retry(){u={};tiles(step());draw()},unmute(){game.mute=false;u={};tiles(step());draw()},
- async mic(){if(rec)return stop();if(u.wait)return;if('r boss'.includes(step().k)&&(sr||!ai()))return talkMic();const s=step(),g=game,n=s.n,long=['s','a','x'].includes(s.k),b=await listen(s.k==='x'?20:long?30:10,!long);if(game!==g||step()!==s||view!=='play')return;u.on=0;if(!b)return draw();
+ async mic(){if(rec)return stop();if(u.wait)return;if(['r','boss'].includes(step().k)&&(sr||canHear()||!ai()))return talkMic();if('sa'.includes(step().k)&&(sr||canHear()))return dictate();if(step().k==='x'&&(sr||canHear())){if(sr)return sr.stop();const U=u,a=await hearMe({lang:'fr-FR',max:20,quiet:0,show:live});if(u!==U||view!=='play')return;u.on=0;if(a===null||!a.length){u.err=a?'Je n’ai rien entendu':'Appuie encore une fois et parle';return draw()}return answer({text:'Transcription : '+a[0]},a[0])}const s=step(),g=game,n=s.n,long=['s','a','x'].includes(s.k),b=await listen(s.k==='x'?20:long?30:10,!long);if(game!==g||step()!==s||view!=='play')return;u.on=0;if(!b)return draw();
   u.wait=1;draw();let w;try{w=await wav(b)}catch{w={peak:0}}if(game!==g||step()!==s)return;u.wait=0;if(w.peak<.012){u.err='Je n’ai rien entendu';return draw()}
   if(long)return answer(AU(w.b64));g.clips.push({it:phrase(s),b:w.b64});clipsPut(g.l,g.clips);if(s.k==='boss'&&s.n===n){snd('tap');bnext()}else{u.shown=1;draw();say(s.it.x[2])}},
  mis(){st.mis={d:day(),w:u.m[0]};st.old=[...(st.old||[]),u.m[0]].slice(-60);next()},misok(i){if(i==='1'){st.mis.ok=1;snd('win')}else st.mis={...st.mis,ok:1},st.old=(st.old||[]).filter(w=>w!==st.mis.w);next()},
