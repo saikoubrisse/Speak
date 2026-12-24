@@ -22,3 +22,5 @@ Petite appli web de Saïkou : anglais (10 min par jour) et français élégant (
 - Progression dans l'appareil (`speak-2`), à sauvegarder dans Réglages. Ne jamais changer l'énoncé d'une question sans raison : son identifiant en dépend.
 - Icône `icon-voix-*`, choisie par lui pour l'instant : onde à sept barres, foncées et roses en alternance, sur fond rose pastel uni, dans le style de ses autres applis. Ne pas la changer sans qu'il le demande.
 - Ne rien écrire de personnel ici.
+- Design : cartes pastel (`Q()`), une teinte et une forme par jeu (`COL`, `TI`, `FO`), fond clair ou sombre selon l'iPhone. Quiz à réponses courtes : la carte se lance (`.thr`) ou on touche la forme.
+- Police `police.woff2` : Google Sans Flex, licence SIL OFL 1.1.
