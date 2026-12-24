@@ -50,7 +50,7 @@ textarea,input{font:inherit;font-size:18px;color:var(--k);background:#fff;border
 <script src="contenu.js"></script>
 <script>
 {
-const COL={q:'#1F5FE0',p:'#00766C',f:'#C4343A',e:'#7A3FD0',i:'#0B6E99',r:'#B54C00',boss:'#2A1750',s:'#BE2F73',a:'#4A46C9',l:'#1E7A3C',x:'#C4343A',d:'#7A3FD0',m:'#B54C00',j:'#00766C',w:'#0B6E99',c:'#A23A00',mc:'#B54C00',en:'#1F5FE0',fr:'#BE2F73'};
+const COL={q:'#1F5FE0',p:'#8A3A9B',f:'#C4343A',e:'#7A3FD0',i:'#0B6E99',r:'#B54C00',boss:'#2A1750',s:'#BE2F73',a:'#4A46C9',l:'#1E7A3C',x:'#C4343A',d:'#7A3FD0',m:'#B54C00',j:'#00766C',w:'#0B6E99',c:'#A23A00',mc:'#B54C00',en:'#1F5FE0',fr:'#BE2F73'};
 const NOM={q:'Quiz éclair',p:'Paires',f:'Trouve la faute',e:'Oreille',i:'Interview',r:'Réflexe',boss:'Boss',s:'Synonymes',a:'Dis-le autrement',l:'L’échelle',x:'Mots interdits',d:'Duel de phrases',m:'Mission du jour',j:'Conjugue',w:'Mots à placer',c:'Rends-la élégante',mc:'Mission d’hier'};
 const LG={en:'Anglais',fr:'Français'},DK='#15161C';
 const $=s=>document.querySelector(s),ty=s=>String(s??'').replace(/'/g,'’'),esc=s=>ty(s).replace(/ ([»?!:;])/g,'\u00a0$1').replace(/« /g,'«\u00a0').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -131,7 +131,7 @@ function go(){const s=game.G[game.i];if(!s)return finish();view='play';u={};clea
  if('qei'.includes(s.k))u.o=shuf(s.k==='e'?[x[1],x[2],x[3]]:x.slice(2,5)),u.good=s.k==='e'?x[1]:x[2];
  if(s.k==='d')u.o=shuf([x[1],x[2]]),u.good=x[1];
  if(s.k==='f')u.o=x[1].split(/\*/).flatMap((p,i)=>i===1?[{t:p,g:1}]:p.trim().split(' ').filter(Boolean).map(t=>({t}))).reduce((a,w)=>{if(/^[.,?!]+$/.test(w.t)&&a.length)a[a.length-1].e=w.t;else a.push(w);return a},[]);
- if(s.k==='p')u.o=shuf(x.slice(1).flatMap((p,i)=>p.split('|').map(t=>({t,i})))),u.ok=[],u.miss=0;
+ if(s.k==='p'){const W=x.slice(1).map((p,i)=>p.split('|').map(t=>({t,i}))),F=shuf(W.map(w=>w[0]));u.o=shuf(W.map(w=>w[1])).flatMap((e,i)=>[e,F[i]])}if(s.k==='p')u.ok=[],u.miss=0;
  if(s.k==='l')u.o=shuf(x.slice(1,5).map((t,i)=>({t,i}))),u.s=[];
  if(s.k==='w')u.pt=x[1].split('___').flatMap((t,i)=>i?[x[2][i-1],t]:[t]),u.bank=shuf([...x[2],...x[3]]),u.f=[],u.cur=0;
  if(s.k==='c')u.pt=x[2].split(/\{(.*?)\}/).map((t,i)=>i%2?t.split('|')[0]:t),u.op=[...x[2].matchAll(/\{(.*?)\}/g)].map(m=>shuf(m[1].split('|'))),u.f=[],u.cur=0;
@@ -218,7 +218,7 @@ const P={
  w:()=>[slots()+(u.done?'':`<div class="wrap">${u.bank.map((w,i)=>btn('bank',esc(w),`data-i="${i}"`,'tile'+(u.f.includes(w)?' o':''))).join('')}</div>`)],
  c:s=>[`<p style="opacity:.85">« ${esc(s.it.x[1])} »</p>`+slots()+(u.done?'':`<div class="tiles">${(u.op[u.cur]||[]).map((w,i)=>btn('opt',esc(w),`data-i="${i}"`,'tile'+(u.f[u.cur]===w?' s':''))).join('')}</div>`)+(u.done?'':btn('okc','Valider',u.f.filter(Boolean).length<u.op.length?'disabled':''))],
  f:s=>[`<p>Touche le mot faux</p><div class="wrap">${u.o.map((w,i)=>btn('word',(u.done&&w.g?s.it.x[2]==='(rien)'?`<s>${esc(w.t)}</s>`:esc(s.it.x[2]):esc(w.t))+(w.e||''),`data-i="${i}" style="font-size:23px"`,'tile '+(u.done?w.g?'g':i===u.p?'r2':'':''))).join('')}</div>`],
- p:()=>[`<div class="two">${u.o.map((w,i)=>btn('pair',esc(cap(w.t)),`data-i="${i}"`,'tile '+(u.ok.includes(w.i)?'g':u.s===i?'s':u.no===i?'r':''))).join('')}</div>`],
+ p:()=>[`<div class="two"><h2 class="c">Anglais</h2><h2 class="c">Français</h2>${u.o.map((w,i)=>btn('pair',esc(cap(w.t)),`data-i="${i}"`,'tile '+(u.ok.includes(w.i)?'g':u.s===i?'s':u.no===i?'r':''))).join('')}</div>`],
  l:()=>[`<p class="big" style="font-size:26px">Du plus familier au plus élégant</p><div class="tiles">${u.o.map((w,i)=>{const n=u.s.indexOf(i);return btn('rank',`<span class="n">${n<0?'':n+1}</span><span>${esc(w.t)}</span>`,`data-i="${i}" style="display:flex;align-items:center;text-align:left"`,'tile '+(u.done?w.i===n?'g':'r':n>=0?'s':''))}).join('')}</div>`],
  r:s=>{const x=s.it.x,A=ai();if(game.mute)return[`<p class="big" style="font-size:25px">${esc(x[1])}</p>${u.done?`<p class="big" lang="en" style="font-weight:900">${esc(x[2])}</p>`:build()}`];
   return[`<p class="big">${esc(x[1])}</p>${u.shown?`<div class="row"><p class="big" lang="en" style="font-weight:900;flex:1">${esc(x[2])}</p>${btn('say',ic(I.spk,30),'aria-label="Écouter"','ib')}</div>`:A?mic()+btn('mute','Sans parler','','lk'):btn('show','Voir la réponse')+btn('mute','Avec les mots mélangés','','lk')}${bad()}`,u.shown&&!A&&u.v===undefined?sheet((u.done=1,u.title='Alors ?',u.note='Tu l’avais dit comme ça ?',1)):u.shown&&u.v!==undefined?sheet():u.shown?`<div class="end">${btn('next','Continuer')}</div>`:'<div class="foot"></div>']},
@@ -390,7 +390,7 @@ const A={
  opt(i){if(u.done)return;const n=u.op.length;u.f[u.cur]=u.op[u.cur][i];let e=0;while(e<n&&u.f[e])e++;if(e<n)u.cur=e;snd('tap');draw()},
  okc(){if(u.done)return;const s=step(),G=u.pt.filter((_,i)=>i%2),k=G.filter((g,i)=>g===u.f[i]).length;judge(k===G.length,s.it.x[s.k==='w'?4:3],k===G.length?0:`${k} sur ${G.length}`)},
  word(i){if(u.done)return;u.p=+i;judge(!!u.o[i].g,step().it.x[3],u.o[i].g?'Bien vu':`C’était « ${u.o.find(w=>w.g).t} »`)},
- pair(i){i=+i;const w=u.o[i];if(u.done||u.ok.includes(w.i))return;u.no=-1;if(u.s==null||u.s===i){u.s=u.s===i?null:i;snd('tap');return draw()}if(u.o[u.s].i===w.i){u.ok.push(w.i);u.s=null;if(u.ok.length===4)return judge(u.miss<2,u.miss<2?'Quatre mots de plus.':'Ils reviendront demain.',u.miss?plu(u.miss,'erreur'):'Quatre sur quatre');snd('ok')}else{u.miss++;u.no=i;u.s=null;snd('no')}draw()},
+ pair(i){i=+i;const w=u.o[i];if(u.done||u.ok.includes(w.i))return;u.no=-1;if(u.s!=null&&u.s!==i&&u.s%2===i%2)u.s=null;if(u.s==null||u.s===i){u.s=u.s===i?null:i;snd('tap');return draw()}if(u.o[u.s].i===w.i){u.ok.push(w.i);u.s=null;if(u.ok.length===4)return judge(u.miss<2,u.miss<2?'Quatre mots de plus.':'Ils reviendront demain.',u.miss?plu(u.miss,'erreur'):'Quatre sur quatre');snd('ok')}else{u.miss++;u.no=i;u.s=null;snd('no')}draw()},
  rank(i){i=+i;if(u.done)return;const n=u.s.indexOf(i);n<0?u.s.push(i):u.s.splice(n,1);if(u.s.length<4){snd('tap');return draw()}judge(u.s.every((j,k)=>u.o[j].i===k),u.s.every((j,k)=>u.o[j].i===k)?'':step().it.x.slice(1,5).join(' '),0)},
  put(i){if(u.done||u.show||u.a.includes(+i))return;u.a.push(+i);if(u.a.length<u.w.length){snd('tap');return draw()}const t=phrase(step()).x[2].replace(/[.?!]$/,'');put1(u.a.map(j=>u.w[j].t).join(' ')===t)},
  un(i){if(u.done||u.show)return;u.a.splice(+i,1);draw()},
