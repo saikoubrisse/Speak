@@ -2,7 +2,7 @@
 // q quiz [niv, phrase à trou, bonne, fausse, fausse, règle]   f faute [niv, phrase avec *mot faux*, bon mot, règle]
 // e oreille [niv, dit, piège, piège, note]   i interview [niv, question, bonne, fausse, fausse, note]   r réflexe [niv, français, anglais]
 window.EN=[
-{id:'s',t:'Le « s »',can:'Mettre le « s » au bon endroit',rule:['Avec he, she et it, le verbe prend un « s ». Avec does et doesn\'t, il le perd.','He trains.','She doesn\'t train.','Does he train?'],
+{id:'s',t:'Le « s »',can:'Mettre le « s » au bon endroit',rule:[['Avec he, she ou it, le verbe prend un « s ».','He *trains*.'],['Après doesn\'t, le verbe perd son « s ».','She doesn\'t *train*.'],['Dans une question, does porte le « s ».','*Does* he train?']],
 q:[
 [1,'My fighter ___ every day.','trains','train','training','Avec he, she ou it, le verbe prend un « s ».'],
 [1,'They ___ in the same gym.','train','trains','is training','Avec they, pas de « s ».'],
@@ -38,7 +38,7 @@ r:[
 [2,'Elle ne mange pas avant la pesée.','She doesn\'t eat before the weigh-in.'],[2,'Tout le monde le connaît.','Everyone knows him.'],[3,'Il ne sait pas ce qu\'il veut.','He doesn\'t know what he wants.'],
 [3,'Ça dépend de l\'adversaire.','It depends on the opponent.'],[3,'Il finit toujours ce qu\'il commence.','He always finishes what he starts.']]},
 
-{id:'quest',t:'Les questions',can:'Poser une question',rule:['On place do, does ou did avant la personne. Le verbe reste nu.','Do you train here?','Where does he live?','What did you say?'],
+{id:'quest',t:'Les questions',can:'Poser une question',rule:[['Avec you et they : do.','*Do* you train here?'],['Avec he et she : does.','Where *does* he live?'],['Au passé : did, avec tout le monde.','What *did* you say?']],
 q:[
 [1,'___ you train here?','Do','Does','Are','You va avec do.'],
 [1,'Where ___ he live?','does','do','is','He va avec does.'],
@@ -73,7 +73,7 @@ r:[
 [2,'À quelle heure ça commence ?','What time does it start?'],[2,'Pourquoi tu n\'es pas venu ?','Why didn\'t you come?'],[2,'Combien il pèse ?','How much does he weigh?'],[2,'Qui a gagné ?','Who won?'],
 [3,'Tu sais où il est ?','Do you know where he is?'],[3,'Tu peux me dire combien ça coûte ?','Can you tell me how much it costs?'],[3,'Ça fait combien de temps que tu t\'entraînes ?','How long have you been training?']]},
 
-{id:'past',t:'Le passé',can:'Raconter au passé',rule:['Une action finie se met au passé. À la forme négative, didn\'t suivi du verbe nu.','He won last night.','He didn\'t fight.','We were ready.'],
+{id:'past',t:'Le passé',can:'Raconter au passé',rule:[['Une action finie se met au passé.','He *won* last night.'],['Négation : didn\'t, puis le verbe nu.','He *didn\'t fight*.'],['Be devient was ou were.','We *were* ready.']],
 q:[
 [1,'He ___ the fight last night.','won','win','winned','Win est irrégulier : won.'],
 [1,'I ___ tired yesterday.','was','were','am','I, he, she, it : was.'],
@@ -108,7 +108,7 @@ r:[
 [2,'Il n\'a pas abandonné.','He didn\'t give up.'],[2,'Je l\'ai rencontré il y a deux ans.','I met him two years ago.'],[2,'Elle m\'a tout appris.','She taught me everything.'],[2,'On n\'était pas prêts.','We weren\'t ready.'],
 [3,'Je dormais quand tu as appelé.','I was sleeping when you called.'],[3,'Avant, je courais tous les matins.','I used to run every morning.'],[3,'J\'aurais dû t\'écouter.','I should have listened to you.']]},
 
-{id:'perf',t:'I have trained',can:'Choisir entre « I did » et « I have done »',rule:['Quand le moment est fini, passé simple. Quand cela compte encore maintenant, have.','I trained yesterday.','I have trained for ten years.','Have you ever tried?'],
+{id:'perf',t:'I have trained',can:'Choisir entre « I did » et « I have done »',rule:[['Le moment est fini : passé simple.','I *trained* yesterday.'],['Cela dure encore : have.','I *have trained* for ten years.'],['Une expérience dans ta vie : have.','*Have* you ever *tried*?']],
 q:[
 [1,'I ___ here for ten years.','have worked','work','am working','Depuis dix ans et encore maintenant : have.'],
 [1,'Have you ever ___ sushi?','tried','try','tries','Have + participe passé.'],
@@ -143,7 +143,7 @@ r:[
 [2,'J\'habite ici depuis 2018.','I\'ve lived here since 2018.'],[2,'Je viens de finir.','I\'ve just finished.'],[2,'Tu es déjà allé à Londres ?','Have you ever been to London?'],[2,'Il n\'est pas encore arrivé.','He hasn\'t arrived yet.'],
 [3,'C\'est le meilleur combat que j\'aie vu.','It\'s the best fight I\'ve ever seen.'],[3,'Il n\'a jamais été battu.','He\'s never been beaten.'],[3,'J\'entraîne depuis dix ans.','I\'ve been coaching for ten years.']]},
 
-{id:'fut',t:'Le futur',can:'Parler de l\'avenir',rule:['Going to pour un projet, will pour une décision prise à l\'instant ou une promesse.','We\'re going to win.','I\'ll call you.','He\'s fighting on Saturday.'],
+{id:'fut',t:'Le futur',can:'Parler de l\'avenir',rule:[['Un projet : going to.','We\'re *going to* win.'],['Une promesse ou une décision : will.','I *will* call you.'],['Un rendez-vous fixé : be et -ing.','He\'s *fighting* on Saturday.']],
 q:[
 [1,'We\'re ___ to train tomorrow.','going','go','will','Be going to : c\'est prévu.'],
 [1,'I ___ call you tonight, I promise.','will','am','going to','Une promesse : will.'],
@@ -178,7 +178,7 @@ r:[
 [2,'Il combat le mois prochain.','He\'s fighting next month.'],[2,'S\'il gagne, on fêtera ça.','If he wins, we\'ll celebrate.'],[2,'Je te tiens au courant.','I\'ll let you know.'],[2,'On commence quand il arrive.','We\'ll start when he arrives.'],
 [3,'J\'ai hâte de te rencontrer.','I\'m looking forward to meeting you.'],[3,'Il est sur le point de partir.','He\'s about to leave.'],[3,'Je te réponds dès que je lui ai parlé.','I\'ll answer you as soon as I\'ve talked to him.']]},
 
-{id:'pres',t:'Se présenter',can:'Me présenter et parler de mes combattants',rule:['On dit son métier avec a, et ses points forts avec good at.','I\'m a coach.','He\'s good at grappling.','He\'s 25 years old.'],
+{id:'pres',t:'Se présenter',can:'Me présenter et parler de mes combattants',rule:[['Un métier prend « a ».','I\'m *a* coach.'],['Un point fort : good at.','He\'s *good at* grappling.'],['L\'âge se dit avec be.','He *is* 25 years old.']],
 q:[
 [1,'I\'m ___ coach.','a','the','(rien)','Devant un métier, on met a.'],
 [1,'He ___ 25 years old.','is','has','have','L\'âge se dit avec be.'],
@@ -244,37 +244,37 @@ window.EN2=[['comp','Comparer','Comparer deux choses'],['prep','In, on, at','Pla
 // d duel [niv, bonne, mauvaise, note]   a autrement [niv, phrase, [version, ton]×3]   l échelle [niv, du plus familier au plus élégant]
 // s synonymes [niv, mot, "synonyme|nuance"…]   m mission [mot, sens, exemple avec *mot*]
 window.FR=[
-{id:'tics',t:'Sans « du coup »',can:'Remplacer « du coup » et « en fait »',rule:['Pour une conséquence, trois mots remplacent « du coup ».','par conséquent','c\'est pourquoi','dès lors'],
+{id:'tics',t:'Sans « du coup »',can:'Remplacer « du coup » et « en fait »',rule:[['Donc, en plus soigné.','*Par conséquent*, nous partons.'],['Pour expliquer un choix.','*C\'est pourquoi* je vous ai appelé.'],['À partir de ce moment.','*Dès lors*, tout a changé.']],
 a:[[1,'J\'étais malade, du coup je suis pas venu.',['J\'étais souffrant, je n\'ai donc pas pu venir.','Simple et élégant'],['Étant malade, je n\'ai pu me joindre à vous.','Soutenu'],['La maladie m\'a empêché de venir.','Sobre']],[2,'En fait, c\'est un truc que j\'aime bien.',['À vrai dire, c\'est une chose que j\'apprécie.','Simple et élégant'],['J\'y suis, à vrai dire, assez attaché.','Chaleureux'],['C\'est, je l\'avoue, un de mes plaisirs.','Soutenu']],[3,'Voilà, du coup, on fait comme ça.',['Eh bien, c\'est entendu.','Bref'],['Nous procéderons donc ainsi.','Soutenu'],['L\'affaire est donc réglée.','Élégant']]],
 l:[[1,'Du coup, je suis parti.','Alors, je suis parti.','C\'est pourquoi je suis parti.','Dès lors, je m\'en suis allé.'],[2,'C\'est un truc de fou.','C\'est incroyable.','C\'est remarquable.','C\'est proprement stupéfiant.']],
 s:[[1,'Content','heureux|Un bonheur plus profond.','joyeux|La joie se voit.','ravi|Très content.','satisfait|On a obtenu ce qu\'on voulait.','enchanté|Content, avec politesse.','comblé|Il ne manque plus rien.','radieux|La joie se lit sur le visage.'],[2,'Donc','ainsi|De cette manière.','alors|Le plus courant.','par conséquent|Conséquence logique.','c\'est pourquoi|Pour expliquer.','dès lors|À partir de là.','partant|Rare et soutenu.']],
 m:[['par conséquent','Donc, en plus soigné.','La salle était fermée ; *par conséquent*, nous avons couru dehors.'],['à vrai dire','Pour être franc.','*À vrai dire*, je ne m\'y attendais pas.']]},
 
-{id:'nuance',t:'Nuancer',can:'Placer « néanmoins » et « certes »',rule:['Certes accorde un point. Néanmoins et toutefois marquent la réserve.','Certes, il est jeune.','Il a néanmoins gagné.','Toutefois, restons prudents.'],
+{id:'nuance',t:'Nuancer',can:'Placer « néanmoins » et « certes »',rule:[['Certes accorde un point.','*Certes*, il est jeune.'],['Néanmoins : malgré cela.','Il a *néanmoins* gagné.'],['Toutefois marque une réserve.','*Toutefois*, restons prudents.']],
 a:[[1,'Il a perdu, mais il s\'est bien battu.',['Il s\'est incliné, non sans avoir vaillamment combattu.','Soutenu'],['Malgré la défaite, il a livré un beau combat.','Élégant'],['Il a perdu ; il n\'a toutefois pas démérité.','Précis']],[2,'C\'est bien, mais c\'est trop cher.',['C\'est certes de qualité, mais le prix est excessif.','Élégant'],['L\'objet me plaît ; son prix, beaucoup moins.','Avec esprit'],['La qualité est là, le prix aussi.','Avec ironie']],[3,'Même si c\'est dur, on continue.',['Si difficile que ce soit, nous poursuivrons.','Soutenu'],['En dépit des difficultés, nous persévérons.','Élégant'],['La tâche est rude ; nous tiendrons bon.','Direct']]],
 l:[[1,'Il a gagné quand même.','Il a pourtant gagné.','Il a toutefois gagné.','Il l\'a néanmoins emporté.'],[2,'Ok, t\'as raison, mais…','D\'accord, mais…','Vous avez raison, cependant…','J\'en conviens ; toutefois…']],
 s:[[1,'Mais','cependant|Le plus sûr.','pourtant|Avec une surprise.','toutefois|Une réserve.','néanmoins|Malgré cela.','en revanche|Pour opposer.','or|Dans un raisonnement.'],[2,'Courageux','brave|Simple et noble.','vaillant|Au combat ou au travail.','intrépide|Sans aucune peur.','audacieux|Il ose.','valeureux|Avec du mérite.','téméraire|Trop courageux, imprudent.']],
 m:[['néanmoins','Malgré cela, pourtant.','Il était blessé ; il a *néanmoins* terminé le combat.'],['certes','Oui, je l\'accorde.','Il est jeune, *certes*, mais il apprend vite.']]},
 
-{id:'syn',t:'Le mot juste',can:'Trouver le mot juste',rule:['Un verbe précis remplace « faire », « dire » et « mettre ».','faire un effort : fournir un effort','dire un secret : confier un secret','mettre du temps : consacrer du temps'],
+{id:'syn',t:'Le mot juste',can:'Trouver le mot juste',rule:[['Faire un effort.','*Fournir* un effort.'],['Dire un secret.','*Confier* un secret.'],['Mettre du temps.','*Consacrer* du temps.']],
 a:[[1,'C\'est trop bien.',['C\'est remarquable.','Simple'],['J\'en suis enchanté.','Élégant'],['Voilà qui est admirable.','Soutenu']],[2,'Il parle bien.',['Il s\'exprime avec aisance.','Élégant'],['Il a le verbe facile.','Imagé'],['Son éloquence est certaine.','Soutenu']],[3,'Ça m\'a fait bizarre.',['J\'en ai éprouvé un sentiment étrange.','Soutenu'],['Cela m\'a troublé.','Sobre'],['J\'en suis resté songeur.','Imagé']]],
 l:[[1,'Je suis crevé.','Je suis fatigué.','Je suis épuisé.','Je suis à bout de forces.'],[2,'Il est trop fort.','Il est très fort.','Il est redoutable.','Il est d\'une force peu commune.']],
 s:[[1,'Fatigué','las|Fatigué, avec lassitude.','épuisé|Plus aucune énergie.','éreinté|Après un gros effort.','exténué|Au bout de ses forces.','fourbu|Le corps est lourd.','harassé|Par trop de travail.'],[1,'Difficile','ardu|Demande un effort de l\'esprit.','rude|Dur à supporter.','délicat|Demande du tact.','complexe|Beaucoup d\'éléments.','éprouvant|Use les forces.','épineux|Plein de pièges.'],[2,'Beau','splendide|D\'une beauté éclatante.','élégant|Avec du goût.','sublime|Au plus haut point.','ravissant|Charmant et délicat.','magnifique|Beau et grand.','harmonieux|Bien équilibré.'],[2,'Dire','affirmer|Avec certitude.','déclarer|Officiellement.','confier|En secret.','avouer|À contrecœur.','préciser|Pour être exact.','soutenir|Défendre une idée.'],[3,'Triste','chagriné|Peiné.','morose|Sans entrain.','mélancolique|Une tristesse rêveuse.','abattu|Sans force.','affligé|Une grande peine.','accablé|Écrasé par la peine.']],
 m:[['remarquable','Digne d\'être remarqué.','Tu as fait un travail *remarquable*.'],['volontiers','Avec plaisir.','Je prendrais *volontiers* un café.']]},
 
-{id:'avis',t:'Donner son avis',can:'Donner mon avis avec élégance',rule:['Quelques débuts de phrase remplacent « moi je pense que ».','Il me semble que','J\'estime que','À mon sens'],
+{id:'avis',t:'Donner son avis',can:'Donner mon avis avec élégance',rule:[['Une opinion prudente.','*Il me semble que* c\'est juste.'],['Une opinion réfléchie.','*J\'estime qu\'*il est prêt.'],['Selon moi, en plus soigné.','*À mon sens*, il mérite de gagner.']],
 a:[[1,'J\'ai pas trop aimé ce film.',['Ce film ne m\'a pas convaincu.','Simple et élégant'],['Ce film m\'a laissé sur ma faim.','Imagé'],['Je n\'ai guère apprécié ce film.','Soutenu']],[2,'Je suis pas d\'accord.',['Je ne partage pas cet avis.','Poli'],['Permettez-moi d\'en douter.','Avec esprit'],['Je me vois contraint de vous contredire.','Soutenu']],[3,'Tout le monde sait que c\'est le meilleur.',['Sa supériorité ne fait aucun doute.','Élégant'],['Nul ne conteste son talent.','Soutenu'],['Il est, de l\'avis général, le meilleur.','Mesuré']]],
 l:[[1,'Je kiffe.','J\'aime beaucoup.','J\'apprécie énormément.','J\'y suis très sensible.'],[2,'C\'est nul.','Ce n\'est pas bon.','C\'est décevant.','Cela laisse à désirer.']],
 s:[[1,'Penser','croire|Sans certitude.','estimer|Après réflexion.','considérer|Avec recul.','juger|Avec sévérité parfois.','présumer|On suppose.','songer|Penser à quelque chose.'],[2,'Important','essentiel|On ne peut s\'en passer.','crucial|Tout en dépend.','capital|De premier ordre.','majeur|Plus grand que les autres.','décisif|Il fait la différence.','primordial|Avant tout le reste.']],
 m:[['à mon sens','Selon moi.','*À mon sens*, il faut attendre.'],['tout à fait','Oui, entièrement.','Vous avez *tout à fait* raison.']]},
 
-{id:'tact',t:'Avec tact',can:'Dire non ou critiquer avec tact',rule:['Adoucir au conditionnel, puis proposer.','Je crains de ne pouvoir venir.','Il serait préférable de recommencer.','Puis-je vous suggérer une idée ?'],
+{id:'tact',t:'Avec tact',can:'Dire non ou critiquer avec tact',rule:[['Pour refuser.','*Je crains de* ne pouvoir venir.'],['Pour critiquer.','*Il serait préférable de* recommencer.'],['Pour proposer.','*Puis-je* vous suggérer une idée ?']],
 a:[[1,'Non, j\'ai pas le temps.',['Je crains de manquer de temps.','Poli'],['Mon emploi du temps ne me le permet pas.','Soigné'],['Ce serait avec plaisir, une autre fois.','Chaleureux']],[2,'T\'es encore en retard.',['Je t\'attendais plus tôt.','Avec tact'],['La ponctualité n\'est pas ton fort.','Avec humour'],['J\'aimerais pouvoir compter sur ton heure d\'arrivée.','Ferme et poli']],[3,'Ton idée est nulle.',['Je ne suis pas certain que ce soit la meilleure voie.','Avec tact'],['L\'idée mérite d\'être retravaillée.','Constructif'],['Permets-moi d\'être plus réservé.','Élégant']]],
 l:[[1,'Laisse-moi tranquille.','J\'aimerais être seul.','Je préférerais rester seul.','Je souhaiterais un moment de solitude.'],[2,'File-moi le sel.','Passe-moi le sel.','Peux-tu me passer le sel ?','Aurais-tu l\'amabilité de me passer le sel ?']],
 s:[[2,'Refuser','décliner|Refuser poliment.','rejeter|Sans hésiter.','repousser|Écarter.','s\'opposer|Dire non à une décision.','écarter|Mettre de côté.','récuser|Refuser l\'autorité de quelqu\'un.'],[2,'Gentil','aimable|Agréable avec les autres.','bienveillant|Il veut votre bien.','attentionné|Il pense aux détails.','prévenant|Il devance vos besoins.','généreux|Il donne.','affable|Accueillant et doux.']],
 m:[['je crains que','Pour annoncer une gêne.','*Je crains que* ce ne soit pas possible.'],['avec plaisir','Oui, volontiers.','*Avec plaisir*, à quelle heure ?']]},
 
-{id:'recit',t:'Raconter',can:'Raconter une histoire avec style',rule:['Pour tenir l\'attention, varier les débuts de phrase.','Ce jour-là, tout a basculé.','À peine était-il entré que…','Contre toute attente, il se releva.'],
+{id:'recit',t:'Raconter',can:'Raconter une histoire avec style',rule:[['Pour planter le décor.','*Ce jour-là*, tout a basculé.'],['Pour enchaîner deux actions.','*À peine* était-il entré *que* la salle se leva.'],['Pour surprendre.','*Contre toute attente*, il se releva.']],
 a:[[1,'Et là, il se passe un truc de fou.',['C\'est alors que tout bascule.','Vif'],['Survient alors l\'inattendu.','Soutenu'],['Personne n\'était prêt pour la suite.','Suspense']],[2,'Le héros est trop fort mais il est seul.',['Sa force est immense ; sa solitude, plus encore.','Élégant'],['Il peut tout vaincre, sauf la solitude.','Imagé'],['Puissant, certes, mais seul.','Bref']],[3,'À la fin j\'ai pleuré.',['La fin m\'a tiré des larmes.','Simple et élégant'],['Je n\'ai pu retenir mes larmes.','Soutenu'],['La fin a eu raison de moi.','Imagé']]],
 l:[[1,'Il s\'est barré.','Il est parti.','Il s\'en est allé.','Il a pris congé.'],[2,'Il a flippé.','Il a eu peur.','Il a pris peur.','L\'effroi l\'a saisi.']],
 s:[[1,'Peur','crainte|Une peur mesurée.','effroi|Une peur qui glace.','angoisse|Une peur sans objet précis.','frayeur|Vive et courte.','terreur|Extrême.','appréhension|Avant que cela n\'arrive.'],[2,'Combat','lutte|Un effort long.','affrontement|Face à face.','duel|À deux.','bataille|À plusieurs.','joute|Un combat dans les règles.','empoignade|Corps à corps.']],
