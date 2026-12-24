@@ -629,3 +629,43 @@ perf:['Je l\'ai vu hier.','As-tu déjà mangé des sushis ?','Je le connais depu
 fut:['Il va combattre samedi.','Je promets que je t\'appellerai ce soir.','Regarde, il va gagner !','Ne t\'inquiète pas, ça ira demain.','S\'il gagne demain, nous fêterons ça.','Quand elle arrivera, dis-le-moi.','Je promets que je ne serai pas en retard demain.'],
 pres:['J\'ai 34 ans.','Elle vient de Lyon.','Il est passé professionnel en 2021.','J\'aime travailler avec les débutants.','J\'ai hâte de te rencontrer.','Il a l\'habitude de se réveiller tôt.','Nous travaillons ensemble depuis 2020.']};
 for(const s of window.EN){if(TR[s.id].length!==s.j.length)throw Error('Traductions '+s.id);s.j.forEach((x,i)=>{x.tr=TR[s.id][i]})}}
+
+/* Le boss : phrases longues, niveau 4, avec leurs mots pièges (jamais utilisables dans la phrase). */
+{const BOSS={
+s:[['Mon frère ne regarde jamais les combats parce qu\'il a peur du sang.','My brother never watches fights because he\'s afraid of blood.','watch doesn\'t has'],
+['Chacun de mes élèves sait ce qu\'il doit travailler.','Each of my students knows what he needs to work on.','know need every'],
+['Est-ce que ton combattant sait à quelle heure commence la pesée ?','Does your fighter know what time the weigh-in starts?','knows start do'],
+['Personne ne comprend pourquoi elle s\'entraîne seule.','Nobody understands why she trains alone.','understand doesn\'t train'],
+['Il dit que ça ne le dérange pas de perdre du poids.','He says he doesn\'t mind losing weight.','say lose don\'t'],
+['Les gens qui s\'entraînent ici ont toujours l\'air fatigués.','People who train here always look tired.','trains looks which']],
+quest:[['Sais-tu pourquoi il n\'est pas venu à l\'entraînement hier ?','Do you know why he didn\'t come to training yesterday?','came doesn\'t knew'],
+['Depuis combien de temps connais-tu ton entraîneur ?','How long have you known your coach?','do know since'],
+['Qu\'est-ce que tu aurais fait à ma place ?','What would you have done in my place?','did had at'],
+['À qui parlais-tu quand je suis arrivé ?','Who were you talking to when I arrived?','was did arrive'],
+['Peux-tu me dire combien il y a de rounds ?','Can you tell me how many rounds there are?','much is say'],
+['Combien de temps faut-il pour aller à l\'aéroport ?','How long does it take to get to the airport?','do takes is']],
+past:[['Si j\'avais su, je serais venu plus tôt.','If I had known, I would have come earlier.','knew came has'],
+['Il s\'est blessé au genou pendant qu\'il se préparait pour le combat.','He hurt his knee while he was preparing for the fight.','hurted during were'],
+['Je n\'aurais pas dû accepter ce combat.','I shouldn\'t have taken that fight.','took didn\'t had'],
+['Elle avait déjà commencé à s\'échauffer quand le combat a été annulé.','She had already started warming up when the fight was cancelled.','start warm were'],
+['Nous nous entraînions ensemble avant qu\'il déménage.','We used to train together before he moved away.','training use were'],
+['Il m\'a dit qu\'il n\'avait jamais perdu par KO.','He told me he had never lost by knockout.','said lose have']],
+perf:[['C\'est la première fois que je voyage à l\'étranger avec lui.','It\'s the first time I\'ve travelled abroad with him.','travel I\'m since'],
+['Depuis combien de temps t\'entraînes-tu dans cette salle ?','How long have you been training at this gym?','are do since'],
+['Je ne l\'ai pas revu depuis qu\'il a quitté Paris.','I haven\'t seen him since he left Paris.','saw for didn\'t'],
+['Il s\'entraîne tous les jours depuis qu\'il a perdu son dernier combat.','He has been training every day since he lost his last fight.','is for have'],
+['Nous n\'avons pas encore reçu le contrat.','We haven\'t received the contract yet.','didn\'t already receive'],
+['Je travaille avec elle depuis plus de cinq ans.','I\'ve been working with her for more than five years.','since work I\'m']],
+fut:[['S\'il ne fait pas le poids, le combat sera annulé.','If he doesn\'t make weight, the fight will be cancelled.','won\'t is makes'],
+['Je te préviendrai dès que j\'aurai signé le contrat.','I\'ll let you know as soon as I\'ve signed the contract.','will to sign'],
+['D\'ici la fin de l\'année, il aura combattu cinq fois.','By the end of the year, he will have fought five times.','has until fight'],
+['J\'ai hâte de travailler avec votre organisation.','I\'m looking forward to working with your organisation.','work for look'],
+['Il ne combattra pas tant que son genou ne sera pas guéri.','He won\'t fight until his knee is healed.','will doesn\'t be'],
+['Nous étions sur le point de partir quand tu as appelé.','We were about to leave when you called.','leaving was for']],
+pres:[['J\'ai l\'habitude de travailler avec des gens du monde entier.','I\'m used to working with people from all over the world.','work have use'],
+['Il s\'entraîne avec moi depuis qu\'il a quinze ans.','He has been training with me since he was fifteen.','for is had'],
+['C\'est l\'un des combattants les plus disciplinés que j\'aie entraînés.','He\'s one of the most disciplined fighters I\'ve ever coached.','fighter more never'],
+['Je m\'occupe d\'une équipe de douze combattants professionnels.','I\'m in charge of a team of twelve professional fighters.','have professionals for'],
+['Il est bien meilleur au sol que l\'an dernier.','He\'s much better on the ground than he was last year.','more that very'],
+['Ce que j\'aime le plus, c\'est voir mes élèves progresser.','What I like most is seeing my students improve.','that are improves']]};
+for(const s of window.EN)s.r.push(...BOSS[s.id].map(x=>[4,...x]))}
