@@ -12,6 +12,8 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;background:var(--pg)}@media(display-mode:standalone){html,body{height:100vh}}body{color:var(--pt);font:500 17px/1.38 G,system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
 #app{background:var(--pg);height:100%;max-width:480px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 20px 0;display:flex;flex-direction:column;position:relative;overflow-y:auto;overflow-x:hidden}
+/* L'heure de l'iPhone est toujours blanche : fond coloré derrière en mode clair. */
+@media(prefers-color-scheme:light){#app::before{content:'';position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:var(--m);z-index:5}}
 h1,h2,p{margin:0}h1{font-size:26px;font-weight:700}h2{font-size:18px;font-weight:700}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
 svg.i{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;display:block}
