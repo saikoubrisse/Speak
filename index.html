@@ -44,14 +44,14 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke
 .tile{min-height:60px;padding:11px 20px;border-radius:30px;background:var(--t);color:var(--ink);font-size:18px;line-height:1.3;font-weight:600;transition:transform .12s}.two .tile{min-height:70px;padding:8px;font-size:17px;overflow-wrap:anywhere}
 .qc .tile{background:#fff}.wrap .tile{min-height:50px;padding:8px 17px;border-radius:25px}
 .tile.g,.qc .tile.g{background:var(--ok);color:var(--okk);box-shadow:inset 0 0 0 3px #5E9410}.tile.r,.tile.r2,.qc .tile.r2{background:var(--no);color:var(--nok);box-shadow:inset 0 0 0 3px #D9402B}.tile.s{background:var(--m);color:#fff}.tile.o{visibility:hidden}
-.tile .n{display:inline-flex;width:32px;height:32px;border-radius:16px;background:rgba(0,0,0,.12);align-items:center;justify-content:center;flex-shrink:0;margin-right:13px}
+.se{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:68px;padding:8px 18px;text-align:center}.se b{font-size:19px;font-weight:700;transition:transform .25s}.se span{font-size:15px;font-weight:500;line-height:1.25}.se.q b{transform:translateY(10px)}.tile .n{display:inline-flex;width:32px;height:32px;border-radius:16px;background:rgba(0,0,0,.12);align-items:center;justify-content:center;flex-shrink:0;margin-right:13px}
 [data-a="okp"]{position:sticky;bottom:14px;z-index:2;flex-shrink:0}.left{width:52px;text-align:right;font-size:16px;font-weight:600;flex-shrink:0;color:var(--pm)}
 .live{min-height:110px;color:var(--m);font-size:34px;line-height:1.2;font-weight:800;letter-spacing:-.8px}.live.e{color:var(--ink);opacity:.75;font-size:17px;font-weight:500;letter-spacing:0;line-height:1.38}.btn.rec{background:var(--no)!important;color:var(--nok)!important}
 .pill{padding:5px 13px;border-radius:16px;background:rgba(255,255,255,.55);font-size:16px;font-weight:700;white-space:nowrap;animation:pop .45s;transform-origin:right}
 .mic{width:150px;height:150px;display:flex;align-items:center;justify-content:center;margin:0 auto;position:relative;color:var(--ink);transition:transform .12s}.mic svg.i{position:relative}.mic .f1,.mic .f2{position:absolute;inset:0;width:100%;height:100%;fill:var(--c);opacity:.38}.mic .f2{transform:scale(.78);opacity:1}.mic.on .f1{animation:turn 7s linear infinite,beat 1s infinite}.mic.on .f2{animation:turn2 9s linear infinite}
 .up{margin-top:-58px;z-index:2;position:relative}.wv{display:flex;align-items:center;gap:4px;height:46px}.wv i{flex:1;max-width:7px;border-radius:4px;background:var(--m);height:var(--h);opacity:.35}.wv.on i{opacity:1;animation:wv .7s ease-in-out infinite alternate;animation-delay:var(--d)}
 .vx{background:var(--ink);color:#fff;border-radius:26px;padding:4px 18px}.vx button{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;font-weight:700}.vx button span{width:76px;text-align:left}.vx .wv{flex:1;height:34px}.vx .wv i{opacity:1;background:var(--t)}.vx svg.i{fill:currentColor}
-.pan{background:#fff;color:#1B1B22;border-radius:26px;padding:4px 20px;font-weight:500}.pan>div{padding:12px 0;font-size:16px}.pan>div+div{border-top:1px solid #DEE1E8}.pan b{font-size:19px;color:var(--m)}.pan s{color:#6A6D78}
+.pan{background:#fff;color:#1B1B22;border-radius:26px;padding:4px 20px;font-weight:500}.pan>div{padding:12px 0;font-size:16px}.pan>div+div{border-top:1px solid #DEE1E8}.pan b{font-size:19px;color:var(--m)}.pan p{margin:4px 0 0;font-size:16px;line-height:1.35}.pan .ph{font-weight:700;margin-top:6px}.pan s{color:#6A6D78}
 .vb{background:var(--t);color:var(--ink);border-radius:30px;overflow:hidden;flex-shrink:0}.vb p{padding:15px 20px 11px;font-size:16px}.vb p b{font-size:19px;margin-right:6px}.vb button{display:flex;align-items:center;gap:10px;width:100%;min-height:54px;padding:6px 20px;text-align:left;font-size:14px;line-height:1.3;border-top:1px solid rgba(0,0,0,.1)}.vb button b{font-size:17px;font-weight:650}.vb button>span:first-child{width:72px;flex-shrink:0}.vb button>span:nth-child(2){flex:1}.vb .on{background:var(--ok);color:var(--okk)}.vb .on b{font-weight:800}
 .rules{display:flex;flex-direction:column;gap:12px}.rules>div{background:var(--t);color:var(--ink);border-radius:30px;padding:17px 22px 19px}.rules p{font-size:16px}.rules .ex{font-size:23px;line-height:1.3;font-weight:700;margin-top:4px}.why{gap:12px}.why .no{margin-bottom:12px}.why .no b{color:#B3200C}.why .yes b{color:#2F5E00}.why>div:first-child{background:var(--ps);color:var(--pt)}.why>div:first-child .no b{background:var(--no);color:var(--nok);border-radius:9px;padding:0 7px}.why>div:first-child .yes b{background:var(--ok);color:var(--okk);border-radius:9px;padding:0 7px}.why .ex{font-size:20px}.why .say{font-size:18px;line-height:1.4}.why .say+.say{margin-top:8px}
 .rules b{color:var(--m);font-weight:800}
@@ -81,13 +81,13 @@ textarea,input{font:inherit;font-size:19px;font-weight:600;color:var(--pt);backg
 {
 /* Une teinte par jeu : fond, forme, encre, accent. */
 const TI={blue:'#D5E2FF,#A9C4FF,#0B2A6F,#2258DC',pink:'#FFD3E2,#FF9EC4,#560029,#B51558',amber:'#FFE3AC,#FFC84F,#452E00,#855600',violet:'#E6DAFF,#C6AAFF,#2C0F62,#6D37D8',teal:'#C4F0E5,#7FDDC6,#00362C,#00705F',orange:'#FFDCC5,#FFB387,#4C1B00,#A84500',cyan:'#CBEAFA,#8AD0F2,#00384F,#096589',lime:'#C8F169,#A8DB3C,#1F3D00,#3F6B00',plum:'#D8C7FF,#A98BFF,#1D0952,#5B2FC9',gray:'#DDE2EA,#A9C4FF,#1B1C1F,#2258DC'};
-const COL={q:'orange',j:'teal',f:'violet',e:'cyan',i:'amber',r:'blue',p:'violet',boss:'plum',d:'violet',w:'pink',c:'orange',s:'pink',a:'blue',l:'teal',x:'amber',m:'cyan',mc:'cyan',en:'blue',fr:'pink'};
-const FO={q:[9,6],j:[4,10],f:[14,4],e:[12,4],i:[7,7],r:[12,4],p:[4,10],boss:[8,9],d:[7,7],w:[9,6],c:[14,4],s:[4,10],a:[12,4],l:[6,8],x:[8,8],m:[9,6],mc:[9,6],en:[12,4],fr:[4,10]};
+const COL={q:'orange',j:'teal',f:'violet',e:'cyan',i:'amber',r:'blue',p:'violet',boss:'plum',d:'violet',w:'pink',c:'orange',s:'pink',y:'violet',o:'orange',n:'cyan',v:'amber',g:'blue',h:'teal',t:'violet',a:'blue',l:'teal',x:'amber',m:'cyan',mc:'cyan',en:'blue',fr:'pink'};
+const FO={q:[9,6],j:[4,10],f:[14,4],e:[12,4],i:[7,7],r:[12,4],p:[4,10],boss:[8,9],d:[7,7],w:[9,6],c:[14,4],s:[4,10],y:[12,4],o:[8,9],n:[7,7],v:[9,6],g:[14,4],h:[6,8],t:[4,10],a:[12,4],l:[6,8],x:[8,8],m:[9,6],mc:[9,6],en:[12,4],fr:[4,10]};
 const tint=c=>{const[t,s,k,m]=TI[c].split(',');return`--t:${t};--c:${s};--ink:${k};--m:${m};`};
 const cook=(n,a)=>{let d='';for(let i=0;i<180;i++){const t=i/90*Math.PI,q=97-a+a*Math.cos(n*t);d+=(i?'L':'M')+(100+q*Math.cos(t)).toFixed(1)+' '+(100+q*Math.sin(t)).toFixed(1)}return d+'z'},CK={};
 const shp=(f,x='')=>`<svg viewBox="0 0 200 200" aria-hidden="true" ${x}><path d="${CK[f]=CK[f]||cook(...f)}"/></svg>`;
 const wv=(n,on)=>`<div class="wv${on?' on':''}" aria-hidden="true">${[...Array(n)].map((_,i)=>`<i style="--h:${18+Math.round(82*Math.abs(Math.sin(i*1.7+1)*Math.sin(i*.42+2)))}%;--d:-${(i*.37%1.3).toFixed(2)}s"></i>`).join('')}</div>`;
-const NOM={q:'Quiz éclair',p:'Paires',f:'Trouve la faute',e:'Oreille',i:'Interview',r:'Réflexe',boss:'Boss',s:'Synonymes',a:'Dis-le autrement',l:'L’échelle',x:'Mots interdits',d:'Duel de phrases',m:'Mission du jour',j:'Conjugue',w:'Mots à placer',c:'Rends-la élégante',mc:'Mission d’hier'};
+const NOM={q:'Quiz éclair',p:'Paires',f:'Trouve la faute',e:'Oreille',i:'Interview',r:'Réflexe',boss:'Boss',s:'Synonymes',y:'Le bon synonyme',o:'L’intrus',n:'La nuance',v:'Plus précis',g:'Même sens',h:'Remonte la phrase',t:'Synonymes en paires',a:'Dis-le autrement',l:'L’échelle',x:'Mots interdits',d:'Duel de phrases',m:'Mission du jour',j:'Conjugue',w:'Mots à placer',c:'Rends-la élégante',mc:'Mission d’hier'};
 const LG={en:'Anglais',fr:'Français'};
 const $=s=>document.querySelector(s),ty=s=>String(s??'').replace(/'/g,'’'),esc=s=>ty(s).replace(/ ([»?!:;])/g,'\u00a0$1').replace(/« /g,'«\u00a0').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 const cap=s=>{s=ty(s);return s.charAt(0).toUpperCase()+s.slice(1)};
@@ -97,7 +97,7 @@ const FIRE=s=>`<svg aria-hidden="true" width="${s}" height="${s}" viewBox="0 0 2
 
 /* ---------- Mémoire ---------- */
 const K='speak-2',raw=k=>{try{return localStorage.getItem(k)||''}catch{return''}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
-const NEW=()=>({it:{},sk:{},lv:{en:1,fr:2},run:{en:0,fr:0},c:{en:0,fr:0},d:{},goal:{en:10,fr:5},gen:{en:[],fr:[]},more:{},voc:[],mis:null,rev:'',n:0});
+const NEW=()=>({it:{},sk:{},lv:{en:1,fr:2},run:{en:0,fr:0},c:{en:0,fr:0},d:{},goal:{en:10,fr:5},gen:{en:[],fr:[]},more:{},voc:[],mis:null,rev:'',n:0,mots:{}});
 let st;try{st={...NEW(),...JSON.parse(raw(K)||'{}')}}catch{st=NEW()}
 if(!st.v2){st.v2=1;st.lv.fr=Math.max(2,st.lv.fr)}
 const save=()=>put(K,JSON.stringify(st));
@@ -109,12 +109,14 @@ const flame=()=>{let n=0,i=st.d[day()]?.ok?0:-1;while(st.d[day(i)]?.ok){n++;i--}
 const hash=s=>{let h=5381;for(const c of s)h=(h*33^c.charCodeAt(0))>>>0;return h.toString(36)};
 
 /* ---------- Contenu ---------- */
+/* Synonymes et reformulations, hors thème. */
+const NK=[...'yonvght'];
 const KS={en:['q','j','f','e','i','r'],fr:['d','w','c','a','l','s']};
 const skills=l=>[...(l==='en'?EN:FR),...st.gen[l]];
 let POOL={},BY={};
 function pool(){BY={};for(const l of['en','fr']){const L=POOL[l]=[];const add=(k,x,sk,g)=>{const id=k+hash(ty(x[1])+ty(x[2]));if(BY[id])return;L.push(BY[id]={id,k,x,sk,lv:x[0],l,g})};
  for(const s of skills(l))for(const k of KS[l]){(s[k]||[]).forEach(x=>add(k,x,s.id,s.g));(st.more[s.id]?.[k]||[]).forEach(x=>add(k,x,s.id,1))}
- if(l==='en'){VOC.forEach(x=>add('p',x,'voc'));st.voc.forEach(x=>add('p',x,'voc',1))}}}
+ if(l==='en'){VOC.forEach(x=>add('p',x,'voc'));st.voc.forEach(x=>add('p',x,'voc',1))}else for(const k of NK){MOTS[k].forEach(x=>add(k,x,'voc'));(st.mots?.[k]||[]).forEach(x=>add(k,x,'voc',1))}}}
 const sk=id=>st.sk[id]||(st.sk[id]={h:[],n:0});
 const cur=l=>{const L=skills(l);return L.find(s=>!sk(s.id).done)||L[L.length-1]};
 /* Environ deux jours par thème ; bien moins si tout est juste. */
@@ -141,7 +143,8 @@ function pick(l,k,S,used){const T=day(),L=st.lv[l],D=new Set(skills(l).filter(s=
   if(k==='r')v+=(i.lv>=4)===!!used.boss?0:12;v+=Math.random()*.6;if(v<bs){bs=v;best=i}}
  if(best){used.add(best.id);if(bs<1)used.due++}return best}
 const errors=()=>{const t=day(-7);return Object.entries(st.it).filter(([id,r])=>BY[id]&&(r.m||[]).some(d=>d>t)).map(([id,r])=>({it:BY[id],n:r.m.filter(d=>d>t).length})).sort((a,b)=>b.n-a.n)};
-const label=i=>({q:x=>x[1].replace('___',x[2]==='(rien)'?'':x[2]).replace(/ +/g,' ').replace(/ (?=['’]ll)/g,''),f:x=>x[2]==='(rien)'?cap(x[3].replace(/^.* : /,'')):x[1].replace(/\*.*?\*/,x[2]),e:x=>x[1],i:x=>x[2],r:x=>x[2],p:x=>x.slice(1).map(p=>p.split('|')[1]).join(', '),d:x=>x[1],a:x=>x[2][0],l:x=>x[4],j:x=>x[1].replace('___',x[3].split('|')[0]).replace(/ '/g,"'"),w:x=>{let i=0;return x[1].replace(/___/g,()=>x[2][i++])},c:x=>x[2].replace(/\{([^|]*)[^}]*\}/g,'$1'),s:x=>'Synonymes de « '+x[1].toLowerCase()+' »'})[i.k](i.x);
+const mot=s=>s.split('|')[0];
+const label=i=>({q:x=>x[1].replace('___',x[2]==='(rien)'?'':x[2]).replace(/ +/g,' ').replace(/ (?=['’]ll)/g,''),f:x=>x[2]==='(rien)'?cap(x[3].replace(/^.* : /,'')):x[1].replace(/\*.*?\*/,x[2]),e:x=>x[1],i:x=>x[2],r:x=>x[2],p:x=>x.slice(1).map(p=>p.split('|')[1]).join(', '),d:x=>x[1],a:x=>x[2][0],l:x=>x[4],j:x=>x[1].replace('___',x[3].split('|')[0]).replace(/ '/g,"'"),w:x=>{let i=0;return x[1].replace(/___/g,()=>x[2][i++])},c:x=>x[2].replace(/\{([^|]*)[^}]*\}/g,'$1'),s:x=>'Synonymes de « '+x[1].toLowerCase()+' »',y:x=>x[1]+' : '+mot(x[2]),o:x=>'L’intrus était « '+mot(x[1])+' »',n:x=>x[1].replace('___',mot(x[2])),v:x=>x[1].replace(/\*.*?\*/,mot(x[2])),g:x=>x[2],h:x=>x[2].replace(/\//g,' '),t:x=>x.slice(1).map(p=>p.replace('|',' et ')).join(', ')})[i.k](i.x);
 
 /* ---------- Reprise : une partie quittée reprend à la même question ---------- */
 const GS=()=>{try{return JSON.parse(raw('speak-g'))||{}}catch{return{}}};
@@ -155,12 +158,14 @@ async function resume(l){const g=held(l);audio();let c=[];try{const r=await(awai
 
 /* ---------- Partie ---------- */
 let game=null,view='home',tab='en',u={},T0=0,tm=0;
+/* Une reformulation ou un jeu de synonymes sur deux, dans un ordre qui change. */
+const mix=()=>{const A=shuf(NK),B=shuf([...'wcdsl',ai()?'a':'s']);return A.flatMap((k,i)=>[k,B[i%B.length]])};
 function start(l,kind='',S=cur(l).id){
  audio();drop(kind==='rev'?'mix':l);const used=new Set();used.due=0;const G=[],add=k=>{const i=pick(l,k,S,used);if(i)G.push({k,it:i})};
  if(kind==='test'){for(const s of EN){for(const k of['q','f']){const i=POOL.en.find(i=>i.sk===s.id&&i.k===k&&i.lv===2);if(i)G.push({k,it:i})}}}
  else if(kind==='rev'){errors().slice(0,12).forEach(e=>G.push({k:e.it.k,it:e.it}))}
  else if(l==='en'){if(!sk(S).seen)G.push({k:'rule',s:skills(l).find(s=>s.id===S)});'jqrpejfrijer'.split('').forEach(add);const b=[];used.boss=1;for(let n=0;n<5;n++){const i=pick(l,'r',S,used);if(i)b.push(i)}G.push({k:'boss',b,n:0})}
- else{if(st.mis&&st.mis.d<day()&&!st.mis.ok)G.push({k:'mc'});if(!sk(S).seen)G.push({k:'rule',s:skills(l).find(s=>s.id===S)});'wcdswlc'.split('').forEach(add);if(ai())add('a');if(ai())G.push({k:'x',t:SUJETS[st.n%SUJETS.length]});add('d');if(st.mis?.d!==day())G.push({k:'m'})}
+ else{if(st.mis&&st.mis.d<day()&&!st.mis.ok)G.push({k:'mc'});if(!sk(S).seen)G.push({k:'rule',s:skills(l).find(s=>s.id===S)});mix().forEach(add);if(ai())G.push({k:'x',t:SUJETS[st.n%SUJETS.length]});add('d');if(st.mis?.d!==day())G.push({k:'m'})}
  st.n++;game={l,kind,S,G,i:0,ok:0,bad:[],good:[],won:[],clips:[],mute:false,res:null,was:done(l),okd:!!today().ok};go()}
 /* C'est le temps qui décide de la fin : des questions s'ajoutent, au rythme de chacun, jusqu'à la durée choisie. Le boss (ou la mission) reste pour la fin. */
 const timed=g=>g&&!g.kind&&(g.l==='en'||g.l==='fr'),goalSec=g=>st.goal[g.l]*60;
@@ -169,14 +174,16 @@ function extend(){const g=game,s=g.G[g.i],l=g.l;if(!timed(g))return;const end=x=
  if(late&&g.pre&&s&&!end(s)&&!s.chk){const e=g.G.findIndex((x,i)=>i>g.i&&end(x));g.G.splice(g.i,(e<0?g.G.length:e)-g.i);return}
  if((s?late:g.i&&done(l))||s&&!end(s)||s?.n||g.G.length>150)return;
  const S=cur(l).id;if(S!==g.S&&sk(g.S).done&&!sk(S).seen){g.S=S;return g.G.splice(g.i,0,{k:'rule',s:skills(l).find(k=>k.id===S)})}
- const used=new Set(g.G.flatMap(x=>x.b?x.b.map(i=>i.id):x.it?[x.it.id]:[])),K=l==='en'?'jqrfpejqifr':'dwcsdwlc'+(ai()?'a':'');g.ex=g.ex||0;used.due=g.ex%3?9:0;
+ const used=new Set(g.G.flatMap(x=>x.b?x.b.map(i=>i.id):x.it?[x.it.id]:[])),K=l==='en'?'jqrfpejqifr':'yswgcovhnsdtl'+(ai()?'a':'');g.ex=g.ex||0;used.due=g.ex%3?9:0;
  for(let n=0;n<K.length;n++){const k=K[g.ex++%K.length],it=pick(l,k,S,used);if(it)return g.G.splice(g.i,0,{k,it})}}
 function go(){extend();const s=game.G[game.i];if(!s)return finish();if(!game.pre){game.pre=1;preload(game)}else preload({G:[s]});view='play';u={};clearInterval(tm);T0=Date.now();
  const x=s.it?.x;
  if('qei'.includes(s.k))u.o=shuf(s.k==='e'?[x[1],x[2],x[3]]:x.slice(2,5)),u.good=s.k==='e'?x[1]:x[2];
  if(s.k==='d')u.o=shuf([x[1],x[2]]),u.good=x[1];
  if(s.k==='f')u.o=x[1].split(/\*/).flatMap((p,i)=>i===1?[{t:p,g:1}]:p.trim().split(' ').filter(Boolean).map(t=>({t}))).reduce((a,w)=>{if(/^[.,?!]+$/.test(w.t)&&a.length)a[a.length-1].e=w.t;else a.push(w);return a},[]);
- if(s.k==='p'){const W=x.slice(1).map((p,i)=>p.split('|').map(t=>({t,i}))),F=shuf(W.map(w=>w[0]));u.o=shuf(W.map(w=>w[1])).flatMap((e,i)=>[e,F[i]])}if(s.k==='p')u.ok=[],u.miss=0;
+ if('ynvog'.includes(s.k))u.o=shuf(x.slice(s.k==='o'?1:2,s.k==='y'?6:5)),u.good=x[s.k==='o'?1:2];
+ if(s.k==='h'){const C=x[2].split('/').map(low);u.sol=C.join(' ');u.w=shuf([...C,...x[3].split('/').map(low)].map((t,i)=>({t,i})));u.a=[]}
+ if('pt'.includes(s.k)){const W=x.slice(1).map((p,i)=>p.split('|').map(t=>({t,i}))),F=shuf(W.map(w=>w[0]));u.o=shuf(W.map(w=>w[1])).flatMap((e,i)=>[e,F[i]])}if('pt'.includes(s.k))u.ok=[],u.miss=0;
  if(s.k==='l')u.o=shuf(x.slice(1,5).map((t,i)=>({t,i}))),u.s=[];
  if(s.k==='w')u.pt=x[1].split('___').flatMap((t,i)=>i?[x[2][i-1],t]:[t]),u.bank=shuf([...x[2],...x[3]]),u.f=[],u.cur=0;
  if(s.k==='c')u.pt=x[2].split(/\{(.*?)\}/).map((t,i)=>i%2?t.split('|')[0]:t),u.op=[...x[2].matchAll(/\{(.*?)\}/g)].map(m=>shuf(m[1].split('|'))),u.f=[],u.cur=0;
@@ -188,6 +195,7 @@ function go(){extend();const s=game.G[game.i];if(!s)return finish();if(!game.pre
 const phrase=s=>s.k==='boss'?s.b[s.n]:s.it;
 /* Mots pièges : jamais possibles à la place du mot juste. */
 const TRAP=Object.fromEntries('have:has|has:have|is:are|are:is|was:were|were:was|do:does|does:do|don’t:doesn’t|doesn’t:don’t|did:does|didn’t:doesn’t|for:since|since:for|at:in|on:at|from:of|much:many|yet:already|him:he|met:meet|been:be|seen:saw|taught:teached|won:winned|known:knew|lost:lose|finished:finish|arrived:arrive|eaten:ate|coaching:coach|meeting:meet|training:train|sleeping:sleep|fighting:fight|wins:win|starts:start|finishes:finish|depends:depend|start:starts|give:gave|speaks:speak|speak:speaks|trains:train|fights:fight|eat:eats|know:knows|knows:know|stronger:more|good:well|like:likes|won’t:don’t|losing:lose|improving:improve|listened:listen|loss:lose|wants:want|come:came|sleep:slept|ate:eated|lived:live|working:work|backs:back'.split('|').map(t=>t.split(':')));
+const low=t=>{t=ty(t).replace(/\.$/,'');return t.charAt(0).toLowerCase()+t.slice(1)};
 const bare=t=>ty(t).replace(/[.?!,]/g,'');
 function tiles(s){const x=phrase(s).x,W=bare(x[2]).split(' ').map((t,i)=>i||/^I(’|$)/.test(t)?t:t.charAt(0).toLowerCase()+t.slice(1)),P=typeof x[3]==='string'?ty(x[3]).split(' '):shuf([...new Set(W.map(w=>TRAP[w]).filter(Boolean))]).slice(0,2);u.w=shuf([...W,...P.filter(t=>!W.includes(t))].map((t,i)=>({t,i})));u.a=[]}
 const spent=c=>{const t=Math.min(c||45,(Date.now()-T0)/1000);T0=Date.now();if(game)game.sec=(game.sec||0)+t;const d=today();d[game.l==='mix'?game.G[game.i]?.it?.l||'en':game.l]+=t;if(done('en')&&done('fr'))d.ok=1;save()};
@@ -211,7 +219,7 @@ function reason(s){if(!s.it||!'qjfdwc'.includes(s.k)||game.kind==='test')return 
 function twin(s){const R=ruleOf(s.it),now=new Set(game.G.slice(0,game.i+1).map(g=>g.it?.id)),all=new Set(game.G.map(g=>g.it?.id)),L=POOL[s.it.l].filter(i=>'qjfdwc'.includes(i.k)&&i.id!==s.it.id&&(R?ruleOf(i)===R:i.sk===s.it.sk&&i.k===s.k));
  return shuf(L.filter(i=>!all.has(i.id)))[0]||shuf(L.filter(i=>!now.has(i.id)))[0]||shuf(L)[0]}
 function next(){const s=game.G[game.i];if(u.score){const f=u.score;u.score=null;f()}hush();spent(['s','a','x'].includes(s.k)||u.ask?90:45);game.i++;go()}
-function choose(i){if(u.done)return;const s=game.G[game.i],x=s.it.x;u.p=i;judge(i>=0&&u.o[i]===u.good,x[s.k==='d'?3:s.k==='e'?4:5],u.late&&i<0?'Trop tard':0);if(s.k!=='d'&&s.k!=='e'){const U=u;setTimeout(()=>u===U&&say(label(s.it)),450)}}
+function choose(i){if(u.done)return;const s=game.G[game.i],x=s.it.x;u.p=i;judge(i>=0&&u.o[i]===u.good,'yonv'.includes(s.k)?'':x[s.k==='d'?3:s.k==='e'?4:5],u.late&&i<0?'Trop tard':0);if('qi'.includes(s.k)){const U=u;setTimeout(()=>u===U&&say(label(s.it)),450)}}
 function finish(){clearInterval(tm);const g=game;drop(g.l);
  if(g.kind==='test'){for(const s of EN)if(g.t?.[s.id]===2)sk(s.id).done=day();st.tested=day();if(g.ok>=8)st.lv.en=2;if(g.ok>=11)st.lv.en=3}
  if(g.kind==='rev')st.rev=day();
@@ -234,7 +242,7 @@ const V={
  home(){const c=l=>{const left=Math.max(0,st.goal[l]-mins(l)),p=Math.min(1,today()[l]/st.goal[l]/60),B=l==='en'?['#FFC84F','#C6AAFF']:['#FFB387','#7FDDC6'];
    return`<div class="deck" style="${tint(COL[l])}"><div class="bk" style="background:${B[0]}"></div><div class="bk" style="background:${B[1]}"></div>${btn('play',`<svg class="sh" viewBox="0 0 200 200" aria-hidden="true"><defs><clipPath id="n${l}"><rect y="${200-Math.round(p*200)}" width="200" height="200"/></clipPath></defs><path d="${cook(...FO[l])}" fill="var(--c)"/><path d="${cook(...FO[l])}" fill="${l==='en'?'#7BA3FF':'#FF7BAE'}" clip-path="url(#n${l})"/></svg><span class="nb">${done(l)?ic(I.ok,84):left+' min'}</span><span style="position:relative"><h2>${LG[l]}</h2><p>${mins(l)} sur ${st.goal[l]} min</p></span><span class="go">${held(l)?'Reprendre':done(l)?'Encore':'Jouer'}</span>`,`data-i="${l}"`,'fr')}</div>`};
   return['blue',`<div class="row sp"><h1 style="font-size:32px;font-weight:800">Ta journée</h1>${btn('flame',FIRE(24)+flame(),`aria-label="${plu(flame(),'jour')} d’affilée"`,'fire')}</div><p style="color:var(--pm);min-height:47px;margin-top:4px">${bubble()}${st.tested&&!raw('sp-key')?`<br>${btn('set','Remettre ma clé Gemini','style="color:var(--pt);font-weight:700;min-height:34px;text-decoration:underline"','')}`:''}</p><div class="mid" style="gap:30px;padding:18px 0 22px">${c('en')}${c('fr')}</div><div class="end"><div class="nav">${btn('path','Parcours','','')}${btn('can','Mes acquis','','')}${btn('set','Réglages','','')}</div></div>`]},
- play(){const s=game.G[game.i],rule=s.k==='rule',[m,f]=u.ask?because():(P[s.k])(s),up=u.ask||rule||'jwc'.includes(s.k)&&s.k==='j'||'sa'.includes(s.k);
+ play(){const s=game.G[game.i],rule=s.k==='rule',[m,f]=u.ask?because():(P[s.k])(s),up=u.ask||rule||u.done&&'wcdh'.includes(s.k)||'jwc'.includes(s.k)&&s.k==='j'||'sa'.includes(s.k);
   return[COL[rule?game.l:s.k],`<div class="row">${btn('quit',ic(I.x),'aria-label="Fermer"','ib')}${bar(progress())}${timed(game)?`<span class="left">${Math.max(0,Math.ceil((goalSec(game)-(game.sec||0))/60))} min</span>`:''}</div>${u.ask||rule?`<h1 style="margin-top:12px">${u.ask?'Pourquoi':esc(s.s.t)}</h1>`:''}<div class="mid${up?' top':''}"${up?' style="justify-content:flex-start"':''}>${m}</div>${f===undefined?sheet():f}`]},
  fin(){const g=game,l=g.l==='mix'?'en':g.l,d=done(l),o=l==='en'?'fr':'en',row=(t,c,x)=>x?`<div><b style="color:${c};font-size:16px">${t}</b><br>${x}</div>`:'';
   const uniq=a=>[...new Set(a.map(full))].slice(0,3).join('<br>');
@@ -273,7 +281,7 @@ function sheet(self){if(!u.done)return'<div class="foot"></div>';
  return`<div class="foot">${self?`<div class="row">${btn('self','Raté','data-i="0"','btn b-no')}${btn('self','Réussi','data-i="1"','btn b-ok')}</div>`:btn(u.why?'why':'next',u.why?'Voir l’explication':'Continuer','','btn '+(u.v?'b-ok':'b-no'))}</div>`}
 /* La carte : elle se retourne en vert ou en rouge après la réponse, à la même place. */
 function Q(h,flat){const s=step(),k=s.k,R=u.done&&u.v!==undefined?u.v:k==='boss'&&u.show?u.said?.txt?u.said.ok:u.bv:undefined,en=s.it?.l==='en',nm=u.done&&u.title?esc(u.title):k==='boss'&&R!==undefined?R?'Exact':'Pas tout à fait':s.chk?'As-tu compris ?':game.kind==='test'?'Petit test':NOM[k];
- const nt=!u.done?'':u.why?u.typed?`Tu as écrit « ${u.typed.slice(0,30)} ».`:'La bonne réponse est en vert.':u.note||'';
+ const nt=!u.done?'':'dcwh'.includes(step().k)&&!u.why?'':u.why?u.typed?`Tu as écrit « ${u.typed.slice(0,30)} ».`:'La bonne réponse est en vert.':u.note||'';
  return`<div class="stack"${flat?' style="flex:none"':''}><div class="back"></div><section class="qc${R===undefined?'':R?' ok':' no'}"${flat?' style="flex:none"':''}><div class="deco">${shp(FO[k],'width="150" height="150"')}</div><div class="hd"><div class="row"><h1>${nm}</h1>${u.done&&en&&k!=='p'&&u.v!==undefined&&k!=='r'?btn('again',ic(I.spk,28),'aria-label="Réécouter"','ib'):''}</div>${u.done&&u.v!==undefined&&game.kind!=='test'?`<span class="pill">${u.v?st.run[game.l==='mix'?s.it?.l||'en':game.l]+' d’affilée':'Série à 0'}</span>`:''}</div>${h?`<div class="qb">${h}</div>`:''}${nt||flat?`<p class="nt">${esc(nt||flat)}</p>`:''}</section></div>`}
 /* Traduction de la phrase : visible après la réponse, sa place est gardée avant. */
 const trOf=it=>it.x.tr||it.x.at(-1)?.t||'';
@@ -287,7 +295,13 @@ const spoken=i=>{const w=u.said;return w.url?`<div class="vx">${btn('mine',ic(I.
 const answerOf=i=>u.said?.marks&&!u.said.ok?u.said.marks.map(([t,k])=>k?esc(t):`<span style="background:#A31515;color:#fff;border-radius:10px;padding:0 7px">${esc(t)}</span>`).join(' '):esc(i.x[2]);
 const again=()=>`<div class="end">${btn('retry','Réessayer')}<div class="row" style="justify-content:center;gap:12px">${btn(step().k==='r'?'self':'bself','Passer','data-i="0"','lk')}${btn(step().k==='r'?'self':'bself','Je l’avais bien dit','data-i="1"','lk')}</div></div>`;
 const line=()=>`<div class="wrap" style="min-height:112px;align-content:flex-start;border-top:3px solid var(--s);padding-top:14px">${u.a.map((j,i)=>btn('un',esc(u.w[j].t),`data-i="${i}"`,'tile')).join('')}</div>`;
-const build=()=>`<div class="wrap">${u.w.map((w,i)=>btn('put',esc(w.t),`data-i="${i}"`,'tile'+(u.a.includes(i)?' o':''))).join('')}</div>${btn('okp','Valider',u.a.length?'':'disabled')}${btn('unmute','Plutôt parler','','lk')}`;
+const pairs=()=>u.o.map((w,i)=>btn('pair',esc(cap(w.t)),`data-i="${i}"`,'tile '+(u.ok.includes(w.i)?'g':u.s===i?'s':u.no===i?'r':''))).join('');
+const senses=()=>`<div class="tiles">${u.o.map((t,i)=>{const[w,m]=t.split('|');return btn('pick',`<b>${esc(cap(w))}</b><span${u.done?'':' style="visibility:hidden" aria-hidden="true"'}>${esc(m)}</span>`,`data-i="${i}"`,'tile se'+(u.done?t===u.good?' g':i===u.p?' r':'':' q'))}).join('')}</div>`;
+const build=fixe=>`<div class="wrap">${u.w.map((w,i)=>btn('put',esc(w.t),`data-i="${i}"`,'tile'+(u.a.includes(i)?' o':''))).join('')}</div>${btn('okp','Valider',u.a.length?'':'disabled')}${fixe?'':btn('unmute','Plutôt parler','','lk')}`;
+/* Après la réponse : la règle, puis chaque mot piège avec une phrase où il est juste. Les mots choisis à tort passent devant. */
+const traps=x=>x.z||x.at(-1)?.z||[];
+const after=()=>{if(!u.done)return'';const x=step().it.x,W=x.at(-1),L=u.why?[]:(EXPL[x.r]?.[0]||W?.e||[u.note]).filter(Boolean),Z=traps(x).map(z=>z.split('|')).sort((a,b)=>(u.f||[]).includes(b[0])-(u.f||[]).includes(a[0])).slice(0,4);
+ return L.length+Z.length?`<div class="pan">${L.length?`<div><b>À retenir</b>${L.map(t=>`<p>${esc(t)}</p>`).join('')}</div>`:''}${Z.map(([w,p,e])=>`<div><b>${esc(cap(w))}</b><p>${esc(p)}</p>${e?`<p class="ph">« ${esc(e)} »</p>`:''}</div>`).join('')}</div>`:''};
 const slots=()=>`<p class="txt">${u.pt.map((t,i)=>{if(!(i%2))return esc(t);const n=(i-1)/2,w=u.f[n];return u.done?(w===t?'':`<span class="gap r">${esc(w)}</span> `)+`<span class="gap g">${esc(t)}</span>`:btn('slot',w?esc(w):'&nbsp;',`data-i="${n}" aria-label="Trou ${n+1}${w?' : '+esc(w):''}"`,'gap'+(w?' v':'')+(u.cur===n?' s':''))}).join('')}</p>`;
 const clock=()=>`<div class="row">${bar(u.left==null?100:u.left/.3,'t c30')}<b class="sec" style="min-width:30px;text-align:right;font-size:20px">${Math.ceil(u.left??30)}</b></div>`;
 /* 30 secondes ; le temps s'arrête quand l'appli est en arrière-plan. */
@@ -302,12 +316,20 @@ const P={
   return[c+opts()]},
  e:s=>[Q(`${btn('say',shp([12,5],'class="f1"')+shp([12,5],'class="f2"')+ic(I.spk,52),'aria-label="Écouter"','mic')}<p class="big c" style="font-size:22px">Qu’a-t-il dit ?</p>`+trad(s.it))+opts()],
  i:s=>[Q(`<div class="row" style="gap:14px"><p lang="en" class="big" style="flex:1;font-size:25px">${esc(s.it.x[1])}</p>${btn('say',ic(I.spk,30),'aria-label="Écouter"','ib')}</div>`+trad(s.it))+opts()],
- d:()=>[Q('<p class="big">Laquelle est irréprochable ?</p>')+opts()],
+ d:()=>[Q('<p class="big">Laquelle est irréprochable ?</p>')+opts()+after()],
  j:s=>{const x=s.it.x,[a,b]=x[1].split('___'),N=/ \(négatif\)/.test(x[2]);return[Q(`<p>Conjugue « ${esc(x[2].replace(/ \(.*/,''))} »${N?' à la forme négative':''}</p><p class="big" lang="en">${esc(a)}<span class="gap ${u.done?'g':''}">${u.done?esc(x[3].split('|')[0]):'&nbsp;'}</span>${esc(b)}</p>`)+(u.done?fiche(s.it):`<input id="txt" lang="en" aria-label="Ta réponse" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">${btn('conj','Valider')}`)]},
- w:()=>[Q(slots())+(u.done?'':`<div class="wrap">${u.bank.map((w,i)=>btn('bank',esc(w),`data-i="${i}"`,'tile'+(u.f.includes(w)?' o':''))).join('')}</div>`)],
- c:s=>[Q(`<p>« ${esc(s.it.x[1])} »</p>`+slots())+(u.done?'':`<div class="tiles">${(u.op[u.cur]||[]).map((w,i)=>btn('opt',esc(w),`data-i="${i}"`,'tile'+(u.f[u.cur]===w?' s':''))).join('')}</div>`)+(u.done?'':btn('okc','Valider',u.f.filter(Boolean).length<u.op.length?'disabled':''))],
+ w:()=>[Q(slots())+(u.done?after():`<div class="wrap">${u.bank.map((w,i)=>btn('bank',esc(w),`data-i="${i}"`,'tile'+(u.f.includes(w)?' o':''))).join('')}</div>`)],
+ c:s=>[Q(`<p>« ${esc(s.it.x[1])} »</p>`+slots())+(u.done?after():`<div class="tiles">${(u.op[u.cur]||[]).map((w,i)=>btn('opt',esc(w),`data-i="${i}"`,'tile'+(u.f[u.cur]===w?' s':''))).join('')}</div>`)+(u.done?'':btn('okc','Valider',u.f.filter(Boolean).length<u.op.length?'disabled':''))],
  f:s=>[Q(`<p>Touche le mot faux</p><div class="wrap">${u.o.map((w,i)=>btn('word',(u.done&&w.g?s.it.x[2]==='(rien)'?`<s>${esc(w.t)}</s>`:esc(s.it.x[2]):esc(w.t))+(w.e||''),`data-i="${i}" style="font-size:23px"`,'tile '+(u.done?w.g?'g':i===u.p?'r2':'':''))).join('')}</div>`+trad(s.it))],
- p:()=>[Q('','Relie chaque mot à sa traduction.')+`<div class="two"><h2 class="c">Anglais</h2><h2 class="c">Français</h2>${u.o.map((w,i)=>btn('pair',esc(cap(w.t)),`data-i="${i}"`,'tile '+(u.ok.includes(w.i)?'g':u.s===i?'s':u.no===i?'r':''))).join('')}</div>`],
+ /* Le sens de chaque mot apparaît dans sa case après la réponse : la case garde sa taille. */
+ y:s=>[Q(`<p class="xl" style="font-size:min(54px,${(130/Math.max(8,s.it.x[1].length)).toFixed(1)}vw)">${esc(s.it.x[1])}</p><p>Lequel veut dire la même chose ?</p>`)+senses()],
+ o:()=>[Q('<p class="big">Lequel n’a pas le même sens que les autres ?</p>')+senses()],
+ n:s=>[Q(`<p class="txt">${esc(s.it.x[1]).replace('___',`<span class="gap ${u.done?'g':''}">${u.done?esc(mot(u.good)):'&nbsp;'}</span>`)}</p>`)+senses()],
+ v:s=>[Q(`<p>Remplace le mot souligné par un mot plus précis</p><p class="big">${esc(s.it.x[1]).replace(/\*(.*?)\*/,(_,w)=>u.done?`<span class="gap g">${esc(mot(u.good))}</span>`:`<u style="text-decoration-thickness:4px;text-underline-offset:5px;text-decoration-color:var(--m)">${w}</u>`)}</p>`)+senses()],
+ g:s=>[Q(`<p>Qui dit la même chose ?</p><p class="big">« ${esc(s.it.x[1])} »</p>`)+opts()],
+ h:s=>[Q(`<p>Remonte la version élégante</p><p class="big" style="font-size:24px">« ${esc(s.it.x[1])} »</p>${u.done?`${u.v?'':`<p style="border-top:3px solid var(--s);padding-top:14px">Ta version : <s>${esc(cap(u.a.map(j=>u.w[j].t).join(' ')))}</s></p>`}<p class="big"${u.v?' style="border-top:3px solid var(--s);padding-top:14px"':''}>${esc(label(s.it))}</p>`:line()}`)+(u.done?after():build(1))],
+ t:()=>[Q('','Relie chaque mot à son synonyme.')+`<div class="two">${pairs()}</div>`],
+ p:()=>[Q('','Relie chaque mot à sa traduction.')+`<div class="two"><h2 class="c">Anglais</h2><h2 class="c">Français</h2>${pairs()}</div>`],
  l:()=>[Q('','Du plus familier au plus élégant.')+`<div class="tiles">${u.o.map((w,i)=>{const n=u.s.indexOf(i);return btn('rank',`<span class="n">${n<0?'':n+1}</span><span>${esc(w.t)}</span>`,`data-i="${i}" style="display:flex;align-items:center;text-align:left"`,'tile '+(u.done?w.i===n?'g':'r':n>=0?'s':''))}).join('')}</div>`],
  r:s=>{const x=s.it.x,A=ai()&&!canHear();if(game.mute)return[Q(`<p class="big">${esc(x[1])}</p>${u.done?`<p class="big" lang="en" style="font-weight:850">${esc(x[2])}</p>`:line()}`)+(u.done?'':build())];
   const no=u.said?.txt&&!u.said.ok&&!u.done,me=u.shown&&!A&&!no&&u.v===undefined;if(me){u.done=1;u.title='Alors ?';u.note='Tu l’avais dit comme ça ?'}
@@ -449,8 +471,8 @@ function soft(s,ok){snd(ok?'ok':'no');if(!s.again){mark(s.it,ok);(ok?game.good:g
 /* ---------- La suite sans fin : l'IA écrit de nouvelles questions ---------- */
 let busy=0;
 const SC={en:obj({title:S_,can:S_,rule:arr(obj({regle:S_,exemple:S_})),quiz:arr(obj({niv:N_,phrase:S_,bonne:S_,fausse1:S_,fausse2:S_,note:S_,famille:N_,explication:arr(S_),exemple:S_,traduction:S_})),faute:arr(obj({niv:N_,phrase:S_,correction:S_,note:S_,famille:N_,explication:arr(S_),exemple:S_,traduction:S_})),conjugue:arr(obj({niv:N_,phrase:S_,traduction:S_,verbe:S_,reponses:arr(S_),fiche:arr(S_),note:S_,famille:N_,explication:arr(S_),exemple:S_})),oreille:arr(obj({niv:N_,dit:S_,piege1:S_,piege2:S_,note:S_,traduction:S_})),interview:arr(obj({niv:N_,question:S_,bonne:S_,fausse1:S_,fausse2:S_,note:S_,traduction:S_})),reflexe:arr(obj({niv:N_,fr:S_,en:S_,pieges:arr(S_)})),mots:arr(obj({fr:S_,en:S_}))}),
- fr:obj({title:S_,can:S_,rule:arr(obj({regle:S_,exemple:S_})),duel:arr(obj({niv:N_,bonne:S_,mauvaise:S_,note:S_,famille:N_,explication:arr(S_),exemple:S_})),trous:arr(obj({niv:N_,phrase:S_,reponses:arr(S_),intrus:arr(S_),note:S_,famille:N_,explication:arr(S_),exemple:S_})),elegante:arr(obj({niv:N_,phrase:S_,modele:S_,note:S_,famille:N_,explication:arr(S_),exemple:S_})),autrement:arr(obj({niv:N_,phrase:S_,versions:arr(obj({texte:S_,ton:S_}))})),echelle:arr(obj({niv:N_,phrases:arr(S_)})),synonymes:arr(obj({niv:N_,mot:S_,liste:arr(obj({mot:S_,nuance:S_}))})),missions:arr(obj({mot:S_,sens:S_,exemple:S_}))})};
-function clean(l,r){const T=(...a)=>a.every(s=>typeof s==='string'&&s.trim()&&s.length<170),L=n=>Math.max(1,Math.min(5,n|0)),ex=[/___/,/\*[^*]+\*/],W=q=>q.explication?.length&&T(...q.explication)?[{n:q.famille|0,e:q.explication.slice(0,3),x:T(q.exemple)?q.exemple:''}]:[],X=q=>{const w=W(q)[0]||{};if(T(q.traduction))w.t=q.traduction;return Object.keys(w).length?[w]:[]},F=(a,ok,f)=>(a||[]).filter(ok).map(f);
+ fr:obj({title:S_,can:S_,rule:arr(obj({regle:S_,exemple:S_})),duel:arr(obj({niv:N_,bonne:S_,mauvaise:S_,note:S_,famille:N_,explication:arr(S_),exemple:S_})),trous:arr(obj({niv:N_,phrase:S_,reponses:arr(S_),intrus:arr(S_),autres:arr(obj({mot:S_,pourquoi:S_,exemple:S_})),note:S_,famille:N_,explication:arr(S_),exemple:S_})),elegante:arr(obj({niv:N_,phrase:S_,modele:S_,autres:arr(obj({mot:S_,pourquoi:S_,exemple:S_})),note:S_,famille:N_,explication:arr(S_),exemple:S_})),autrement:arr(obj({niv:N_,phrase:S_,versions:arr(obj({texte:S_,ton:S_}))})),echelle:arr(obj({niv:N_,phrases:arr(S_)})),synonymes:arr(obj({niv:N_,mot:S_,liste:arr(obj({mot:S_,nuance:S_}))})),missions:arr(obj({mot:S_,sens:S_,exemple:S_}))})};
+function clean(l,r){const T=(...a)=>a.every(s=>typeof s==='string'&&s.trim()&&s.length<170),L=n=>Math.max(1,Math.min(5,n|0)),ex=[/___/,/\*[^*]+\*/],W=q=>q.explication?.length&&T(...q.explication)?[{n:q.famille|0,e:q.explication.slice(0,3),x:T(q.exemple)?q.exemple:''}]:[],V=q=>{const w=W(q)[0]||{},z=(q.autres||[]).filter(a=>a&&T(a.mot,a.pourquoi)&&!/\|/.test(a.mot+a.pourquoi+(a.exemple||''))).slice(0,5).map(a=>[a.mot,a.pourquoi,T(a.exemple)?a.exemple:''].join('|'));if(z.length)w.z=z;return Object.keys(w).length?[w]:[]},X=q=>{const w=W(q)[0]||{};if(T(q.traduction))w.t=q.traduction;return Object.keys(w).length?[w]:[]},F=(a,ok,f)=>(a||[]).filter(ok).map(f);
  return l==='en'?{q:F(r.quiz,q=>T(q.phrase,q.bonne,q.fausse1,q.fausse2,q.note)&&q.phrase.split('___').length===2&&new Set([q.bonne,q.fausse1,q.fausse2].map(ty)).size===3,q=>[L(q.niv),q.phrase,q.bonne,q.fausse1,q.fausse2,q.note,...X(q)]),
   f:F(r.faute,q=>T(q.phrase,q.correction,q.note)&&q.phrase.split('*').length===3&&ty(q.phrase.split('*')[1])!==ty(q.correction),q=>[L(q.niv),q.phrase,q.correction,q.note,...X(q)]),
   j:F(r.conjugue,q=>T(q.phrase,q.verbe,q.note)&&q.phrase.split('___').length===2&&q.reponses?.length&&T(...q.reponses),q=>{const w=W(q)[0]||{},f=q.fiche;if(T(q.traduction))w.t=q.traduction;if(f?.length>4&&T(...f)&&f.slice(1).every(t=>t.split('=').length===2))w.v=f.slice(0,6);return[L(q.niv),q.phrase,q.verbe,q.reponses.join('|'),q.note,...(Object.keys(w).length?[w]:[])]}),
@@ -458,8 +480,8 @@ function clean(l,r){const T=(...a)=>a.every(s=>typeof s==='string'&&s.trim()&&s.
   i:F(r.interview,q=>T(q.question,q.bonne,q.fausse1,q.fausse2,q.note)&&new Set([q.bonne,q.fausse1,q.fausse2]).size===3,q=>[L(q.niv),q.question,q.bonne,q.fausse1,q.fausse2,q.note,...X(q)]),
   r:F(r.reflexe,q=>T(q.fr,q.en),q=>[L(q.niv),q.fr,q.en,...(q.pieges?.length&&T(...q.pieges)&&q.pieges.every(w=>!/ /.test(w))?[q.pieges.slice(0,3).join(' ')]:[])])}
  :{d:F(r.duel,q=>T(q.bonne,q.mauvaise,q.note)&&q.bonne!==q.mauvaise,q=>[L(q.niv),q.bonne,q.mauvaise,q.note,...W(q)]),
-  w:F(r.trous,q=>T(q.phrase,q.note)&&q.reponses?.length>=2&&q.phrase.split('___').length===q.reponses.length+1&&q.intrus?.length>=2&&T(...q.reponses,...q.intrus)&&new Set([...q.reponses,...q.intrus]).size===q.reponses.length+q.intrus.length,q=>[L(q.niv),q.phrase,q.reponses,q.intrus.slice(0,3),q.note,...W(q)]),
-  c:F(r.elegante,q=>{const m=[...(q.modele||'').matchAll(/\{(.*?)\}/g)].map(m=>m[1].split('|'));return T(q.phrase,q.note)&&q.modele.length<260&&m.length&&m.every(o=>o.length===3&&T(...o)&&new Set(o).size===3)},q=>[L(q.niv),q.phrase,q.modele,q.note,...W(q)]),
+  w:F(r.trous,q=>T(q.phrase,q.note)&&q.reponses?.length>=2&&q.phrase.split('___').length===q.reponses.length+1&&q.intrus?.length>=2&&T(...q.reponses,...q.intrus)&&new Set([...q.reponses,...q.intrus]).size===q.reponses.length+q.intrus.length,q=>[L(q.niv),q.phrase,q.reponses,q.intrus.slice(0,3),q.note,...V(q)]),
+  c:F(r.elegante,q=>{const m=[...(q.modele||'').matchAll(/\{(.*?)\}/g)].map(m=>m[1].split('|'));return T(q.phrase,q.note)&&q.modele.length<260&&m.length&&m.every(o=>o.length===3&&T(...o)&&new Set(o).size===3)},q=>[L(q.niv),q.phrase,q.modele,q.note,...V(q)]),
   a:F(r.autrement,q=>T(q.phrase)&&q.versions?.length>=3&&q.versions.every(v=>T(v.texte,v.ton)),q=>[L(q.niv),q.phrase,...q.versions.slice(0,3).map(v=>[v.texte,v.ton])]),
   l:F(r.echelle,q=>q.phrases?.length===4&&T(...q.phrases)&&new Set(q.phrases).size===4,q=>[L(q.niv),...q.phrases]),s:F(r.synonymes,q=>T(q.mot)&&q.liste?.length>=5&&q.liste.every(v=>T(v.mot,v.nuance)&&!/\|/.test(v.mot)),q=>[L(q.niv),q.mot,...q.liste.slice(0,8).map(v=>v.mot+'|'+v.nuance)]),m:F(r.missions,q=>T(q.mot,q.sens,q.exemple)&&q.exemple.includes('*'),q=>[q.mot,q.sens,q.exemple])}}
 const PR={en:`Tu écris les exercices d'une appli d'anglais pour un francophone adulte, coach de MMA, amateur de mangas, qui comprend bien l'anglais mais bute à l'oral. Anglais naturel et parlé, exact ; notes en français, une phrase courte et juste. Varie les situations : vie quotidienne, travail, voyage, sport de combat, histoires. Aucun fait réel récent, aucune personne réelle, aucun spoiler.
@@ -476,8 +498,8 @@ rule : trois lignes ; "regle" : une idée en français, 45 caractères au plus ;
 Il parle déjà bien : les mauvaises réponses sont des fautes que commettent même des gens instruits (construction, mode, pléonasme, paronyme, impropriété). Jamais de familiarité caricaturale, jamais de réponse évidente. Une seule réponse défendable.
 "explication" : ce qu'il lira s'il se trompe. Une à trois phrases très courtes, une idée par phrase, sans terme de grammaire savant : la règle, pourquoi elle s'applique ici, comment la reconnaître. Ne dis jamais seulement quelle est la bonne réponse. "exemple" : une autre phrase courte, en français, le mot clé entre astérisques. "famille" : un numéro par règle ; chaque règle doit servir à deux questions au moins.
 duel : 8. "bonne" est irréprochable, "mauvaise" contient une faute discrète, même sens ; "note" dit la règle.
-trous : 6. "phrase" élégante avec deux ou trois trous ___ ; "reponses" dans l'ordre des trous ; "intrus" : deux mots tentants qui ne vont dans aucun trou. Les réponses ne sont pas interchangeables.
-elegante : 6. "phrase" courante ; "modele" : sa version élégante, où deux ou trois passages s'écrivent {bonne|fausse|fausse}, la bonne toujours en premier.
+trous : 6. "phrase" élégante avec deux ou trois trous ___ ; "reponses" dans l'ordre des trous ; "intrus" : deux mots tentants qui ne vont dans aucun trou. Les réponses ne sont pas interchangeables. "autres" : pour chaque intrus, "pourquoi" il ne va pas ici (une phrase simple) et un "exemple" où il est juste.
+elegante : 6. "phrase" courante ; "modele" : sa version élégante, où deux ou trois passages s'écrivent {bonne|fausse|fausse}, la bonne toujours en premier. "autres" : pour trois ou quatre des fausses, "pourquoi" elle ne va pas ici et un "exemple" court où ce mot est juste (vide si la forme n'existe pas).
 autrement : 4. "phrase" familière ; 3 versions plus élégantes, chacune avec son "ton" en un ou deux mots.
 echelle : 3. Quatre phrases de même sens, de la plus familière à la plus élégante.
 synonymes : 3. Un mot courant et 6 à 8 synonymes, chacun avec sa nuance en une phrase courte.
@@ -494,7 +516,28 @@ async function refill(){if(busy||!ai()||!st.tested)return;busy=1;try{for(const l
   if(l==='en'&&r.mots?.length>=8){const w=r.mots.filter(m=>m.fr&&m.en&&!/\|/.test(m.fr+m.en)&&(m.fr+m.en).length<60);for(let i=0;i+4<=w.length&&i<8;i+=4)st.voc.push([Math.min(3,st.lv.en),...w.slice(i,i+4).map(m=>m.fr+'|'+m.en)])}
   if(isNew){const rule=(r.rule||[]).filter(x=>x?.regle&&x?.exemple).slice(0,3).map(x=>[x.regle,x.exemple]);st.gen[l].push({id:S.id,g:1,t:S.t||r.title.slice(0,32),can:S.can||r.can.slice(0,44),rule:rule.length?rule:[r.title],...o})}
   else{const M=st.more[S.id]||(st.more[S.id]={});for(const k in o)M[k]=[...(M[k]||[]),...o[k]];M.day=day()}
-  prune();pool();save()}}catch{}busy=0;if(view==='path'||view==='can')draw()}
+  prune();pool();save()}}catch{}try{await refillM()}catch{}busy=0;if(view==='path'||view==='can')draw()}
+/* Synonymes et reformulations : l'IA en ajoute quand il en reste peu, une fois par jour au plus. */
+const SM=()=>{const W=obj({mot:S_,sens:S_}),L=n=>arr(obj({niv:N_,...n}));return obj({synonyme:L({mot:S_,bon:W,faux:arr(W)}),intrus:L({intrus:W,synonymes:arr(W)}),nuance:L({phrase:S_,bon:W,faux:arr(W)}),precis:L({phrase:S_,bon:W,faux:arr(W)}),sens:L({phrase:S_,bonne:S_,fausses:arr(S_),note:S_}),remonte:L({courante:S_,morceaux:arr(S_),pieges:arr(obj({mot:S_,pourquoi:S_,exemple:S_})),note:S_}),paires:L({paires:arr(obj({mot:S_,synonyme:S_}))})})};
+const PM=`Tu écris des jeux de synonymes et de reformulation pour un francophone adulte qui parle déjà bien et veut parler avec élégance, sans être pédant. Français irréprochable. Une seule réponse défendable à chaque fois. "sens" : quelques mots simples, 45 caractères au plus, avec un point final.
+synonyme : 6. Un "mot" courant, le "bon" synonyme soutenu, trois "faux" tentants par le son ou par l'idée, mais d'un autre sens.
+intrus : 5. Trois "synonymes" entre eux et un "intrus" de sens contraire ou différent, de même nature.
+nuance : 6. "phrase" avec un trou ___ que le contexte tranche ; le "bon" mot et deux "faux" proches qui ne conviennent pas.
+precis : 6. "phrase" courante où un mot fade (faire, avoir, dire, mettre, chose) est entre astérisques ; le "bon" mot précis et deux "faux", accordés pour entrer dans la phrase.
+sens : 5. Une "phrase" élégante ou une tournure soutenue, la "bonne" explication simple, deux "fausses", une "note" courte.
+remonte : 5. "courante" : une phrase familière ; "morceaux" : sa version élégante coupée en 3 à 6 morceaux, un seul ordre possible ; "pieges" : deux morceaux fautifs qui ne vont nulle part, chacun avec "pourquoi" et un "exemple" où il est juste ; "note" : ce qu'il faut retenir, une phrase simple.
+paires : 3. Quatre mots et leur synonyme, sans confusion possible entre les paires.`;
+function cleanM(r){const T=(...a)=>a.every(s=>typeof s==='string'&&s.trim()&&s.length<130&&!/[|\/]/.test(s)),L=n=>Math.max(1,Math.min(5,n|0)),W=(...a)=>a.every(w=>w&&T(w.mot,w.sens))&&new Set(a.map(w=>nk(w.mot))).size===a.length,j=w=>w.mot.trim()+'|'+w.sens.trim(),F=(a,ok,f)=>(a||[]).filter(ok).map(f);
+ return{y:F(r.synonyme,q=>T(q.mot)&&q.faux?.length>=3&&W(q.bon,...q.faux.slice(0,3)),q=>[L(q.niv),cap(q.mot),j(q.bon),...q.faux.slice(0,3).map(j)]),
+  o:F(r.intrus,q=>q.synonymes?.length>=3&&W(q.intrus,...q.synonymes.slice(0,3)),q=>[L(q.niv),j(q.intrus),...q.synonymes.slice(0,3).map(j)]),
+  n:F(r.nuance,q=>T(q.phrase)&&q.phrase.split('___').length===2&&q.faux?.length>=2&&W(q.bon,...q.faux.slice(0,2)),q=>[L(q.niv),q.phrase,j(q.bon),...q.faux.slice(0,2).map(j)]),
+  v:F(r.precis,q=>T(q.phrase)&&q.phrase.split('*').length===3&&q.faux?.length>=2&&W(q.bon,...q.faux.slice(0,2)),q=>[L(q.niv),q.phrase,j(q.bon),...q.faux.slice(0,2).map(j)]),
+  g:F(r.sens,q=>q.fausses?.length>=2&&T(q.phrase,q.bonne,q.note,...q.fausses)&&new Set([q.bonne,...q.fausses.slice(0,2)]).size===3,q=>[L(q.niv),q.phrase,q.bonne,...q.fausses.slice(0,2),q.note]),
+  h:F(r.remonte,q=>q.morceaux?.length>=3&&q.morceaux.length<8&&q.pieges?.length&&T(q.courante,q.note,...q.morceaux,...q.pieges.flatMap(p=>[p?.mot,p?.pourquoi,p?.exemple]))&&!q.pieges.some(p=>q.morceaux.some(m=>nk(m)===nk(p.mot))),q=>[L(q.niv),q.courante,q.morceaux.map(m=>m.trim()).join('/'),q.pieges.slice(0,3).map(p=>p.mot.trim()).join('/'),q.note,{z:q.pieges.slice(0,3).map(p=>[p.mot.trim(),p.pourquoi,p.exemple].join('|'))}]),
+  t:F(r.paires,q=>q.paires?.length>=4&&q.paires.slice(0,4).every(p=>T(p.mot,p.synonyme))&&new Set(q.paires.slice(0,4).flatMap(p=>[nk(p.mot),nk(p.synonyme)])).size===8,q=>[L(q.niv),...q.paires.slice(0,4).map(p=>p.mot+'|'+p.synonyme)])}}
+async function refillM(){const M=st.mots=st.mots||{};if(M.day===day()||POOL.fr.filter(i=>i.sk==='voc'&&!st.it[i.id]).length>28)return;
+ const know=POOL.fr.filter(i=>i.sk==='voc').slice(-70).map(label),r=cleanM(await ask(PM,[{text:`Niveau : ${st.lv.fr} sur 5. Répartis "niv" entre ${Math.max(1,st.lv.fr-1)} et ${Math.min(5,st.lv.fr+1)}.\nDéjà vu, ne répète pas : ${know.join(' / ')}`}],SM()));
+ if(Object.values(r).reduce((a,b)=>a+b.length,0)<8)return;for(const k of NK)M[k]=[...(M[k]||[]),...r[k]].filter(x=>st.it[k+hash(ty(x[1])+ty(x[2]))]?.b!==9);M.day=day();pool();save()}
 /* Les questions écrites par l'IA et déjà acquises sont retirées de la mémoire. */
 function prune(){const old=(k,x)=>st.it[k+hash(ty(x[1])+ty(x[2]))]?.b===9;for(const s of[...st.gen.en,...st.gen.fr,...Object.values(st.more)])for(const k of'qjfeirdwcals')if(s[k]?.length>25)s[k]=s[k].filter(x=>!old(k,x));if(st.voc.length>25)st.voc=st.voc.filter(x=>!old('p',x))}
 
@@ -537,9 +580,9 @@ const A={
  opt(i){if(u.done)return;const n=u.op.length;u.f[u.cur]=u.op[u.cur][i];let e=0;while(e<n&&u.f[e])e++;if(e<n)u.cur=e;snd('tap');draw()},
  okc(){if(u.done)return;const s=step(),G=u.pt.filter((_,i)=>i%2),k=G.filter((g,i)=>g===u.f[i]).length;judge(k===G.length,s.it.x[s.k==='w'?4:3],k===G.length?0:`${k} sur ${G.length}`)},
  word(i){if(u.done)return;u.p=+i;judge(!!u.o[i].g,step().it.x[3],u.o[i].g?'Bien vu':`C’était « ${u.o.find(w=>w.g).t} »`)},
- pair(i){i=+i;const w=u.o[i];if(u.done||u.ok.includes(w.i))return;u.no=-1;if(u.s!=null&&u.s!==i&&u.s%2===i%2)u.s=null;if(u.s==null||u.s===i){u.s=u.s===i?null:i;snd('tap');return draw()}if(u.o[u.s].i===w.i){u.ok.push(w.i);u.s=null;if(u.ok.length===4)return judge(u.miss<2,u.miss<2?'Quatre mots de plus.':'Ils reviendront demain.',u.miss?plu(u.miss,'erreur'):'Quatre sur quatre');snd('ok')}else{u.miss++;u.no=i;u.s=null;snd('no')}draw()},
+ pair(i){i=+i;const w=u.o[i];if(u.done||u.ok.includes(w.i))return;u.no=-1;if(u.s!=null&&u.s!==i&&u.s%2===i%2)u.s=null;if(u.s==null||u.s===i){u.s=u.s===i?null:i;snd('tap');return draw()}if(u.o[u.s].i===w.i){u.ok.push(w.i);u.s=null;if(u.ok.length===4)return judge(u.miss<2,u.miss<2?'Quatre paires de plus.':'Ils reviendront demain.',u.miss?plu(u.miss,'erreur'):'Quatre sur quatre');snd('ok')}else{u.miss++;u.no=i;u.s=null;snd('no')}draw()},
  rank(i){i=+i;if(u.done)return;const n=u.s.indexOf(i);n<0?u.s.push(i):u.s.splice(n,1);if(u.s.length<4){snd('tap');return draw()}judge(u.s.every((j,k)=>u.o[j].i===k),u.s.every((j,k)=>u.o[j].i===k)?'':step().it.x.slice(1,5).join(' '),0)},
- put(i){if(u.done||u.show||u.a.includes(+i))return;u.a.push(+i);snd('tap');draw()},okp(){if(u.done||u.show||!u.a.length)return;put1(u.a.map(j=>u.w[j].t).join(' ').toLowerCase()===bare(phrase(step()).x[2]).toLowerCase())},
+ put(i){if(u.done||u.show||u.a.includes(+i))return;u.a.push(+i);snd('tap');draw()},okp(){if(u.done||u.show||!u.a.length)return;if(step().k==='h')return judge(u.a.map(j=>u.w[j].t).join(' ')===u.sol,step().it.x[4]||'');put1(u.a.map(j=>u.w[j].t).join(' ').toLowerCase()===bare(phrase(step()).x[2]).toLowerCase())},
  un(i){if(u.done||u.show)return;u.a.splice(+i,1);draw()},
  mute(){game.mute=true;stop(true);try{sr?.abort()}catch{}u={};tiles(step());draw()},show(){const s=step();s.k==='r'?u.shown=1:u.show=1;say(phrase(s).x[2]);draw()},
  self(i){judge(i==='1',phrase(step()).x[2]);},bself(i){const s=step(),b=s.b[s.n],ok=i==='1';snd(ok?'ok':'no');mark(b,ok);(ok?game.good:game.bad).push(b);if(ok)game.ok++;bnext()},bnext,
