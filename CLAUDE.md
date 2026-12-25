@@ -28,3 +28,4 @@ Petite appli web de Saïkou : anglais (10 min par jour) et français élégant (
 - Animations : une seule à la fois par élément, et toutes les valeurs (opacité comprise) écrites à la dernière étape ; sinon Safari fait clignoter la carte.
 - Ce qu'il préfère en français : synonymes et reformulations, sous des formes variées. Sept jeux (`MOTS` dans contenu.js, `NK`), un sur deux dans chaque partie, ordre tiré au sort (`mix`). Après la réponse, le sens de chaque mot s'affiche dans sa case. L'IA en écrit d'autres (`refillM`), demande séparée.
 - Une correction ne tient jamais en une ligne : après Duel, Mots à placer et Rends-la élégante, la règle puis chaque mot piège, avec pourquoi il ne va pas et une phrase où il est juste (`AUTRES` dans contenu.js, `after()`).
+- Flamme gagnée : `burn()` anime l'écran une fois par jour (`st.fl`), plus grand à 7, 30, 100 jours.
