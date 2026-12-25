@@ -25,3 +25,4 @@ Petite appli web de Saïkou : anglais (10 min par jour) et français élégant (
 - Ne rien écrire de personnel ici.
 - Design : cartes pastel (`Q()`), une teinte et une forme par jeu (`COL`, `TI`, `FO`), fond clair ou sombre selon l'iPhone. Quiz à réponses courtes : la carte se lance (`.thr`) ou on touche la forme.
 - Police `police.woff2` : Google Sans Flex, licence SIL OFL 1.1.
+- Animations : une seule à la fois par élément, et toutes les valeurs (opacité comprise) écrites à la dernière étape ; sinon Safari fait clignoter la carte.
