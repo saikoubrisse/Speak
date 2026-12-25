@@ -30,3 +30,4 @@ Petite appli web de Saïkou : anglais (10 min par jour) et français élégant (
 - Une correction ne tient jamais en une ligne : après Duel, Mots à placer et Rends-la élégante, la règle puis chaque mot piège, avec pourquoi il ne va pas et une phrase où il est juste (`AUTRES` dans contenu.js, `after()`).
 - Flamme gagnée : `burn()` anime l'écran une fois par jour (`st.fl`), plus grand à 7, 30, 100 jours.
 - À l'oral en anglais, rien ne se valide seul : le micro écrit, il corrige, efface ou recommence, puis appuie sur « Valider » (`oksay`).
+- Classer = déplacer les cases du doigt (`.mov`), jamais toucher 1, 2, 3, 4.
