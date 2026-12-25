@@ -31,3 +31,4 @@ Petite appli web de Saïkou : anglais (10 min par jour) et français élégant (
 - Flamme gagnée : `burn()` anime l'écran une fois par jour (`st.fl`), plus grand à 7, 30, 100 jours.
 - À l'oral en anglais, rien ne se valide seul : le micro écrit, il corrige, efface ou recommence, puis appuie sur « Valider » (`oksay`).
 - Classer = déplacer les cases du doigt (`.mov`), jamais toucher 1, 2, 3, 4.
+- Duel, Mots à placer, Rends-la élégante : le mot clé est défini avec un exemple (`DICO`, repéré dans la bonne phrase). Toute nouvelle question doit y trouver son mot.
