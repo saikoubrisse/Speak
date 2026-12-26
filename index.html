@@ -123,11 +123,11 @@ const cur=l=>{const L=skills(l);return L.find(s=>!sk(s.id).done)||L[L.length-1]}
 const need=l=>l==='en'?40:18;
 const pct=id=>{const s=sk(id);return s.done?100:Math.min(95,Math.round((s.h.length?s.h.reduce((a,b)=>a+b,0)/s.h.length:0)*Math.min(1,s.n/need(FR.concat(st.gen.fr).some(k=>k.id===id)?'fr':'en'))*100))};
 const unseen=id=>POOL[KS.en.length&&EN.concat(st.gen.en).some(s=>s.id===id)?'en':'fr'].filter(i=>i.sk===id&&!st.it[i.id]).length;
-/* Ce qui est su disparaît, ce qui est raté revient vite. */
+/* Ce qui est su disparaît. Ce qui est raté est retravaillé tout de suite, puis revient trois jours plus tard : jamais la même séance que la veille. */
 function mark(it,ok){
  const r=st.it[it.id]||{b:0,m:[]},T=day();
  if(ok){if(!r.b){r.b=8;r.d=day(21)}else if(r.b===8||r.b>=3){r.b=9;r.d=''}else{r.d=day([0,3,10][r.b]);r.b++}if(game?.kind==='rev')r.m=[]}
- else{r.b=1;r.d=day(1);r.m=[...(r.m||[]),T].slice(-9)}
+ else{r.b=1;r.d=day(3);r.m=[...(r.m||[]),T].slice(-9)}
  r.l=T;st.it[it.id]=r;
  if(it.sk!=='voc'){const s=sk(it.sk);s.h=[...s.h,ok?1:0].slice(-12);s.n++;const g=s.h.reduce((a,b)=>a+b,0);
   const N=need(it.l);if(!s.done&&((s.n>=N&&s.h.slice(-10).reduce((a,b)=>a+b,0)>=8)||(s.n===(it.l==='en'?14:8)&&g===Math.min(12,s.n)&&st.lv[it.l]>1))){s.done=T;game?.won.push(it.sk)}}
@@ -137,18 +137,18 @@ function tally(l,ok){const d=today();st.run[l]=ok?st.run[l]+1:0;d.b=d.b||{en:0,f
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 function pick(l,k,S,used){const T=day(),L=st.lv[l],D=new Set(skills(l).filter(s=>sk(s.id).done).map(s=>s.id));let best=null,bs=1e9;
  for(const i of POOL[l]){if(i.k!==k||used.has(i.id))continue;const r=st.it[i.id];let v;
-  if(r&&r.d&&r.d<=T)v=used.due<4?0:3.5;
-  else if(!r)v=i.sk===S||i.sk==='voc'?1+Math.abs(Math.min(L,3)-Math.min(i.lv,3)):D.has(i.sk)?4.5:30;
-  else v=(i.sk===S?6:8)+(r.b===9?0:1)+(r.l===T?10:0);
+  if(r&&r.d&&r.d<=T&&r.l<day(-1))v=used.due<4?0:9;
+  else if(!r)v=i.sk===S||i.sk==='voc'?1+Math.abs(Math.min(L,3)-Math.min(i.lv,3)):D.has(i.sk)?4.5:5.5+Math.abs(Math.min(L,3)-Math.min(i.lv,3))*.4;
+  else v=(i.sk===S?6:8)+(r.b===9?0:1)+(r.l===T?30:r.l>=day(-1)?20:r.l>day(-7)?10:0);
   if(k==='r')v+=(i.lv>=4)===!!used.boss?0:12;v+=Math.random()*.6;if(v<bs){bs=v;best=i}}
  if(best){used.add(best.id);if(bs<1)used.due++}return best}
 const errors=()=>{const t=day(-7);return Object.entries(st.it).filter(([id,r])=>BY[id]&&(r.m||[]).some(d=>d>t)).map(([id,r])=>({it:BY[id],n:r.m.filter(d=>d>t).length})).sort((a,b)=>b.n-a.n)};
 const mot=s=>s.split('|')[0];
 const label=i=>({q:x=>x[1].replace('___',x[2]==='(rien)'?'':x[2]).replace(/ +/g,' ').replace(/ (?=['’]ll)/g,''),f:x=>x[2]==='(rien)'?cap(x[3].replace(/^.* : /,'')):x[1].replace(/\*.*?\*/,x[2]),e:x=>x[1],i:x=>x[2],r:x=>x[2],p:x=>x.slice(1).map(p=>p.split('|')[1]).join(', '),d:x=>x[1],a:x=>x[2][0],l:x=>x[4],j:x=>x[1].replace('___',x[3].split('|')[0]).replace(/ '/g,"'"),w:x=>{let i=0;return x[1].replace(/___/g,()=>x[2][i++])},c:x=>x[2].replace(/\{([^|]*)[^}]*\}/g,'$1'),s:x=>'Synonymes de « '+x[1].toLowerCase()+' »',y:x=>x[1]+' : '+mot(x[2]),o:x=>'L’intrus était « '+mot(x[1])+' »',n:x=>x[1].replace('___',mot(x[2])),v:x=>x[1].replace(/\*.*?\*/,mot(x[2])),g:x=>x[2],h:x=>x[2].replace(/\//g,' '),t:x=>x.slice(1).map(p=>p.replace('|',' et ')).join(', ')})[i.k](i.x);
 
-/* ---------- Reprise : une partie quittée reprend à la même question ---------- */
+/* ---------- Reprise : une partie quittée reprend à la même question, le jour même ; le lendemain est une nouvelle séance ---------- */
 const GS=()=>{try{return JSON.parse(raw('speak-g'))||{}}catch{return{}}};
-const held=l=>{const g=GS()[l];return g&&g.d>=day(-1)&&g.G.every(s=>(!s.id||BY[s.id])&&(!s.b||s.b.every(i=>BY[i]))&&(!s.sid||skills(l).some(k=>k.id===s.sid)))?g:null};
+const held=l=>{const g=GS()[l];return g&&(g.d===day()||g.d===day(-1)&&new Date().getHours()<4)&&g.G.every(s=>(!s.id||BY[s.id])&&(!s.b||s.b.every(i=>BY[i]))&&(!s.sid||skills(l).some(k=>k.id===s.sid)))?g:null};
 function drop(l){const a=GS();delete a[l];put('speak-g',JSON.stringify(a));clipsPut(l,[])}
 function hold(){const g=game,s=g.G[g.i],a=GS();if(!s)return;const over=u.res?!u.res.self:s.k==='r'&&u.shown&&g.clips.some(c=>c.it===s.it)||u.done&&u.v!==undefined;
  a[g.l]={d:day(),sec:g.sec,ex:g.ex,l:g.l,kind:g.kind,S:g.S,i:g.i+(over?1:0),ok:g.ok,t:g.t,mute:g.mute,won:g.won,bad:g.bad.map(i=>i.id),good:g.good.map(i=>i.id),G:g.G.map(s=>({k:s.k,id:s.it?.id,again:s.again,chk:s.chk,t:s.t,sid:s.s?.id,b:s.b?.map(i=>i.id),n:s.n==null?undefined:s.n+(s.k==='boss'&&u.show&&(g.mute||u.said?.ok)&&s===g.G[g.i]?1:0)}))};put('speak-g',JSON.stringify(a))}
@@ -161,7 +161,7 @@ let game=null,view='home',tab='en',u={},T0=0,tm=0;
 /* Une reformulation ou un jeu de synonymes sur deux, dans un ordre qui change. */
 const mix=()=>{const A=shuf(NK),B=shuf([...'wcdsl',ai()?'a':'s']);return A.flatMap((k,i)=>[k,B[i%B.length]])};
 function start(l,kind='',S=cur(l).id){
- audio();drop(kind==='rev'?'mix':l);const used=new Set();used.due=0;const G=[],add=k=>{const i=pick(l,k,S,used);if(i)G.push({k,it:i})};
+ audio();drop(kind==='rev'?'mix':l);const used=new Set();used.due=9;const G=[],add=k=>{if(G.length===4)used.due=2;const i=pick(l,k,S,used);if(i)G.push({k,it:i})};
  if(kind==='test'){for(const s of EN){for(const k of['q','f']){const i=POOL.en.find(i=>i.sk===s.id&&i.k===k&&i.lv===2);if(i)G.push({k,it:i})}}}
  else if(kind==='rev'){errors().slice(0,12).forEach(e=>G.push({k:e.it.k,it:e.it}))}
  else if(l==='en'){if(!sk(S).seen)G.push({k:'rule',s:skills(l).find(s=>s.id===S)});'jqrpejfrijer'.split('').forEach(add);const b=[];used.boss=1;for(let n=0;n<5;n++){const i=pick(l,'r',S,used);if(i)b.push(i)}G.push({k:'boss',b,n:0})}
@@ -174,7 +174,7 @@ function extend(){const g=game,s=g.G[g.i],l=g.l;if(!timed(g))return;const end=x=
  if(late&&g.pre&&s&&!end(s)&&!s.chk){const e=g.G.findIndex((x,i)=>i>g.i&&end(x));g.G.splice(g.i,(e<0?g.G.length:e)-g.i);return}
  if((s?late:g.i&&done(l))||s&&!end(s)||s?.n||g.G.length>150)return;
  const S=cur(l).id;if(S!==g.S&&sk(g.S).done&&!sk(S).seen){g.S=S;return g.G.splice(g.i,0,{k:'rule',s:skills(l).find(k=>k.id===S)})}
- const used=new Set(g.G.flatMap(x=>x.b?x.b.map(i=>i.id):x.it?[x.it.id]:[])),K=l==='en'?'jqrfpejqifr':'yswgcovhnsdtl'+(ai()?'a':'');g.ex=g.ex||0;used.due=g.ex%3?9:0;
+ const used=new Set(g.G.flatMap(x=>x.b?x.b.map(i=>i.id):x.it?[x.it.id]:[])),K=l==='en'?'jqrfpejqifr':'yswgcovhnsdtl'+(ai()?'a':'');g.ex=g.ex||0;used.due=g.ex%8?9:3;
  for(let n=0;n<K.length;n++){const k=K[g.ex++%K.length],it=pick(l,k,S,used);if(it)return g.G.splice(g.i,0,{k,it})}}
 function go(){extend();const s=game.G[game.i];if(!s)return finish();if(!game.pre){game.pre=1;preload(game)}else preload({G:[s]});view='play';u={};clearInterval(tm);T0=Date.now();
  const x=s.it?.x;

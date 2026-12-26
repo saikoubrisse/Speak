@@ -32,3 +32,4 @@ Petite appli web de Saïkou : anglais (10 min par jour) et français élégant (
 - À l'oral en anglais, rien ne se valide seul : le micro écrit, il corrige, efface ou recommence, puis appuie sur « Valider » (`oksay`).
 - Classer = déplacer les cases du doigt (`.mov`), jamais toucher 1, 2, 3, 4.
 - Duel, Mots à placer, Rends-la élégante : le mot clé est défini avec un exemple (`DICO`, repéré dans la bonne phrase). Toute nouvelle question doit y trouver son mot.
+- Une séance ne ressemble jamais à la veille : une erreur revient trois jours après, trois au plus par séance et jamais au début ; une partie quittée ne se reprend que le jour même.
