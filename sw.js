@@ -1,5 +1,5 @@
 // Réseau d'abord ; tout est gardé pour s'ouvrir hors ligne.
-const C='speak-v26',F=['./','index.html','contenu.js','son/liste.js','manifest.webmanifest','police.woff2','icon-voix-192.png','icon-voix-180.png','icon-voix-512.png'];
+const C='speak-v27',F=['./','index.html','contenu.js','son/liste.js','manifest.webmanifest','police.woff2','icon-voix-192.png','icon-voix-180.png','icon-voix-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)));self.skipWaiting()});
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{

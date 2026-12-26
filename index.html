@@ -141,7 +141,7 @@ function pick(l,k,S,used){const T=day(),L=st.lv[l],D=new Set(skills(l).filter(s=
   else if(!r)v=i.sk===S||i.sk==='voc'?1+Math.abs(Math.min(L,3)-Math.min(i.lv,3)):D.has(i.sk)?4.5:5.5+Math.abs(Math.min(L,3)-Math.min(i.lv,3))*.4;
   else v=(i.sk===S?6:8)+(r.b===9?0:1)+(r.l===T?30:r.l>=day(-1)?20:r.l>day(-7)?10:0);
   if(k==='r')v+=(i.lv>=4)===!!used.boss?0:12;v+=Math.random()*.6;if(v<bs){bs=v;best=i}}
- if(best){used.add(best.id);if(bs<1)used.due++}return best}
+ if(best&&used.neuf&&bs>12)return null;if(best){used.add(best.id);if(bs<1)used.due++}return best}
 const errors=()=>{const t=day(-7);return Object.entries(st.it).filter(([id,r])=>BY[id]&&(r.m||[]).some(d=>d>t)).map(([id,r])=>({it:BY[id],n:r.m.filter(d=>d>t).length})).sort((a,b)=>b.n-a.n)};
 const mot=s=>s.split('|')[0];
 const label=i=>({q:x=>x[1].replace('___',x[2]==='(rien)'?'':x[2]).replace(/ +/g,' ').replace(/ (?=['’]ll)/g,''),f:x=>x[2]==='(rien)'?cap(x[3].replace(/^.* : /,'')):x[1].replace(/\*.*?\*/,x[2]),e:x=>x[1],i:x=>x[2],r:x=>x[2],p:x=>x.slice(1).map(p=>p.split('|')[1]).join(', '),d:x=>x[1],a:x=>x[2][0],l:x=>x[4],j:x=>x[1].replace('___',x[3].split('|')[0]).replace(/ '/g,"'"),w:x=>{let i=0;return x[1].replace(/___/g,()=>x[2][i++])},c:x=>x[2].replace(/\{([^|]*)[^}]*\}/g,'$1'),s:x=>'Synonymes de « '+x[1].toLowerCase()+' »',y:x=>x[1]+' : '+mot(x[2]),o:x=>'L’intrus était « '+mot(x[1])+' »',n:x=>x[1].replace('___',mot(x[2])),v:x=>x[1].replace(/\*.*?\*/,mot(x[2])),g:x=>x[2],h:x=>x[2].replace(/\//g,' '),t:x=>x.slice(1).map(p=>p.replace('|',' et ')).join(', ')})[i.k](i.x);
@@ -161,12 +161,12 @@ let game=null,view='home',tab='en',u={},T0=0,tm=0;
 /* Une reformulation ou un jeu de synonymes sur deux, dans un ordre qui change. */
 const mix=()=>{const A=shuf(NK),B=shuf([...'wcdsl',ai()?'a':'s']);return A.flatMap((k,i)=>[k,B[i%B.length]])};
 function start(l,kind='',S=cur(l).id){
- audio();drop(kind==='rev'?'mix':l);const used=new Set();used.due=9;const G=[],add=k=>{if(G.length===4)used.due=2;const i=pick(l,k,S,used);if(i)G.push({k,it:i})};
+ audio();drop(kind==='rev'?'mix':l);const used=new Set();used.due=9;const G=[],add=k=>{if(G.length===4)used.due=2;used.neuf=1;const i=pick(l,k,S,used);used.neuf=0;if(i)G.push({k,it:i})};
  if(kind==='test'){for(const s of EN){for(const k of['q','f']){const i=POOL.en.find(i=>i.sk===s.id&&i.k===k&&i.lv===2);if(i)G.push({k,it:i})}}}
  else if(kind==='rev'){errors().slice(0,12).forEach(e=>G.push({k:e.it.k,it:e.it}))}
  else if(l==='en'){if(!sk(S).seen)G.push({k:'rule',s:skills(l).find(s=>s.id===S)});'jqrpejfrijer'.split('').forEach(add);const b=[];used.boss=1;for(let n=0;n<5;n++){const i=pick(l,'r',S,used);if(i)b.push(i)}G.push({k:'boss',b,n:0})}
  else{if(st.mis&&st.mis.d<day()&&!st.mis.ok)G.push({k:'mc'});if(!sk(S).seen)G.push({k:'rule',s:skills(l).find(s=>s.id===S)});mix().forEach(add);if(ai())G.push({k:'x',t:SUJETS[st.n%SUJETS.length]});add('d');if(st.mis?.d!==day())G.push({k:'m'})}
- st.n++;game={l,kind,S,G,i:0,ok:0,bad:[],good:[],won:[],clips:[],mute:false,res:null,was:done(l),okd:!!today().ok};go()}
+ st.n++;game={l,kind,S,G,i:0,ok:0,bad:[],good:[],won:[],clips:[],mute:false,res:null,was:done(l),okd:!!today().ok};go();refill()}
 /* C'est le temps qui décide de la fin : des questions s'ajoutent, au rythme de chacun, jusqu'à la durée choisie. Le boss (ou la mission) reste pour la fin. */
 const timed=g=>g&&!g.kind&&(g.l==='en'||g.l==='fr'),goalSec=g=>st.goal[g.l]*60;
 function extend(){const g=game,s=g.G[g.i],l=g.l;if(!timed(g))return;const end=x=>['boss','m'].includes(x.k),late=(g.sec||0)>=goalSec(g)-(l==='en'?Math.min(150,Math.max(30,3*(g.sec||0)/(g.i||1))):0);
@@ -175,7 +175,8 @@ function extend(){const g=game,s=g.G[g.i],l=g.l;if(!timed(g))return;const end=x=
  if((s?late:g.i&&done(l))||s&&!end(s)||s?.n||g.G.length>150)return;
  const S=cur(l).id;if(S!==g.S&&sk(g.S).done&&!sk(S).seen){g.S=S;return g.G.splice(g.i,0,{k:'rule',s:skills(l).find(k=>k.id===S)})}
  const used=new Set(g.G.flatMap(x=>x.b?x.b.map(i=>i.id):x.it?[x.it.id]:[])),K=l==='en'?'jqrfpejqifr':'yswgcovhnsdtl'+(ai()?'a':'');g.ex=g.ex||0;used.due=g.ex%8?9:3;
- for(let n=0;n<K.length;n++){const k=K[g.ex++%K.length],it=pick(l,k,S,used);if(it)return g.G.splice(g.i,0,{k,it})}}
+ /* Un jeu dont tout a été vu ces jours-ci laisse sa place à un autre. */
+ for(used.neuf=1;used.neuf>=0;used.neuf--)for(let n=0;n<K.length;n++){const k=K[g.ex++%K.length],it=pick(l,k,S,used);if(it)return g.G.splice(g.i,0,{k,it})}}
 function go(){extend();const s=game.G[game.i];if(!s)return finish();if(!game.pre){game.pre=1;preload(game)}else preload({G:[s]});view='play';u={};clearInterval(tm);T0=Date.now();
  const x=s.it?.x;
  if('qei'.includes(s.k))u.o=shuf(s.k==='e'?[x[1],x[2],x[3]]:x.slice(2,5)),u.good=s.k==='e'?x[1]:x[2];
@@ -517,19 +518,24 @@ echelle : 3. Quatre phrases de même sens, de la plus familière à la plus él�
 synonymes : 3. Un mot courant et 6 à 8 synonymes, chacun avec sa nuance en une phrase courte.
 missions : 3. Un mot élégant à placer dans la journée, son sens, un exemple où il est entre astérisques.
 rule : trois lignes ; "regle" : à quoi sert la tournure, 45 caractères au plus ; "exemple" : une phrase courte, la tournure entre astérisques.`};
-async function refill(){if(busy||!ai()||!st.tested)return;busy=1;try{for(const l of['en','fr']){
+/* La réserve suit son rythme : une journée et demie d'avance sur sa plus grosse journée de la semaine. */
+const besoin=l=>{let m=st.goal[l];for(let n=0;n<7;n++)m=Math.max(m,(st.d[day(-n)]?.[l]||0)/60);return Math.max(60,Math.min(240,Math.round(m*6)))};
+const neuves=(l,f=()=>1)=>POOL[l].filter(i=>!st.it[i.id]&&f(i)).length;
+const quota=(k,max)=>{const a=st.ia?.d===day()?st.ia:st.ia={d:day()};if((a[k]||0)>=max)return false;a[k]=(a[k]||0)+1;return true};
+async function refill(){if(busy||!ai()||!st.tested)return;busy=1;try{for(const l of['en','fr','en','fr']){
   const L=skills(l),c=cur(l),left=L.filter(s=>!sk(s.id).done).length;let S=null,isNew=false;
   if(left<2){const n=(l==='en'?EN2:FR2).find(x=>!L.some(s=>s.id===x[0]));isNew=true;S=n?{id:n[0],t:n[1],can:n[2]}:{id:'z'+Date.now().toString(36),t:'',can:''}}
-  else if(unseen(c.id)<(l==='en'?14:7)&&(st.more[c.id]?.day||'')!==day())S=c;
-  if(!S)continue;
+  else if(unseen(c.id)<(l==='en'?14:7))S=c;
+  else if(neuves(l,i=>i.sk!=='voc')<besoin(l)*(l==='en'?1:.5))S=L.filter(s=>!sk(s.id).done).sort((a,b)=>unseen(a.id)-unseen(b.id))[0];
+  if(!S||!quota(l,l==='en'?5:4))continue;
   const E=errors().filter(e=>e.it.l===l).slice(0,8).map(e=>label(e.it)),know=POOL[l].filter(i=>i.sk===S.id).slice(-40).map(label);
   const r=await ask(PR[l],[{text:`Thème : ${S.t?S.t+' ('+S.can+')':'choisis un nouveau thème utile, différent de : '+L.map(s=>s.t).join(', ')}.\nNiveau actuel : ${st.lv[l]} sur 5. Répartis "niv" entre ${Math.max(1,st.lv[l]-1)} et ${Math.min(5,st.lv[l]+1)}.\n"title" : titre de 25 caractères au plus. "can" : ce qu'il saura faire, commence par un verbe à l'infinitif, 34 caractères au plus.${E.length?'\nIl a raté récemment, reprends ces difficultés autrement : '+E.join(' / '):''}${know.length?'\nDéjà vu, ne répète pas : '+know.join(' / '):''}`}],SC[l]);
   const o=clean(l,r),n=Object.values(o).reduce((a,b)=>a+b.length,0);if(n<(l==='en'?18:9)||(isNew&&(l==='en'?!o.q.length||!o.r.length:!o.d.length)))continue;
   if(l==='en'&&r.mots?.length>=8){const w=r.mots.filter(m=>m.fr&&m.en&&!/\|/.test(m.fr+m.en)&&(m.fr+m.en).length<60);for(let i=0;i+4<=w.length&&i<8;i+=4)st.voc.push([Math.min(3,st.lv.en),...w.slice(i,i+4).map(m=>m.fr+'|'+m.en)])}
   if(isNew){const rule=(r.rule||[]).filter(x=>x?.regle&&x?.exemple).slice(0,3).map(x=>[x.regle,x.exemple]);st.gen[l].push({id:S.id,g:1,t:S.t||r.title.slice(0,32),can:S.can||r.can.slice(0,44),rule:rule.length?rule:[r.title],...o})}
-  else{const M=st.more[S.id]||(st.more[S.id]={});for(const k in o)M[k]=[...(M[k]||[]),...o[k]];M.day=day()}
-  prune();pool();save()}}catch{}try{await refillM()}catch{}busy=0;if(view==='path'||view==='can')draw()}
-/* Synonymes et reformulations : l'IA en ajoute quand il en reste peu, une fois par jour au plus. */
+  else{const M=st.more[S.id]||(st.more[S.id]={});for(const k in o)M[k]=[...(M[k]||[]),...o[k]]}
+  prune();pool();save()}}catch{}try{await refillM();await refillM()}catch{}busy=0;if(view==='path'||view==='can')draw()}
+/* Synonymes et reformulations : l'IA en ajoute quand il en reste peu pour son rythme. */
 const SM=()=>{const W=obj({mot:S_,sens:S_}),L=n=>arr(obj({niv:N_,...n}));return obj({synonyme:L({mot:S_,bon:W,faux:arr(W)}),intrus:L({intrus:W,synonymes:arr(W)}),nuance:L({phrase:S_,bon:W,faux:arr(W)}),precis:L({phrase:S_,bon:W,faux:arr(W)}),sens:L({phrase:S_,bonne:S_,fausses:arr(S_),note:S_}),remonte:L({courante:S_,morceaux:arr(S_),pieges:arr(obj({mot:S_,pourquoi:S_,exemple:S_})),note:S_}),paires:L({paires:arr(obj({mot:S_,synonyme:S_}))})})};
 const PM=`Tu écris des jeux de synonymes et de reformulation pour un francophone adulte qui parle déjà bien et veut parler avec élégance, sans être pédant. Français irréprochable. Une seule réponse défendable à chaque fois. "sens" : quelques mots simples, 45 caractères au plus, avec un point final.
 synonyme : 6. Un "mot" courant, le "bon" synonyme soutenu, trois "faux" tentants par le son ou par l'idée, mais d'un autre sens.
@@ -547,11 +553,13 @@ function cleanM(r){const T=(...a)=>a.every(s=>typeof s==='string'&&s.trim()&&s.l
   g:F(r.sens,q=>q.fausses?.length>=2&&T(q.phrase,q.bonne,q.note,...q.fausses)&&new Set([q.bonne,...q.fausses.slice(0,2)]).size===3,q=>[L(q.niv),q.phrase,q.bonne,...q.fausses.slice(0,2),q.note]),
   h:F(r.remonte,q=>q.morceaux?.length>=3&&q.morceaux.length<8&&q.pieges?.length&&T(q.courante,q.note,...q.morceaux,...q.pieges.flatMap(p=>[p?.mot,p?.pourquoi,p?.exemple]))&&!q.pieges.some(p=>q.morceaux.some(m=>nk(m)===nk(p.mot))),q=>[L(q.niv),q.courante,q.morceaux.map(m=>m.trim()).join('/'),q.pieges.slice(0,3).map(p=>p.mot.trim()).join('/'),q.note,{z:q.pieges.slice(0,3).map(p=>[p.mot.trim(),p.pourquoi,p.exemple].join('|'))}]),
   t:F(r.paires,q=>q.paires?.length>=4&&q.paires.slice(0,4).every(p=>T(p.mot,p.synonyme))&&new Set(q.paires.slice(0,4).flatMap(p=>[nk(p.mot),nk(p.synonyme)])).size===8,q=>[L(q.niv),...q.paires.slice(0,4).map(p=>p.mot+'|'+p.synonyme)])}}
-async function refillM(){const M=st.mots=st.mots||{};if(M.day===day()||POOL.fr.filter(i=>i.sk==='voc'&&!st.it[i.id]).length>28)return;
+async function refillM(){const M=st.mots=st.mots||{};if(neuves('fr',i=>i.sk==='voc')>besoin('fr')*.5||!quota('m',4))return;
  const know=POOL.fr.filter(i=>i.sk==='voc').slice(-70).map(label),r=cleanM(await ask(PM,[{text:`Niveau : ${st.lv.fr} sur 5. Répartis "niv" entre ${Math.max(1,st.lv.fr-1)} et ${Math.min(5,st.lv.fr+1)}.\nDéjà vu, ne répète pas : ${know.join(' / ')}`}],SM()));
- if(Object.values(r).reduce((a,b)=>a+b.length,0)<8)return;for(const k of NK)M[k]=[...(M[k]||[]),...r[k]].filter(x=>st.it[k+hash(ty(x[1])+ty(x[2]))]?.b!==9);M.day=day();pool();save()}
+ if(Object.values(r).reduce((a,b)=>a+b.length,0)<8)return;for(const k of NK)M[k]=[...(M[k]||[]),...r[k]].filter(x=>st.it[k+hash(ty(x[1])+ty(x[2]))]?.b!==9);prune();pool();save()}
 /* Les questions écrites par l'IA et déjà acquises sont retirées de la mémoire. */
-function prune(){const old=(k,x)=>st.it[k+hash(ty(x[1])+ty(x[2]))]?.b===9;for(const s of[...st.gen.en,...st.gen.fr,...Object.values(st.more)])for(const k of'qjfeirdwcals')if(s[k]?.length>25)s[k]=s[k].filter(x=>!old(k,x));if(st.voc.length>25)st.voc=st.voc.filter(x=>!old('p',x))}
+function prune(){const J=day(-7),P=raw('speak-g')||'',old=(k,x)=>{const id=k+hash(ty(x[1])+ty(x[2])),r=st.it[id];return r&&r.b>=8&&r.l<J&&!P.includes(id)};
+ for(const s of[...st.gen.en,...st.gen.fr,...Object.values(st.more),st.mots||{}])for(const k in s)if(Array.isArray(s[k])&&'qjfeirdwcalsyonvght'.includes(k)&&s[k].length>25)s[k]=s[k].filter(x=>!old(k,x));if(st.voc.length>25)st.voc=st.voc.filter(x=>!old('p',x));
+ const V=day(-90);for(const id in st.it)if(!BY[id]&&st.it[id].l<V)delete st.it[id]}
 
 /* ---------- Mouvement : uniquement des transformations, la mise en page ne bouge jamais ---------- */
 const CALM=matchMedia('(prefers-reduced-motion:reduce)');

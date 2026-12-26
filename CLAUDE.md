@@ -33,3 +33,4 @@ Petite appli web de Saïkou : anglais (10 min par jour) et français élégant (
 - Classer = déplacer les cases du doigt (`.mov`), jamais toucher 1, 2, 3, 4.
 - Duel, Mots à placer, Rends-la élégante : le mot clé est défini avec un exemple (`DICO`, repéré dans la bonne phrase). Toute nouvelle question doit y trouver son mot.
 - Une séance ne ressemble jamais à la veille : une erreur revient trois jours après, trois au plus par séance et jamais au début ; une partie quittée ne se reprend que le jour même.
+- Il joue souvent 20 à 30 minutes par langue : la réserve de l'IA suit sa plus grosse journée de la semaine (`besoin`, `quota`), et un jeu dont tout a été vu ces jours-ci laisse sa place.
