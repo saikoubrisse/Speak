@@ -44,7 +44,7 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke
 .tile{min-height:60px;padding:11px 20px;border-radius:30px;background:var(--t);color:var(--ink);font-size:18px;line-height:1.3;font-weight:600;transition:transform .12s}.two .tile{min-height:70px;padding:8px;font-size:17px;overflow-wrap:anywhere}
 .qc .tile{background:#fff}.wrap .tile{min-height:50px;padding:8px 17px;border-radius:25px}
 .rk{display:flex;align-items:center;text-align:left}.rk .t{flex:1}.rk small{display:block;font-size:15px;font-weight:500}.mov{touch-action:none;cursor:grab;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;position:relative;transition:transform .18s ease-out}.mov.hold{transition:none;z-index:5;box-shadow:0 10px 26px rgba(0,0,0,.35);cursor:grabbing}.tile.g,.qc .tile.g{background:var(--ok);color:var(--okk);box-shadow:inset 0 0 0 3px #5E9410}.tile.r,.tile.r2,.qc .tile.r2{background:var(--no);color:var(--nok);box-shadow:inset 0 0 0 3px #D9402B}.tile.s{background:var(--m);color:#fff}.tile.o{visibility:hidden}
-.se{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:68px;padding:8px 18px;text-align:center}.se b{font-size:19px;font-weight:700;transition:transform .25s}.se span{font-size:15px;font-weight:500;line-height:1.25}.se.q b{transform:translateY(10px)}.tile .n{display:inline-flex;width:32px;height:32px;border-radius:16px;background:rgba(0,0,0,.12);align-items:center;justify-content:center;flex-shrink:0;margin-right:13px}
+.se{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:68px;padding:8px 18px;text-align:center}.se b{font-size:19px;font-weight:700;transition:transform .25s}.se span{font-size:15px;font-weight:500;line-height:1.25}.sup{display:grid}.sup>p{grid-area:1/1;margin:0}.sup>.no{visibility:hidden}.df span{transition:transform .25s}.df.q span{transform:translateY(10px)}.df{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:68px;padding:9px 22px;text-align:left}.df span{font-size:17px;font-weight:600;line-height:1.3}.df b{font-size:15px;font-weight:700;color:var(--m)}.df.g b,.df.r b{color:inherit}.se.q b{transform:translateY(10px)}.tile .n{display:inline-flex;width:32px;height:32px;border-radius:16px;background:rgba(0,0,0,.12);align-items:center;justify-content:center;flex-shrink:0;margin-right:13px}
 [data-a="okp"]{position:sticky;bottom:14px;z-index:2;flex-shrink:0}.left{width:52px;text-align:right;font-size:16px;font-weight:600;flex-shrink:0;color:var(--pm)}
 .live{min-height:110px;color:var(--m);font-size:34px;line-height:1.2;font-weight:800;letter-spacing:-.8px}textarea.live{background:none;border-radius:0;padding:0;border:0;display:block;overflow:hidden}textarea.live::placeholder{color:var(--ink);opacity:.75;font-size:17px;font-weight:500;letter-spacing:0}.live.e{color:var(--ink);opacity:.75;font-size:17px;font-weight:500;letter-spacing:0;line-height:1.38}.btn.rec{background:var(--no)!important;color:var(--nok)!important}
 .pill{padding:5px 13px;border-radius:16px;background:rgba(255,255,255,.55);font-size:16px;font-weight:700;white-space:nowrap;animation:pop .45s;transform-origin:right}
@@ -81,13 +81,13 @@ textarea,input{font:inherit;font-size:19px;font-weight:600;color:var(--pt);backg
 {
 /* Une teinte par jeu : fond, forme, encre, accent. */
 const TI={blue:'#D5E2FF,#A9C4FF,#0B2A6F,#2258DC',pink:'#FFD3E2,#FF9EC4,#560029,#B51558',amber:'#FFE3AC,#FFC84F,#452E00,#855600',violet:'#E6DAFF,#C6AAFF,#2C0F62,#6D37D8',teal:'#C4F0E5,#7FDDC6,#00362C,#00705F',orange:'#FFDCC5,#FFB387,#4C1B00,#A84500',cyan:'#CBEAFA,#8AD0F2,#00384F,#096589',lime:'#C8F169,#A8DB3C,#1F3D00,#3F6B00',plum:'#D8C7FF,#A98BFF,#1D0952,#5B2FC9',gray:'#DDE2EA,#A9C4FF,#1B1C1F,#2258DC'};
-const COL={q:'orange',j:'teal',f:'violet',e:'cyan',i:'amber',r:'blue',p:'violet',boss:'plum',d:'violet',w:'pink',c:'orange',s:'pink',y:'violet',o:'orange',n:'cyan',v:'amber',g:'blue',h:'teal',t:'violet',a:'blue',l:'teal',x:'amber',m:'cyan',mc:'cyan',en:'blue',fr:'pink'};
-const FO={q:[9,6],j:[4,10],f:[14,4],e:[12,4],i:[7,7],r:[12,4],p:[4,10],boss:[8,9],d:[7,7],w:[9,6],c:[14,4],s:[4,10],y:[12,4],o:[8,9],n:[7,7],v:[9,6],g:[14,4],h:[6,8],t:[4,10],a:[12,4],l:[6,8],x:[8,8],m:[9,6],mc:[9,6],en:[12,4],fr:[4,10]};
+const COL={q:'orange',j:'teal',f:'violet',e:'cyan',i:'amber',r:'blue',p:'violet',boss:'plum',d:'violet',w:'pink',c:'orange',s:'pink',y:'violet',k:'amber',o:'orange',n:'cyan',v:'amber',g:'blue',h:'teal',t:'violet',a:'blue',l:'teal',x:'amber',m:'cyan',mc:'cyan',en:'blue',fr:'pink'};
+const FO={q:[9,6],j:[4,10],f:[14,4],e:[12,4],i:[7,7],r:[12,4],p:[4,10],boss:[8,9],d:[7,7],w:[9,6],c:[14,4],s:[4,10],y:[12,4],k:[7,7],o:[8,9],n:[7,7],v:[9,6],g:[14,4],h:[6,8],t:[4,10],a:[12,4],l:[6,8],x:[8,8],m:[9,6],mc:[9,6],en:[12,4],fr:[4,10]};
 const tint=c=>{const[t,s,k,m]=TI[c].split(',');return`--t:${t};--c:${s};--ink:${k};--m:${m};`};
 const cook=(n,a)=>{let d='';for(let i=0;i<180;i++){const t=i/90*Math.PI,q=97-a+a*Math.cos(n*t);d+=(i?'L':'M')+(100+q*Math.cos(t)).toFixed(1)+' '+(100+q*Math.sin(t)).toFixed(1)}return d+'z'},CK={};
 const shp=(f,x='')=>`<svg viewBox="0 0 200 200" aria-hidden="true" ${x}><path d="${CK[f]=CK[f]||cook(...f)}"/></svg>`;
 const wv=(n,on)=>`<div class="wv${on?' on':''}" aria-hidden="true">${[...Array(n)].map((_,i)=>`<i style="--h:${18+Math.round(82*Math.abs(Math.sin(i*1.7+1)*Math.sin(i*.42+2)))}%;--d:-${(i*.37%1.3).toFixed(2)}s"></i>`).join('')}</div>`;
-const NOM={q:'Quiz éclair',p:'Paires',f:'Trouve la faute',e:'Oreille',i:'Interview',r:'Réflexe',boss:'Boss',s:'Synonymes',y:'Le bon synonyme',o:'L’intrus',n:'La nuance',v:'Plus précis',g:'Même sens',h:'Remonte la phrase',t:'Synonymes en paires',a:'Dis-le autrement',l:'L’échelle',x:'Mots interdits',d:'Duel de phrases',m:'Mission du jour',j:'Conjugue',w:'Mots à placer',c:'Rends-la élégante',mc:'Mission d’hier'};
+const NOM={q:'Quiz éclair',p:'Paires',f:'Trouve la faute',e:'Oreille',i:'Interview',r:'Réflexe',boss:'Boss',s:'Synonymes',y:'Le bon synonyme',k:'La définition',o:'L’intrus',n:'La nuance',v:'Plus précis',g:'Même sens',h:'Remonte la phrase',t:'Synonymes en paires',a:'Dis-le autrement',l:'L’échelle',x:'Mots interdits',d:'Duel de phrases',m:'Mission du jour',j:'Conjugue',w:'Mots à placer',c:'Rends-la élégante',mc:'Mission d’hier'};
 const LG={en:'Anglais',fr:'Français'};
 const $=s=>document.querySelector(s),ty=s=>String(s??'').replace(/'/g,'’'),esc=s=>ty(s).replace(/ ([»?!:;])/g,'\u00a0$1').replace(/« /g,'«\u00a0').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 const cap=s=>{s=ty(s);return s.charAt(0).toUpperCase()+s.slice(1)};
@@ -110,7 +110,7 @@ const hash=s=>{let h=5381;for(const c of s)h=(h*33^c.charCodeAt(0))>>>0;return h
 
 /* ---------- Contenu ---------- */
 /* Synonymes et reformulations, hors thème. */
-const NK=[...'yonvght'];
+const NK=[...'yonvghtk'];
 const KS={en:['q','j','f','e','i','r'],fr:['d','w','c','a','l','s']};
 const skills=l=>[...(l==='en'?EN:FR),...st.gen[l]];
 let POOL={},BY={};
@@ -144,7 +144,7 @@ function pick(l,k,S,used){const T=day(),L=st.lv[l],D=new Set(skills(l).filter(s=
  if(best&&used.neuf&&bs>12)return null;if(best){used.add(best.id);if(bs<1)used.due++}return best}
 const errors=()=>{const t=day(-7);return Object.entries(st.it).filter(([id,r])=>BY[id]&&(r.m||[]).some(d=>d>t)).map(([id,r])=>({it:BY[id],n:r.m.filter(d=>d>t).length})).sort((a,b)=>b.n-a.n)};
 const mot=s=>s.split('|')[0];
-const label=i=>({q:x=>x[1].replace('___',x[2]==='(rien)'?'':x[2]).replace(/ +/g,' ').replace(/ (?=['’]ll)/g,''),f:x=>x[2]==='(rien)'?cap(x[3].replace(/^.* : /,'')):x[1].replace(/\*.*?\*/,x[2]),e:x=>x[1],i:x=>x[2],r:x=>x[2],p:x=>x.slice(1).map(p=>p.split('|')[1]).join(', '),d:x=>x[1],a:x=>x[2][0],l:x=>x[4],j:x=>x[1].replace('___',x[3].split('|')[0]).replace(/ '/g,"'"),w:x=>{let i=0;return x[1].replace(/___/g,()=>x[2][i++])},c:x=>x[2].replace(/\{([^|]*)[^}]*\}/g,'$1'),s:x=>'Synonymes de « '+x[1].toLowerCase()+' »',y:x=>x[1]+' : '+mot(x[2]),o:x=>'L’intrus était « '+mot(x[1])+' »',n:x=>x[1].replace('___',mot(x[2])),v:x=>x[1].replace(/\*.*?\*/,mot(x[2])),g:x=>x[2],h:x=>x[2].replace(/\//g,' '),t:x=>x.slice(1).map(p=>p.replace('|',' et ')).join(', ')})[i.k](i.x);
+const label=i=>({q:x=>x[1].replace('___',x[2]==='(rien)'?'':x[2]).replace(/ +/g,' ').replace(/ (?=['’]ll)/g,''),f:x=>x[2]==='(rien)'?cap(x[3].replace(/^.* : /,'')):x[1].replace(/\*.*?\*/,x[2]),e:x=>x[1],i:x=>x[2],r:x=>x[2],p:x=>x.slice(1).map(p=>p.split('|')[1]).join(', '),d:x=>x[1],a:x=>x[2][0],l:x=>x[4],j:x=>x[1].replace('___',x[3].split('|')[0]).replace(/ '/g,"'"),w:x=>{let i=0;return x[1].replace(/___/g,()=>x[2][i++])},c:x=>x[2].replace(/\{([^|]*)[^}]*\}/g,'$1'),s:x=>'Synonymes de « '+x[1].toLowerCase()+' »',y:x=>x[1]+' : '+mot(x[2]),k:x=>x[1]+' : '+x[2][0].toLowerCase()+x[2].slice(1),o:x=>'L’intrus était « '+mot(x[1])+' »',n:x=>x[1].replace('___',mot(x[2])),v:x=>x[1].replace(/\*.*?\*/,mot(x[2])),g:x=>x[2],h:x=>x[2].replace(/\//g,' '),t:x=>x.slice(1).map(p=>p.replace('|',' et ')).join(', ')})[i.k](i.x);
 
 /* ---------- Reprise : une partie quittée reprend à la même question, le jour même ; le lendemain est une nouvelle séance ---------- */
 const GS=()=>{try{return JSON.parse(raw('speak-g'))||{}}catch{return{}}};
@@ -174,7 +174,7 @@ function extend(){const g=game,s=g.G[g.i],l=g.l;if(!timed(g))return;const end=x=
  if(late&&g.pre&&s&&!end(s)&&!s.chk){const e=g.G.findIndex((x,i)=>i>g.i&&end(x));g.G.splice(g.i,(e<0?g.G.length:e)-g.i);return}
  if((s?late:g.i&&done(l))||s&&!end(s)||s?.n||g.G.length>150)return;
  const S=cur(l).id;if(S!==g.S&&sk(g.S).done&&!sk(S).seen){g.S=S;return g.G.splice(g.i,0,{k:'rule',s:skills(l).find(k=>k.id===S)})}
- const used=new Set(g.G.flatMap(x=>x.b?x.b.map(i=>i.id):x.it?[x.it.id]:[])),K=l==='en'?'jqrfpejqifr':'yswgcovhnsdtl'+(ai()?'a':'');g.ex=g.ex||0;used.due=g.ex%8?9:3;
+ const used=new Set(g.G.flatMap(x=>x.b?x.b.map(i=>i.id):x.it?[x.it.id]:[])),K=l==='en'?'jqrfpejqifr':'yskwgcovhnksdtl'+(ai()?'a':'');g.ex=g.ex||0;used.due=g.ex%8?9:3;
  /* Un jeu dont tout a été vu ces jours-ci laisse sa place à un autre. */
  for(used.neuf=1;used.neuf>=0;used.neuf--)for(let n=0;n<K.length;n++){const k=K[g.ex++%K.length],it=pick(l,k,S,used);if(it)return g.G.splice(g.i,0,{k,it})}}
 function go(){extend();const s=game.G[game.i];if(!s)return finish();if(!game.pre){game.pre=1;preload(game)}else preload({G:[s]});view='play';u={};clearInterval(tm);T0=Date.now();
@@ -182,6 +182,7 @@ function go(){extend();const s=game.G[game.i];if(!s)return finish();if(!game.pre
  if('qei'.includes(s.k))u.o=shuf(s.k==='e'?[x[1],x[2],x[3]]:x.slice(2,5)),u.good=s.k==='e'?x[1]:x[2];
  if(s.k==='d')u.o=shuf([x[1],x[2]]),u.good=x[1];
  if(s.k==='f')u.o=x[1].split(/\*/).flatMap((p,i)=>i===1?[{t:p,g:1}]:p.trim().split(' ').filter(Boolean).map(t=>({t}))).reduce((a,w)=>{if(/^[.,?!]+$/.test(w.t)&&a.length)a[a.length-1].e=w.t;else a.push(w);return a},[]);
+ if(s.k==='k')u.good=x[1]+'|'+x[2],u.o=shuf([u.good,...x.slice(3,6)]);
  if('ynvog'.includes(s.k))u.o=shuf(x.slice(s.k==='o'?1:2,s.k==='y'?6:5)),u.good=x[s.k==='o'?1:2];
  if(s.k==='h'){const C=x[2].split('/').map(low);u.sol=C.join(' ');u.w=shuf([...C,...x[3].split('/').map(low)].map((t,i)=>({t,i})));u.a=[]}
  if('pt'.includes(s.k)){const W=x.slice(1).map((p,i)=>p.split('|').map(t=>({t,i}))),F=shuf(W.map(w=>w[0]));u.o=shuf(W.map(w=>w[1])).flatMap((e,i)=>[e,F[i]])}if('pt'.includes(s.k))u.ok=[],u.miss=0;
@@ -220,7 +221,7 @@ function reason(s){if(!s.it||!'qjfdwc'.includes(s.k)||game.kind==='test')return 
 function twin(s){const R=ruleOf(s.it),now=new Set(game.G.slice(0,game.i+1).map(g=>g.it?.id)),all=new Set(game.G.map(g=>g.it?.id)),L=POOL[s.it.l].filter(i=>'qjfdwc'.includes(i.k)&&i.id!==s.it.id&&(R?ruleOf(i)===R:i.sk===s.it.sk&&i.k===s.k));
  return shuf(L.filter(i=>!all.has(i.id)))[0]||shuf(L.filter(i=>!now.has(i.id)))[0]||shuf(L)[0]}
 function next(){const s=game.G[game.i];if(u.score){const f=u.score;u.score=null;f()}hush();spent(['s','a','x'].includes(s.k)||u.ask?90:45);game.i++;go()}
-function choose(i){if(u.done)return;const s=game.G[game.i],x=s.it.x;u.p=i;judge(i>=0&&u.o[i]===u.good,'yonv'.includes(s.k)?'':x[s.k==='d'?3:s.k==='e'?4:5],u.late&&i<0?'Trop tard':0);if('qi'.includes(s.k)){const U=u;setTimeout(()=>u===U&&say(label(s.it)),450)}}
+function choose(i){if(u.done)return;const s=game.G[game.i],x=s.it.x;u.p=i;judge(i>=0&&u.o[i]===u.good,'yonvk'.includes(s.k)?'':x[s.k==='d'?3:s.k==='e'?4:5],u.late&&i<0?'Trop tard':0);if('qi'.includes(s.k)){const U=u;setTimeout(()=>u===U&&say(label(s.it)),450)}}
 function finish(){clearInterval(tm);const g=game;drop(g.l);
  if(g.kind==='test'){for(const s of EN)if(g.t?.[s.id]===2)sk(s.id).done=day();st.tested=day();if(g.ok>=8)st.lv.en=2;if(g.ok>=11)st.lv.en=3}
  if(g.kind==='rev')st.rev=day();
@@ -326,6 +327,8 @@ const P={
  c:s=>[Q(`<p>« ${esc(s.it.x[1])} »</p>`+slots())+(u.done?after():`<div class="tiles">${(u.op[u.cur]||[]).map((w,i)=>btn('opt',esc(w),`data-i="${i}"`,'tile'+(u.f[u.cur]===w?' s':''))).join('')}</div>`)+(u.done?'':btn('okc','Valider',u.f.filter(Boolean).length<u.op.length?'disabled':''))],
  f:s=>[Q(`<p>Touche le mot faux</p><div class="wrap">${u.o.map((w,i)=>btn('word',(u.done&&w.g?s.it.x[2]==='(rien)'?`<s>${esc(w.t)}</s>`:esc(s.it.x[2]):esc(w.t))+(w.e||''),`data-i="${i}" style="font-size:23px"`,'tile '+(u.done?w.g?'g':i===u.p?'r2':'':''))).join('')}</div>`+trad(s.it))],
  /* Le sens de chaque mot apparaît dans sa case après la réponse : la case garde sa taille. */
+ /* Après la réponse, chaque définition dit à quel mot elle appartient. */
+ k:s=>[Q(`<p class="xl" style="font-size:min(${s.it.x[1].length>16?34:46}px,${(125/Math.max(8,...s.it.x[1].split(' ').map(w=>w.length))).toFixed(1)}vw);line-height:1.12">${esc(s.it.x[1])}</p><div class="sup"><p${u.done?' class="no"':''}>Quelle est la bonne définition ?</p><p${u.done?'':' class="no"'}>« ${esc(s.it.x[6])} »</p></div>`)+`<div class="tiles">${u.o.map((t,i)=>{const[w,m]=t.split('|');return btn('pick',`<span>${esc(m)}</span><b${u.done?'':' style="visibility:hidden" aria-hidden="true"'}>${esc(cap(w))}</b>`,`data-i="${i}"`,'tile df'+(u.done?t===u.good?' g':i===u.p?' r':'':' q'))}).join('')}</div>`],
  y:s=>[Q(`<p class="xl" style="font-size:min(54px,${(130/Math.max(8,s.it.x[1].length)).toFixed(1)}vw)">${esc(s.it.x[1])}</p><p>Lequel veut dire la même chose ?</p>`)+senses()],
  o:()=>[Q('<p class="big">Lequel n’a pas le même sens que les autres ?</p>')+senses()],
  n:s=>[Q(`<p class="txt">${esc(s.it.x[1]).replace('___',`<span class="gap ${u.done?'g':''}">${u.done?esc(mot(u.good)):'&nbsp;'}</span>`)}</p>`)+senses()],
@@ -536,9 +539,10 @@ async function refill(){if(busy||!ai()||!st.tested)return;busy=1;try{for(const l
   else{const M=st.more[S.id]||(st.more[S.id]={});for(const k in o)M[k]=[...(M[k]||[]),...o[k]]}
   prune();pool();save()}}catch{}try{await refillM();await refillM()}catch{}busy=0;if(view==='path'||view==='can')draw()}
 /* Synonymes et reformulations : l'IA en ajoute quand il en reste peu pour son rythme. */
-const SM=()=>{const W=obj({mot:S_,sens:S_}),L=n=>arr(obj({niv:N_,...n}));return obj({synonyme:L({mot:S_,bon:W,faux:arr(W)}),intrus:L({intrus:W,synonymes:arr(W)}),nuance:L({phrase:S_,bon:W,faux:arr(W)}),precis:L({phrase:S_,bon:W,faux:arr(W)}),sens:L({phrase:S_,bonne:S_,fausses:arr(S_),note:S_}),remonte:L({courante:S_,morceaux:arr(S_),pieges:arr(obj({mot:S_,pourquoi:S_,exemple:S_})),note:S_}),paires:L({paires:arr(obj({mot:S_,synonyme:S_}))})})};
+const SM=()=>{const W=obj({mot:S_,sens:S_}),L=n=>arr(obj({niv:N_,...n}));return obj({synonyme:L({mot:S_,bon:W,faux:arr(W)}),definition:L({mot:S_,sens:S_,faux:arr(W),exemple:S_}),intrus:L({intrus:W,synonymes:arr(W)}),nuance:L({phrase:S_,bon:W,faux:arr(W)}),precis:L({phrase:S_,bon:W,faux:arr(W)}),sens:L({phrase:S_,bonne:S_,fausses:arr(S_),note:S_}),remonte:L({courante:S_,morceaux:arr(S_),pieges:arr(obj({mot:S_,pourquoi:S_,exemple:S_})),note:S_}),paires:L({paires:arr(obj({mot:S_,synonyme:S_}))})})};
 const PM=`Tu écris des jeux de synonymes et de reformulation pour un francophone adulte qui parle déjà bien et veut parler avec élégance, sans être pédant. Français irréprochable. Une seule réponse défendable à chaque fois. "sens" : quelques mots simples, 45 caractères au plus, avec un point final.
 synonyme : 6. Un "mot" courant, le "bon" synonyme soutenu, trois "faux" tentants par le son ou par l'idée, mais d'un autre sens.
+definition : 6. Un "mot" ou une expression soutenue utile dans la conversation, son "sens" exact en une phrase simple de 60 caractères au plus, sans employer le mot ni sa famille ; trois "faux" : d'autres mots réels de même nature, chacun avec son propre "sens" exact, qui ne convient pas au mot ; un "exemple" court.
 intrus : 5. Trois "synonymes" entre eux et un "intrus" de sens contraire ou différent, de même nature.
 nuance : 6. "phrase" avec un trou ___ que le contexte tranche ; le "bon" mot et deux "faux" proches qui ne conviennent pas.
 precis : 6. "phrase" courante où un mot fade (faire, avoir, dire, mettre, chose) est entre astérisques ; le "bon" mot précis et deux "faux", accordés pour entrer dans la phrase.
@@ -547,6 +551,7 @@ remonte : 5. "courante" : une phrase familière ; "morceaux" : sa version élég
 paires : 3. Quatre mots et leur synonyme, sans confusion possible entre les paires.`;
 function cleanM(r){const T=(...a)=>a.every(s=>typeof s==='string'&&s.trim()&&s.length<130&&!/[|\/]/.test(s)),L=n=>Math.max(1,Math.min(5,n|0)),W=(...a)=>a.every(w=>w&&T(w.mot,w.sens))&&new Set(a.map(w=>nk(w.mot))).size===a.length,j=w=>w.mot.trim()+'|'+w.sens.trim(),F=(a,ok,f)=>(a||[]).filter(ok).map(f);
  return{y:F(r.synonyme,q=>T(q.mot)&&q.faux?.length>=3&&W(q.bon,...q.faux.slice(0,3)),q=>[L(q.niv),cap(q.mot),j(q.bon),...q.faux.slice(0,3).map(j)]),
+  k:F(r.definition,q=>T(q.mot,q.sens,q.exemple)&&q.faux?.length>=3&&W({mot:q.mot,sens:q.sens},...q.faux.slice(0,3))&&new Set([q.sens,...q.faux.slice(0,3).map(f=>f.sens)].map(nk)).size===4,q=>[L(q.niv),cap(q.mot.trim()),q.sens.trim(),...q.faux.slice(0,3).map(j),q.exemple]),
   o:F(r.intrus,q=>q.synonymes?.length>=3&&W(q.intrus,...q.synonymes.slice(0,3)),q=>[L(q.niv),j(q.intrus),...q.synonymes.slice(0,3).map(j)]),
   n:F(r.nuance,q=>T(q.phrase)&&q.phrase.split('___').length===2&&q.faux?.length>=2&&W(q.bon,...q.faux.slice(0,2)),q=>[L(q.niv),q.phrase,j(q.bon),...q.faux.slice(0,2).map(j)]),
   v:F(r.precis,q=>T(q.phrase)&&q.phrase.split('*').length===3&&q.faux?.length>=2&&W(q.bon,...q.faux.slice(0,2)),q=>[L(q.niv),q.phrase,j(q.bon),...q.faux.slice(0,2).map(j)]),
@@ -558,7 +563,7 @@ async function refillM(){const M=st.mots=st.mots||{};if(neuves('fr',i=>i.sk==='v
  if(Object.values(r).reduce((a,b)=>a+b.length,0)<8)return;for(const k of NK)M[k]=[...(M[k]||[]),...r[k]].filter(x=>st.it[k+hash(ty(x[1])+ty(x[2]))]?.b!==9);prune();pool();save()}
 /* Les questions écrites par l'IA et déjà acquises sont retirées de la mémoire. */
 function prune(){const J=day(-7),P=raw('speak-g')||'',old=(k,x)=>{const id=k+hash(ty(x[1])+ty(x[2])),r=st.it[id];return r&&r.b>=8&&r.l<J&&!P.includes(id)};
- for(const s of[...st.gen.en,...st.gen.fr,...Object.values(st.more),st.mots||{}])for(const k in s)if(Array.isArray(s[k])&&'qjfeirdwcalsyonvght'.includes(k)&&s[k].length>25)s[k]=s[k].filter(x=>!old(k,x));if(st.voc.length>25)st.voc=st.voc.filter(x=>!old('p',x));
+ for(const s of[...st.gen.en,...st.gen.fr,...Object.values(st.more),st.mots||{}])for(const k in s)if(Array.isArray(s[k])&&'qjfeirdwcalsyonvghtk'.includes(k)&&s[k].length>25)s[k]=s[k].filter(x=>!old(k,x));if(st.voc.length>25)st.voc=st.voc.filter(x=>!old('p',x));
  const V=day(-90);for(const id in st.it)if(!BY[id]&&st.it[id].l<V)delete st.it[id]}
 
 /* ---------- Mouvement : uniquement des transformations, la mise en page ne bouge jamais ---------- */
