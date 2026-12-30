@@ -36,3 +36,4 @@ Petite appli web de Saïkou : anglais (10 min par jour) et français élégant (
 - Il joue souvent 20 à 30 minutes par langue : la réserve de l'IA suit sa plus grosse journée de la semaine (`besoin`, `quota`), et un jeu dont tout a été vu ces jours-ci laisse sa place.
 - La définition (`k`, `MOTS.k`) : un mot, quatre définitions ; les trois mauvaises sont les vraies définitions d'autres mots, nommés après la réponse.
 - Bilan de fin (`garde`, `fin`) : pour chaque erreur, sa réponse, la bonne, pourquoi, un exemple ; puis les mots à retenir tirés de ses erreurs. L'accueil est toujours accessible.
+- Les mots posés dans une phrase (`.un`) se déplacent en les maintenant ou en les glissant ; un simple toucher les enlève.
