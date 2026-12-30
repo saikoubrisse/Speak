@@ -35,3 +35,4 @@ Petite appli web de Saïkou : anglais (10 min par jour) et français élégant (
 - Une séance ne ressemble jamais à la veille : une erreur revient trois jours après, trois au plus par séance et jamais au début ; une partie quittée ne se reprend que le jour même.
 - Il joue souvent 20 à 30 minutes par langue : la réserve de l'IA suit sa plus grosse journée de la semaine (`besoin`, `quota`), et un jeu dont tout a été vu ces jours-ci laisse sa place.
 - La définition (`k`, `MOTS.k`) : un mot, quatre définitions ; les trois mauvaises sont les vraies définitions d'autres mots, nommés après la réponse.
+- Bilan de fin (`garde`, `fin`) : pour chaque erreur, sa réponse, la bonne, pourquoi, un exemple ; puis les mots à retenir tirés de ses erreurs. L'accueil est toujours accessible.
